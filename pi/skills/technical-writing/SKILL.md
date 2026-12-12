@@ -19,6 +19,10 @@ Use one term per concept and one concept per term, and replace a wrong term with
 
 Choose the audience, question, and conclusion before drafting. Organize around reader decisions and connect evidence to claims. Keep each part of a series usable on its own and link its dependencies.
 
+## Diagrams
+
+Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages. Follow each diagram with one to three sentences on what it omits or may mislead. Run `qa-mermaid-check <report>`, fix every NG block, and report the number of blocks checked.
+
 ## Japanese prose
 
 Match the existing style. Draft first, then apply yomiyasu as a separate revision pass when required; its Japanese rules govern any conflict.

@@ -158,14 +158,12 @@ The report carries the CLAUDE.md "output_contract" fields and, in order:
 
 ### Change map
 
-Include when the PR changes a runtime flow or persisted data. Draw only behavior the code shows, and note where code and description differ.
+Include when the PR changes a runtime flow or persisted data. Draw only behavior the code shows, and note where code and description differ. Follow the technical-writing skill, "Diagrams" for diagram conventions.
 
 - A flowchart of components passed and where values are stored.
 - A sequence diagram per changed operation with `alt`, `opt`, and `loop` for failure paths, participants ordered caller, API, internal service, database, external; before and after side by side when the flow's shape changes.
 - For persisted data: changed and unchanged stores, an erDiagram when entities relate, a state diagram of one value across operations with a missing row as a state, a table of what each operation writes, and before and after example rows.
 - Deployment order and behavior while old and new versions coexist.
-- Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages.
-- Follow each diagram with one to three sentences on what it omits or may mislead.
 - Add a table of input combinations and results where they decide the outcome, and of a value's form per layer where it differs.
 
 ### Accepted-input requirements
