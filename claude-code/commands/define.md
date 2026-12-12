@@ -100,14 +100,17 @@ ones.
 
 ## Check before returning
 
-Check that every factual premise is verified or its dependent tasks are listed as blocked, every Outstanding issue
-meets its definition, a simpler alternative was considered, acceptance is observable, and each task is ready or
-names its blocker. Give a fresh-context agent the specification and the repository, without your reasoning, and
-ask it to assume the plan was implemented and failed ([Premortem](https://hbr.org/2007/09/performing-a-project-premortem)), list the most plausible
-causes, and check each load-bearing premise against source as the review skill's "Refutation" describes. Fold
-each confirmed objection into the specification and list each unconfirmed one as an Outstanding issue with the
-tasks it blocks. Then run the ai-slop-detector skill and the technical-writing skill's "Cold read"; the
-specification counts as prose for other readers.
+Return only after all three steps:
+
+1. Check that every factual premise is verified or its dependent tasks are listed as blocked, every Outstanding
+   issue meets its definition, a simpler alternative was considered, acceptance is observable, and each task is ready
+   or names its blocker.
+2. Give a fresh-context agent the specification and the repository, without your reasoning, and ask it to assume
+   the plan was implemented and failed ([Premortem](https://hbr.org/2007/09/performing-a-project-premortem)), list the most plausible causes, and check each
+   load-bearing premise against source as the review skill's "Refutation" describes. Fold each confirmed objection into
+   the specification and list each unconfirmed one as an Outstanding issue with the tasks it blocks.
+3. Run the ai-slop-detector skill and the technical-writing skill's "Cold read" on the specification, which
+   counts as prose for other readers, and name both in the reply.
 
 ## Specification file
 

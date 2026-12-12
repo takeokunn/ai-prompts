@@ -5,7 +5,7 @@ description: Use when reviewing a diff or PR, refuting findings, or triaging rev
 
 ## Reviewer brief
 
-Restate the change's intended behavior from the request, commits, and review history. Give each independent reviewer the intent, exact diff and base, one lens, the false-positive exclusions below, allowed probes, and the required evidence. Keep the author's reasoning and other reviewers' reports out of the brief so they do not bias the review. If sources disagree about intent, record the conflict and examine both interpretations.
+Restate the change's intended behavior from the request, commits, and review history. Give each independent reviewer the intent, exact diff and base, one lens, the false-positive exclusions below, allowed probes with the scratch directory they may write to, and the required evidence. Keep the author's reasoning and other reviewers' reports out of the brief so they do not bias the review. If sources disagree about intent, record the conflict and examine both interpretations.
 
 ## Lenses
 
