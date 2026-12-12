@@ -146,7 +146,7 @@
                 (("workspace" "One checkout of the repository that jj tracks, with its own `@` revision; `jj workspace add` makes one.")
                  ("worktree" "A directory under a ghq clone's `.worktrees/`, or the separate checkout that Claude Code's worktree isolation creates.")
                  ("working copy" "The files of one workspace on disk, which jj snapshots into that workspace's `@` revision.")
-                 ("project root" "The directory the task is confined to: the repository or workspace the user named, or the workspace an orchestrator assigns."))))
+                 ("project root" "The directory the task is confined to: the repository or workspace the user named, the workspace an orchestrator assigns, or a workspace the task has you create and use as the root."))))
   :actions (:push :merge :post :delete :release :deploy :jj-write :retry-blocked-command
             :use-override-prefix :change-gate :change-configuration :edit-prompts)
   :dimensions ((:owner :own :other)

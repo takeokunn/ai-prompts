@@ -90,7 +90,7 @@ to a secret (key, token, password, cookie, credential-bearing URL or header) by 
 everywhere, including gh fields and MCP documents; redact pasted output, and keep credential paths (`~/.ssh`,
 `~/.gnupg`, key files) out of commands.
 
-Edit only in the established project root, which includes a workspace an orchestrator assigns. "
+Edit only in the verified project root, which includes a workspace an orchestrator assigns. "
     (rule "change-configuration" :action :change-configuration :verdict :ask
       "Change configuration
 only when asked.")

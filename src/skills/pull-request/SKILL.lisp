@@ -5,7 +5,7 @@
   (section "Which range to ship"
     "Identify the latest contiguous range whose changes and dependencies were verified together. A requested revision is only a ceiling: stop before an unverified or dependent change, and report the excluded range and missing checks. Confirm the branch and base before publication.")
   (section "Size"
-    "Compare a planned pull request with the repository's PR size guideline, or the median of its recent merged pull requests. When it is larger, propose a split and let the user decide before writing it.")
+    "When planning work that will ship as pull requests, compare each planned diff with the repository's PR size guideline, or the median of its recent merged pull requests. When one is larger, propose a split and let the user decide before implementing it.")
   (section "Draft PRs in other owners' repositories"
     "Obtain the required approval before opening a PR in another owner's repository. Show the repository, base and head, changes, and verification results. Open it as Draft; leave the ready-for-review decision to the user.")
   (section "Commits"

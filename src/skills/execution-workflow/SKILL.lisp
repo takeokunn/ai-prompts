@@ -13,7 +13,7 @@ For an independent review use the review skill's brief. A fresh agent performing
   (section "Workspace isolation"
     "Use the jujutsu skill for workspace and revision operations. In Claude Code, omit automatic worktree isolation when assigning an existing checkout: it creates a different checkout. Inspect existing workspaces, ownership, base, and untracked changes before creating one. Use a verified base and an assigned destination, and establish the new workspace as the project root. Check inherited configuration and ignore rules. Distinguish ancestry from content when deciding whether work landed; squash merges may preserve content without ancestry.
 
-Each of these words names a different place; use the one you mean:" (glossary "work locations"))
+Use the word for the property you mean; one directory can be several, as a jj workspace under `.worktrees/` is also a worktree:" (glossary "work locations"))
   (section "Concurrent sessions in one checkout"
     "Avoid whole-tree formatting while others edit, inspect lockfile side effects, and commit only owned explicit paths. If a file interleaves another session's edits, leave it out and report it. Integrate scoped changes against current content rather than mirroring a worktree over a shared checkout. Confirm an earlier writer has stopped before reassigning its paths.")
   (section "Unattended loops"
