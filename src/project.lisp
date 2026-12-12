@@ -23,6 +23,109 @@
                   "The argument hint is the command's entry point and stays as it is."))
   :description-budget 4000
   :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura")))
+  :principles (("A/A test"
+                "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf")
+               ("Amdahl's law"
+                "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf")
+               ("Analysis of Competing Hypotheses"
+                "https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf")
+               ("Common random numbers"
+                "https://econpapers.repec.org/article/inmormnsc/v_3a38_3ay_3a1992_3ai_3a6_3ap_3a884-908.htm")
+               ("Complete mediation"
+                "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
+               ("Conventional Commits"
+                "https://www.conventionalcommits.org/en/v1.0.0/")
+               ("CWE-22"
+                "https://cwe.mitre.org/data/definitions/22.html")
+               ("CWE-59"
+                "https://cwe.mitre.org/data/definitions/59.html")
+               ("CWE-95"
+                "https://cwe.mitre.org/data/definitions/95.html")
+               ("CWE-117"
+                "https://cwe.mitre.org/data/definitions/117.html")
+               ("CWE-134"
+                "https://cwe.mitre.org/data/definitions/134.html")
+               ("CWE-184"
+                "https://cwe.mitre.org/data/definitions/184.html")
+               ("CWE-367"
+                "https://cwe.mitre.org/data/definitions/367.html")
+               ("CWE-409"
+                "https://cwe.mitre.org/data/definitions/409.html")
+               ("CWE-470"
+                "https://cwe.mitre.org/data/definitions/470.html")
+               ("CWE-502"
+                "https://cwe.mitre.org/data/definitions/502.html")
+               ("CWE-674"
+                "https://cwe.mitre.org/data/definitions/674.html")
+               ("CWE-770"
+                "https://cwe.mitre.org/data/definitions/770.html")
+               ("CWE-789"
+                "https://cwe.mitre.org/data/definitions/789.html")
+               ("CWE-918"
+                "https://cwe.mitre.org/data/definitions/918.html")
+               ("Degrees of freedom"
+                "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
+               ("Diátaxis"
+                "https://diataxis.fr/")
+               ("Fail-safe defaults"
+                "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
+               ("Help users recognize, diagnose, and recover from errors"
+                "https://www.nngroup.com/articles/ten-usability-heuristics/")
+               ("Hoefler and Belli rule 1"
+                "https://htor.inf.ethz.ch/publications/img/hoefler-scientific-benchmarking.pdf")
+               ("Hyrum's Law"
+                "https://www.hyrumslaw.com/")
+               ("Lateral reading"
+                "https://stacks.stanford.edu/file/druid:yk133ht8603/Wineburg%20McGrew_Lateral%20Reading%20and%20the%20Nature%20of%20Expertise.pdf")
+               ("List-detail layout"
+                "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail")
+               ("Make illegal states unrepresentable"
+                "https://blog.janestreet.com/effective-ml-revisited/")
+               ("Metamorphic relation"
+                "https://www.cse.ust.hk/~scc/publ/CS98-01-metamorphictesting.pdf")
+               ("Method of difference"
+                "https://www.gutenberg.org/cache/epub/27942/pg27942.txt")
+               ("Mutation analysis"
+                "https://mutationtesting.uni.lu/survey.pdf")
+               ("Nielsen's response-time limits"
+                "https://www.nngroup.com/articles/response-times-3-important-limits/")
+               ("OpenVEX"
+                "https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md")
+               ("OWASP LLM01 prompt injection"
+                "https://genai.owasp.org/llmrisk/llm01-prompt-injection/")
+               ("Parallel change"
+                "https://martinfowler.com/bliki/ParallelChange.html")
+               ("Parse, don't validate"
+                "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/")
+               ("Recognition rather than recall"
+                "https://www.nngroup.com/articles/ten-usability-heuristics/")
+               ("References one level deep"
+                "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
+               ("RFC 9110 §4.2.4"
+                "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.4")
+               ("SEI CERT FIO45-C"
+                "https://wiki.sei.cmu.edu/confluence/display/c/FIO45-C.+Avoid+TOCTOU+race+conditions+while+accessing+files")
+               ("Small CLs"
+                "https://google.github.io/eng-practices/review/developer/small-cls.html")
+               ("Tesler's law"
+                "https://www.nomodes.com/larry-tesler-consulting/complexity-law")
+               ("Test Desiderata"
+                "https://testdesiderata.com/")
+               ("URL Standard valid host string"
+                "https://url.spec.whatwg.org/#valid-host-string")
+               ("USE method"
+                "https://www.brendangregg.com/usemethod.html")
+               ("WCAG 2.2 SC 1.4.1"
+                "https://www.w3.org/TR/WCAG22/#use-of-color")
+               ("WCAG 2.2 SC 1.4.3"
+                "https://www.w3.org/TR/WCAG22/#contrast-minimum")
+               ("WCAG 2.2 SC 2.1.1"
+                "https://www.w3.org/TR/WCAG22/#keyboard")
+               ("WCAG 2.2 SC 2.4.7"
+                "https://www.w3.org/TR/WCAG22/#focus-visible")
+               ("YAGNI"
+                "https://martinfowler.com/bliki/Yagni.html"))
+  :unique-sentence-words 8
   :actions (:push :merge :post :delete :release :deploy :jj-write :retry-blocked-command
             :use-override-prefix :change-gate :change-configuration :edit-prompts)
   :dimensions ((:owner :own :other)
@@ -62,4 +165,4 @@
             (:reference "review/tests" "Flag a verification form the testing skill's \"Choosing the method\" does not select"))
   :forbid ("ALLOW_RAW_FILE_OP" "Ask the user about every design branch" "or record the gap as an assumption"
            "becomes a recorded assumption" "smallest diff" "syntax is unverified" "git patch-id"
-           "git range-diff"))
+           "git range-diff" "—"))

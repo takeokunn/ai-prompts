@@ -7,9 +7,9 @@
   (section "Draft PRs in other owners' repositories"
     "Obtain the required approval before opening a PR in another owner's repository. Show the repository, base and head, changes, and verification results. Open it as Draft; leave the ready-for-review decision to the user.")
   (section "Commits"
-    "Keep one purpose per PR and split independently reviewable changes when appropriate. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.")
+    "Keep one self-contained change per PR (" (principle "Small CLs") ") and split independently reviewable changes when appropriate. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.")
   (section "Title"
-    "Follow repository rules and recent merged PR language. Otherwise use a concise type and optional scope, and describe the actual outcome with every claim supported by the diff.")
+    "Follow repository rules and recent merged PR language. Otherwise use the " (principle "Conventional Commits") " form `<type>[optional scope]: <description>`, and describe the actual outcome with every claim supported by the diff.")
   (section "Body"
     "Lead with the concrete problem and resulting behavior; explain a workaround's reason, relevant exclusions or rejected alternatives, and checks absent from CI. Keep the body as short as the approval decision permits. The 90th percentile length of recent merged bodies is only a ceiling, not a target. Omit a walkthrough of the diff, CI results visible in checks, session history, and filler. User-explicit requests and repository requirements govern required content.")
   (section "Screenshots"

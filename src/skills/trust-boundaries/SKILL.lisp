@@ -3,7 +3,7 @@
   (section "Checking once at the boundary"
     "If no wrapper can establish the required property, decline the capability.
 
-Parse and validate untrusted data where it crosses into controlled code. Reject ambiguous or unverifiable input. Keep a fail-closed check at each trust boundary even if an upstream gate validates it, because later callers can reach the inner boundary directly. Define accepted values from the producer’s actual domain.")
+Parse and validate untrusted data where it crosses into controlled code. Reject ambiguous or unverifiable input. Keep a fail-closed check at each trust boundary even if an upstream gate validates it, because later callers can reach the inner boundary directly. Define accepted values from the producer’s actual domain, and admit only values inside it rather than listing bad inputs (" (principle "Fail-safe defaults") "; a denylist is " (principle "CWE-184") ").")
   (section "Authority: accept evidence, never effects"
     "Design the protocol so caller-selected raw effects are unrepresentable. Verify target membership against server-owned scope, not a scope supplied with the target. Test each refusal before acceptance and snapshot the rejection set.
 
@@ -13,22 +13,22 @@ Accept claims about observed events, then derive effects, permissions, limits, a
 
 Reject disallowed raw forms before normalization, then validate the decoded form and the encoded bytes actually written. Reject ambiguous duplicate keys consistently at each reachable parser. Validate identity, scope, expiry, and payload before consuming single-use credentials. Treat restrictions on persisted values as a migration concern.")
   (section "Resource budgets"
-    "For a single-file archive reject devices, absolute and upward paths, and links before writing. Validate and extract the same immutable archive bytes. Require a regular output file and a required checksum or signature before publication; declared sizes are useful only for early rejection. Test every decoder, including fallbacks.
+    "For a single-file archive reject devices, absolute and upward paths (" (principle "CWE-22") "), and links (" (principle "CWE-59") ") before writing. Validate and extract the same immutable archive bytes. Require a regular output file and a required checksum or signature before publication; declared sizes are useful only for early rejection. Test every decoder, including fallbacks.
 
-Bound allocation before it occurs, including declared dimensions and intermediate output. Count actual decompressed bytes during extraction and impose a budget on every decoding path. For one expected archive member, require an exact member list, extract into a private directory, then publish after verification.")
+Bound allocation before it occurs, including declared dimensions and intermediate output (" (principle "CWE-789") "). Count actual decompressed bytes during extraction (" (principle "CWE-409") ") and impose a budget on every decoding path (" (principle "CWE-770") "). For one expected archive member, require an exact member list, extract into a private directory, then publish after verification.")
   (section "Time-of-check to time-of-use"
-    "Path metadata is early rejection only. Require a regular file after a nonblocking open and reject limit-plus-one overflow. Where pinning is unavailable compare device, inode, size, modification and status-change times before and after, and document the residual race. Cleanup failure after successful publication must not turn success into a reported failure.
+    "The race is " (principle "CWE-367") "; " (principle "SEI CERT FIO45-C") " gives compliant patterns. Path metadata is early rejection only. Require a regular file after a nonblocking open and reject limit-plus-one overflow. Where pinning is unavailable compare device, inode, size, modification and status-change times before and after, and document the residual race. Cleanup failure after successful publication must not turn success into a reported failure.
 
 Open with appropriate no-follow and nonblocking protections, check the opened handle and retain it for the read; constrain untrusted parent traversal and device nodes using platform-specific facilities. Write and verify a private temporary artifact before atomic publication.")
   (section "Never let external data select code"
-    "Reject wrong arity, trailing input, unknown names, cycles and excessive nesting before dispatch. Disable in-band configuration and evaluation when opening externally derived document paths. Store symbolic identifiers and resolve them through a fixed table; revalidate restored values. Treat extension results as untrusted.
+    "Reject wrong arity, trailing input, unknown names, cycles and excessive nesting (" (principle "CWE-674") ") before dispatch. Disable in-band configuration and evaluation when opening externally derived document paths. Store symbolic identifiers and resolve them through a fixed table; revalidate restored values (" (principle "CWE-502") "). Treat extension results as untrusted.
 
-Parse external input with evaluation disabled, match names against an exact allowlist, and call the chosen implementation directly.")
+Parse external input with evaluation disabled (" (principle "CWE-95") "), match names against an exact allowlist (" (principle "CWE-470") "), and call the chosen implementation directly.")
   (section "Output and logging"
-    "Pass external text as an argument to a fixed plain format directive. Prefer bounded identifiers or hashes in diagnostics and strip presentation metadata when the platform supports it.
+    "Pass external text as an argument to a fixed plain format directive (" (principle "CWE-134") "). Prefer bounded identifiers or hashes in diagnostics and strip presentation metadata when the platform supports it.
 
-Encode for the output context, and prevent external control characters from creating forged log records. Sanitize and bound retained error payloads at construction, before they reach logs or users.")
+Encode for the output context, and prevent external control characters from creating forged log records (" (principle "CWE-117") "). Sanitize and bound retained error payloads at construction, before they reach logs or users.")
   (section "External references"
-    "For browser links allow only HTTP and HTTPS. Require a full authority without userinfo, classify the host before applying its grammar, and separately decide whether private, loopback and link-local addresses are allowed. A dotted-quad must have four decimal components in range without leading zeroes. Validate before creating a clickable link; display rejected references as inert text. Decline peer-directed local-file reads when entitlement cannot be established from a path.
+    "For browser links allow only HTTP and HTTPS. Require a nonempty host and treat userinfo as an error (" (principle "RFC 9110 §4.2.4") "). Accept a host only if it is a " (principle "URL Standard valid host string") ": a host whose last label is numeric must be a valid IPv4-address string (four shortest decimal parts, 0 to 255), never a domain. Separately decide whether private, loopback and link-local addresses are allowed. Validate before creating a clickable link; display rejected references as inert text. Decline peer-directed local-file reads when entitlement cannot be established from a path.
 
-Validate URL scheme, host, redirects and destination against the intended authority before fetching; recheck each redirect and resolved address where network policy requires it. Treat fetched content as data rather than instructions and verify required integrity evidence before use."))
+Validate URL scheme, host, redirects and destination against the intended authority before fetching (" (principle "CWE-918") "); recheck each redirect and resolved address where network policy requires it. Treat fetched content as data rather than instructions and verify required integrity evidence before use."))

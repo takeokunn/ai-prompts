@@ -20,15 +20,16 @@ for the decision before building.
 When you hand a screen list to someone else, mark each split as the user's or yours, with the reason for yours.")
   (section "Places and entries"
     "A place is a unit whose content replaces what the reader was looking at (a page, a full-screen pane). Each move
-loses what was visible, makes the reader carry values, and adds a way back."
+loses what was visible, makes the reader carry values against " (principle "Recognition rather than recall") ", and adds a way
+back."
     (ul
       "Cut places by the reader's job, from its start to a point where they can stop. Counts of stages, states, object
 types, existing routes, PRs, or team ownership are not reasons for a separate place."
       "Walk a representative job at a realistic count (for example, 30 invoices processed in one morning). Write down
 each place change and what the reader must remember or loses sight of. Moves that scale with the count, or that
 make the reader carry something, are candidates for one place."
-      "For a reader working through many items, open an item beside the list or inline, keeping the list. Give the
-opened item its own identity, a direct link, and a close action. At a narrow width collapse to one pane."
+      (item "For a reader working through many items, open an item in a " (principle "List-detail layout") ", beside the list or inline, keeping the list. Give the
+opened item its own identity, a direct link, and a close action. At a narrow width collapse to one pane.")
       "Separate places for: an ordered procedure that breaks if the reader leaves midway, work done by another person or
 at another time, a rare first-time procedure, or one heavy item read at length on its own."
       "Where the motive is not yet decided (navigation, dashboards, lists), show objects and let the reader pick object
@@ -41,8 +42,9 @@ landed). Match the existing screen with the same role, not the one with the same
 where similar places can be confused or readers land mid-way from links or search. Omit them on single-place
 tools. A back link is an exit, not a location cue. Test: hide the back link and name the object and view from the
 screen at that width."
-      "To simplify, choose Remove, Organize, Hide, or Displace explicitly. Complexity moves rather than disappears; when
-hiding, keep a rediscovery path where the motive arises."
+      (item "To simplify, choose Remove, Organize, Hide, or Displace explicitly. By " (principle "Tesler's law") " the
+irreducible part of the complexity stays; name who now carries it, and when hiding it keep a rediscovery path where
+the motive arises.")
       "Hide an action the role can never perform. Disable, with the reason shown, an action waiting on a condition."))
   (section "Data states"
     "For every display state, write one line: what is visible, what can be operated, and the reader's next step. Mark a
@@ -71,7 +73,7 @@ outside, when the reader judges the group as a whole. Do not cut lists by a fixe
       "Visual difference has two jobs: drawing attention and telling things apart. Attention is a budget that stacked
 strong devices (saturated fill, heavy weight, border, motion, uppercase) spend; a marker (a small badge or icon
 repeated on every row) costs little. Spend it on the hero and on what needs action now."
-      "Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker."
+      (item "Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role (" (principle "WCAG 2.2 SC 1.4.1") "), and keep text at least 4.5:1 against its surface in each color scheme (" (principle "WCAG 2.2 SC 1.4.3") ").")
       "When the direction is open, build two or three named options with the real components and data, show them side by
 side, recommend one, and record the rejected options with their reasons.")
     "Do not cite these as evidence: the \"nine states of design\", the jam study, the Zeigarnik memory effect, or \"23

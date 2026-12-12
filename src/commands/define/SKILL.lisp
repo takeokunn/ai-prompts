@@ -40,9 +40,9 @@ skill's " (ref :skill "ui-design" "Visual decisions") " and " (ref :skill "ui-de
 scratch directory and run TLC before writing the specification. Copy the model next to the specification file,
 record that path and the TLC result (invariants checked, bounds, distinct states, counterexamples) in the
 specification, and add a task that moves the model into the repository with its check.")
-      "Ask of every feature the specification adds beyond the user's request why it must exist and what the user
-experiences without it, and drop features with no answer. Generalize a one-off need only after three evidenced
-cases."
+      (item "Apply " (principle "YAGNI") " to every feature the specification adds beyond the user's request: keep it only when you can say
+what the user experiences without it. Generalize a one-off need only after three evidenced
+cases.")
       "Specify observable behavior, options, constraints, and load-bearing decisions; leave function names and
 algorithms to the implementer."))
   (section "Resolve every unknown"

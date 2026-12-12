@@ -14,9 +14,9 @@ Classify each finding:"
     "Defeats the purpose: the hero is not what the eye reaches first, the reader cannot tell what to do next, or the
 place split makes the job carry values between screens."
     "Breaks consistency: departs from the product's tokens, components, navigation, or role-to-look mapping."
-    "Below the floor: horizontal overflow, clipped or overlapping content, unreadable contrast, growth after load,
-console errors, a state from the brief with no capture.")
+    (item "Below the floor: horizontal overflow, clipped or overlapping content, text contrast below 4.5:1 (" (principle "WCAG 2.2 SC 1.4.3") "), growth after load,
+console errors, a state from the brief with no capture."))
   "Repeat the capture and review while findings that defeat the purpose or fall below the floor remain.
 
-The same reviewer opens the URL with the Playwright MCP tools and checks the accessibility tree, keyboard navigation,
-and accessible names against WCAG 2.2 AA unless the product names another standard.")
+The same reviewer opens the URL with the Playwright MCP tools and checks the accessibility tree, keyboard operability (" (principle "WCAG 2.2 SC 2.1.1") "),
+visible focus (" (principle "WCAG 2.2 SC 2.4.7") "), and accessible names against WCAG 2.2 AA unless the product names another standard.")

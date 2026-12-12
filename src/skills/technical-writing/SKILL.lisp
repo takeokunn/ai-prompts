@@ -1,7 +1,7 @@
 (skill "technical-writing"
   :description "Use when writing or auditing docs, READMEs, articles, reports, or PR and issue bodies in English or Japanese, and for a cold read of finished prose."
   (section "Choosing the document type"
-    "Choose the form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.")
+    "Choose the " (principle "Diátaxis") " form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.")
   (section "Sentence rules"
     "Use concrete verbs and identify the actor. State prerequisites before steps and explain the reason for a constraint. Define unfamiliar terms on first use, verify runnable examples, and mark illustrative fragments. Check external claims using the investigation skill, " (ref :skill "investigation" "Checking external claims") ".")
   (section "Articles and long form"

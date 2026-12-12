@@ -1,13 +1,13 @@
 (skill "code-design"
   :description "Use when comparing design alternatives or shaping domain state, types, shared state, and idempotent operations before implementation."
   (section "Comparing design shapes"
-    "Describe at least two viable shapes against the same requirements, ownership boundaries, failure cases, and evidence. Give each piece of mutable state one owner. Trace dependencies from actual calls and data flows, including external consumers, rather than directory names. Name the tradeoffs, unknowns, and a discriminating experiment when evidence does not select a shape.")
+    "Describe at least two viable shapes against the same requirements, ownership boundaries, failure cases, and evidence. Give each piece of mutable state one owner. Trace dependencies from actual calls and data flows, including external consumers, rather than directory names. Count observable behavior, not only the documented contract, as what consumers depend on (" (principle "Hyrum's Law") "). Name the tradeoffs, unknowns, and a discriminating experiment when evidence does not select a shape.")
   (section "Types and paths before logic"
     "Before implementing behavior, identify the types, entrypoints, data path, persistence, and observable outcomes. Establish invariants and the point at which each operation commits. Map retry, partial failure, and recovery paths to their owner; an indeterminate result is not proof that an operation did not happen.")
   (section "Modeling the domain"
-    "Represent domain states as data with explicit valid transitions.")
+    "Represent domain states as data with explicit valid transitions. " (principle "Make illegal states unrepresentable") ": a field that exists in only one state lives only in that state's variant.")
   (section "Parsing at the boundary"
-    "Parse external representations into domain types at the boundary. Use the trust-boundaries skill for validation and authority.")
+    "" (principle "Parse, don't validate") ": at the boundary, return the more precise domain type instead of a checked copy of the input. Use the trust-boundaries skill for validation and authority.")
   (section "Reader load"
     "Inline a wrapper called from one place when it adds no meaningful contract or independently useful name.")
   (section "Separating shared state"
