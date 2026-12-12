@@ -105,10 +105,10 @@
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("References one level deep"
                 "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
+               ("RFC 9110 §4.2.1"
+                "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.1")
                ("RFC 9110 §4.2.4"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.4")
-               ("SEI CERT FIO45-C"
-                "https://wiki.sei.cmu.edu/confluence/display/c/FIO45-C.+Avoid+TOCTOU+race+conditions+while+accessing+files")
                ("Small CLs"
                 "https://google.github.io/eng-practices/review/developer/small-cls.html")
                ("Tesler's law"
@@ -123,6 +123,8 @@
                 "https://www.w3.org/TR/WCAG22/#use-of-color")
                ("WCAG 2.2 SC 1.4.3"
                 "https://www.w3.org/TR/WCAG22/#contrast-minimum")
+               ("WCAG 2.2 SC 1.4.11"
+                "https://www.w3.org/TR/WCAG22/#non-text-contrast")
                ("WCAG 2.2 SC 2.1.1"
                 "https://www.w3.org/TR/WCAG22/#keyboard")
                ("WCAG 2.2 SC 2.4.7"

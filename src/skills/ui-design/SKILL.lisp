@@ -20,7 +20,7 @@ for the decision before building.
 When you hand a screen list to someone else, mark each split as the user's or yours, with the reason for yours.")
   (section "Places and entries"
     "A place is a unit whose content replaces what the reader was looking at (a page, a full-screen pane). Each move
-loses what was visible, makes the reader carry values against " (principle "Recognition rather than recall") ", and adds a way
+loses what was visible, makes the reader carry values in memory instead of recognizing them (" (principle "Recognition rather than recall") "), and adds a way
 back."
     (ul
       "Cut places by the reader's job, from its start to a point where they can stop. Counts of stages, states, object
@@ -28,7 +28,7 @@ types, existing routes, PRs, or team ownership are not reasons for a separate pl
       "Walk a representative job at a realistic count (for example, 30 invoices processed in one morning). Write down
 each place change and what the reader must remember or loses sight of. Moves that scale with the count, or that
 make the reader carry something, are candidates for one place."
-      (item "For a reader working through many items, open an item in a " (principle "List-detail layout") ", beside the list or inline, keeping the list. Give the
+      (item "For a reader working through many items, open an item beside the list or inline, keeping the list (" (principle "List-detail layout") "). Give the
 opened item its own identity, a direct link, and a close action. At a narrow width collapse to one pane.")
       "Separate places for: an ordered procedure that breaks if the reader leaves midway, work done by another person or
 at another time, a rare first-time procedure, or one heavy item read at length on its own."
@@ -73,7 +73,7 @@ outside, when the reader judges the group as a whole. Do not cut lists by a fixe
       "Visual difference has two jobs: drawing attention and telling things apart. Attention is a budget that stacked
 strong devices (saturated fill, heavy weight, border, motion, uppercase) spend; a marker (a small badge or icon
 repeated on every row) costs little. Spend it on the hero and on what needs action now."
-      (item "Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role (" (principle "WCAG 2.2 SC 1.4.1") "), and keep text at least 4.5:1 against its surface in each color scheme (" (principle "WCAG 2.2 SC 1.4.3") ").")
+      (item "Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role (" (principle "WCAG 2.2 SC 1.4.1") "), keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme (" (principle "WCAG 2.2 SC 1.4.3") "), and keep control boundaries and focus indicators at least 3:1 (" (principle "WCAG 2.2 SC 1.4.11") ").")
       "When the direction is open, build two or three named options with the real components and data, show them side by
 side, recommend one, and record the rejected options with their reasons.")
     "Do not cite these as evidence: the \"nine states of design\", the jam study, the Zeigarnik memory effect, or \"23

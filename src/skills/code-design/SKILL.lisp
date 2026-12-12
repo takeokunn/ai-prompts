@@ -7,7 +7,7 @@
   (section "Modeling the domain"
     "Represent domain states as data with explicit valid transitions. " (principle "Make illegal states unrepresentable") ": a field that exists in only one state lives only in that state's variant.")
   (section "Parsing at the boundary"
-    "" (principle "Parse, don't validate") ": at the boundary, return the more precise domain type instead of a checked copy of the input. Use the trust-boundaries skill for validation and authority.")
+    (principle "Parse, don't validate") ": at the boundary, return the more precise domain type instead of a checked copy of the input. Use the trust-boundaries skill for validation and authority.")
   (section "Reader load"
     "Inline a wrapper called from one place when it adds no meaningful contract or independently useful name.")
   (section "Separating shared state"
