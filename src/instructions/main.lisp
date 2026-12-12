@@ -140,7 +140,7 @@ external operation, establish what took effect before retrying. Report checks th
 large for this context so that only a summary returns. Do a single read, lookup, or search yourself.
 
 Have a non-trivial change verified by a subagent that has not seen this conversation, given the diff and the
-specification but not your report: a worker judges its own work too kindly. A trivial diff confirms itself (typo, rename, configuration value). A verifier skips what passing checks established.
+specification but not your report: a worker judges its own work too kindly. A change is trivial when its diff alone confirms it (typo, rename, configuration value). A verifier skips what passing checks established.
 
 Write briefs and fix rounds as the execution-workflow skill's " (ref :skill "execution-workflow" "Dispatch briefs") " says. Research and review agents
 write only probes in a scratch directory the brief names. Subagents return questions for the user to the parent.")
