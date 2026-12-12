@@ -3,7 +3,7 @@
   (section "Checking once at the boundary"
     "If no wrapper can establish the required property, decline the capability.
 
-Parse and validate untrusted data where it crosses into controlled code. Reject ambiguous or unverifiable input. Keep a fail-closed check at each trust boundary even if an upstream gate validates it, because later callers can reach the inner boundary directly. Define accepted values from the producer’s actual domain, and admit only values inside it rather than listing bad inputs (" (principle "Fail-safe defaults") "; a denylist is " (principle "CWE-184") ").")
+Parse and validate untrusted data where it crosses into controlled code. Reject ambiguous or unverifiable input. Apply the boundary check in " (ref :instructions "main" "output_discipline") ". Define accepted values from the producer’s actual domain, and admit only values inside it rather than listing bad inputs (" (principle "Fail-safe defaults") "; a denylist is " (principle "CWE-184") ").")
   (section "Authority: accept evidence, never effects"
     "Design the protocol so caller-selected raw effects are unrepresentable. Verify target membership against server-owned scope, not a scope supplied with the target. Test each refusal before acceptance and snapshot the rejection set.
 

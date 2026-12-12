@@ -5,7 +5,7 @@
   :claude-code (("disable-model-invocation" :true))
   :codex (("policy" (("allow_implicit_invocation" :false))))
   :pi (("disable-model-invocation" :true))
-  "Implement the requested task, verify it, and land it as CLAUDE.md " (ref :instructions "main" "hard_rules") " allows."
+  "Implement the requested task, verify it, and land it as " (ref :instructions "main" "hard_rules") " allows."
   (section "Prepare"
     (ol
       (item "When /define wrote a specification file for this task (the path its " (ref :command "define" "Specification file") " names), read it and
@@ -13,7 +13,7 @@ treat its decisions as settled: follow its task breakdown, and leave a task it l
 user resolves the blocker.")
       "Run `jj status` first when you will need to tell your changes apart from existing ones at the end."
       (item "When the work will ship as a pull request, size the planned diff as the pull-request skill's " (ref :skill "pull-request" "Size") "
-says, and wait for the user's decision on any split before implementing.")))
+says; choose a recommended split, implement it, and report it.")))
   (section "Implement"
     (ol
       (item "Settle types and data paths before logic, as the code-design skill's " (ref :skill "code-design" "Types and paths before logic") " describes.")
@@ -33,7 +33,7 @@ result through its " (ref :skill "ui-design" "Rendering and looking") " and " (r
 " (ref :skill "execution-workflow" "Verifiable units") " describes.")
       "For behavior this machine cannot run, search the existing helpers, scripts, and configuration for a fixture,
 in-memory adapter, or substitute backend, and report the search and the remaining gap."
-      (item "Brief the verifier that CLAUDE.md delegation calls for as the review skill's " (ref :skill "review" "Reviewer brief") " describes, with the
+      (item "Brief the verifier that " (ref :instructions "main" "delegation") " calls for as the review skill's " (ref :skill "review" "Reviewer brief") " describes, with the
 lenses from " (ref :skill "review" "Lenses") " that the change touches (security for a security or data change). Reviewers on different
 lenses may run together. Fix each finding they return, or have an independent checker refute it as the
 review skill's " (ref :skill "review" "Refutation") " describes, and rerun the checks after each fix.")

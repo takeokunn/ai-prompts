@@ -27,8 +27,7 @@ using the review skill, " (ref :skill "review" "Comment review") ", and retain r
     "Rules and examples may quote the wording they prohibit. Read the surrounding paragraph to distinguish a claim
 from a named example; quotation marks or code fences alone do not settle the distinction.")
   (section "Cleaning a diff before review"
-    "Inspect each changed hunk against the merge base for the code tells. Fix in-scope defects and report others.
-This focused pass complements the whole-file prose scan and precedes review.")
+    "Inspect each changed hunk against the merge base for the code tells. Fix in-scope defects and report others.")
   (section "Reporting a finding"
     "Cite the file and line, explain the missing fact or incorrect behavior, and propose a concrete replacement.
 Apply prose cuts only when they preserve meaning; report changes that need the author's judgment."))

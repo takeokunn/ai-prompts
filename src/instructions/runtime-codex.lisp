@@ -1,7 +1,6 @@
 (instructions "runtime-codex"
   :targets ("codex")
   (section "codex_runtime_adapter"
-    "Apply the other sections in Codex with Codex tool semantics."
     (ul "When a prompt names a Claude-only mechanism, translate the intent to the Codex tools available in the current session instead of treating the name as a literal requirement.")
     (section "Tool mapping"
       (table :columns ("Claude Code mechanism" "Codex equivalent")
@@ -16,7 +15,7 @@
         (row "WebSearch / WebFetch" "`web.run`, when current external information is required.")
         (row "Reading an image" "`view_image`.")
         (row "Playwright MCP"
-             "Use Playwright MCP for browser verification and interaction checks; take screenshots as the ui-design skill's references/rendering.md describes.")))
+             (cell "Use Playwright MCP for browser verification and interaction checks; take screenshots as the ui-design skill's " (link (:reference "ui-design/rendering") "references/rendering.md") " describes."))))
     (section "aitools forms"
       "aitools does not take grep, find, or sed flags. Patterns and paths are positional."
       (table :columns ("Task" "Form")

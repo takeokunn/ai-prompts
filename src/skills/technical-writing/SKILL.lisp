@@ -3,7 +3,7 @@
   (section "Choosing the document type"
     "Choose the " (principle "Diátaxis") " form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.")
   (section "Sentence rules"
-    "Use concrete verbs and identify the actor. State prerequisites before steps and explain the reason for a constraint. Define unfamiliar terms on first use, verify runnable examples, and mark illustrative fragments. Check external claims using the investigation skill, " (ref :skill "investigation" "Checking external claims") ".")
+    "Use concrete verbs and identify the actor. State prerequisites before steps and explain the reason for a constraint. Define unfamiliar terms on first use, verify runnable examples, and mark illustrative fragments. Verify facts from outside the repository with the investigation skill, " (ref :skill "investigation" "Checking external claims") ".")
   (section "Terminology"
     "Use one term per concept and one concept per term, and replace a wrong term with the name of the thing itself, not with a more abstract word. Names the user gave or the project defines stand as given. When unsure whether a term is right, check maintained human-written documents in the field, such as official translations and widely used open source documentation; AI-generated text and other documents in the same repository do not show that a term is right. Quote a UI string exactly as the screen shows it, and tell the user about an error in it instead of correcting the quote. When the user flags a word or phrase, search the whole document for the same pattern and judge each instance in its sentence; do not apply a replacement table.")
   (section "Articles and long form"
@@ -11,7 +11,7 @@
   (section "Diagrams"
     "Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages. Follow each diagram with one to three sentences on what it omits or may mislead. Run `qa-mermaid-check <report>`, fix every NG block, and report the number of blocks checked.")
   (section "Japanese prose"
-    "Match the existing style. Draft first, then apply yomiyasu as a separate revision pass when required; its Japanese rules govern any conflict.")
+    "Match the existing style. Draft first, then apply yomiyasu as a separate revision pass; its Japanese rules govern any conflict.")
   (section "Checking docs against the code"
     "Trace each implementation claim to a reachable entry point and verify the named mechanism. Search for features described as unimplemented too. Classify claims as " (labels "prose-claim classes") ", and cite evidence. Pair retired names with similar names that remain current. When reversing a documented constraint, explain at the change site why the earlier rationale no longer applies if readers need that context.")
   (section "Cold read"
@@ -19,7 +19,7 @@
 A reader without the writer's context can identify missing prerequisites and unnecessary passages."
     (ol
       "Collect each artifact; put a non-file artifact in a separate scratch file. For docs and code comments give
-the reviewer the working tree. For a PR body give the body and its diff. Supply the real audience's context,
+the reviewer the working copy. For a PR body give the body and its diff. Supply the real audience's context,
 without the conversation or author rationale."
       "Ask a fresh context-free reviewer to state each artifact's purpose and reader action, list every confusion,
 and identify passages whose deletion loses nothing for that audience. Require file and line citations, and
