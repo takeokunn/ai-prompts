@@ -3,9 +3,9 @@
   :argument-hint "[message]"
   :description "Turn a request into an implementation-ready specification. Use when scope is unresolved before implementation."
   "Turn the user's request into a specification an implementer can start from without asking anything. Write only the
-specification file below, the long-run plan folder when needed, the Open Design project of " (ref :command "define" "Investigate") ", and
+specification file below, the long-run plan folder for an unattended or multi-day run, the Open Design project of " (ref :command "define" "Investigate") ", and
 probes and prototypes in a scratch directory outside every repository; leave other files, version control, and
-memory unchanged, and return memory candidates instead.
+memory unchanged, and return memory candidates.
 
 When the request is a factual question or a diagnosis, answer it as /ask does. When its implementation is already
 understood, tell the user to run /execute instead of writing a specification."
@@ -14,8 +14,8 @@ understood, tell the user to run /execute instead of writing a specification."
       "Separate the user's problem from the solution they proposed. Record the proposal as desired behavior, not as a
 fact about the current system, and look for a simpler way to solve the same problem."
       "Settle these request signals: \"all\" (enumerate the search scope and its exclusions), \"just\" or \"simple\"
-(callers, migrations, APIs, and tests downstream), a regression (when it changed and which other sites it
-reaches), an implied new capability (dependencies, cost, existing primitives), and a desired behavior (its
+(callers, migrations, APIs, and tests downstream), and a regression (when it changed and which other sites it
+reaches). Also settle an implied new capability (dependencies, cost, existing primitives), and a desired behavior (its
 owner, threshold, and constraints)."))
   (section "Investigate"
     (ol
@@ -34,7 +34,7 @@ and name the missing design as a gap."))
       (item "Where real alternatives exist, compare at least two design shapes as the code-design skill's " (ref :skill "code-design" "Comparing design shapes") " describes, giving each piece of state one owner. The alternatives include changing nothing and
 using an existing primitive.")
       (item "When only running code can settle a branch (performance, an unfamiliar API, a UX feel), build two or three
-prototypes in the scratch directory and decide from what they show; for a UX feel, compare them as the ui-design
+prototypes in the scratch directory and decide from what they show. For a UX feel, compare them as the ui-design
 skill's " (ref :skill "ui-design" "Visual decisions") " and " (ref :skill "ui-design" "Rendering and looking") " describe.")
       (item "When the testing skill's " (ref :skill "testing" "Choosing the method") " calls for model checking a design, write the TLA+ model in the
 scratch directory and run TLC before writing the specification. Copy the model next to the specification file,
@@ -81,9 +81,8 @@ it, and mark each requirement that rests on it."
 file in two concurrent tasks), its dependencies, its verification command, its references, and its constraints.
 Order the units so each ends with its checks passing, and give each the proof it needs: a test in the form the
 testing skill's " (ref :skill "testing" "Choosing the method") " selects, a check on the real artifact, or a measurement for a performance
-claim. When the work ships as pull requests, size each against the repository's PR size guideline, or the median
-of its recent merged pull requests. When one is larger, propose a split and ask the user before finalizing the
-breakdown."))
+claim. When the work ships as pull requests, size each as the pull-request skill's " (ref :skill "pull-request" "Size") " says,
+and settle any split with the user before finalizing the breakdown."))
     "A premise still assumed at handoff cannot support dependent tasks: list those tasks as blocked, apart from the ready
 ones.")
   (section "Check before returning"

@@ -73,7 +73,7 @@ outside, when the reader judges the group as a whole. Do not cut lists by a fixe
       "Visual difference has two jobs: drawing attention and telling things apart. Attention is a budget that stacked
 strong devices (saturated fill, heavy weight, border, motion, uppercase) spend; a marker (a small badge or icon
 repeated on every row) costs little. Spend it on the hero and on what needs action now."
-      (item "Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role (" (principle "WCAG 2.2 SC 1.4.1") "), keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme (" (principle "WCAG 2.2 SC 1.4.3") "), and keep control boundaries and focus indicators at least 3:1 (" (principle "WCAG 2.2 SC 1.4.11") ").")
+      (item "Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role (" (principle "WCAG 2.2 SC 1.4.1") "). Keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme (" (principle "WCAG 2.2 SC 1.4.3") "), and keep control boundaries and focus indicators at least 3:1 (" (principle "WCAG 2.2 SC 1.4.11") ").")
       "When the direction is open, build two or three named options with the real components and data, show them side by
 side, recommend one, and record the rejected options with their reasons.")
     "Do not cite these as evidence: the \"nine states of design\", the jam study, the Zeigarnik memory effect, or \"23

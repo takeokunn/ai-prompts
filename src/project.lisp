@@ -132,6 +132,8 @@
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8
+  :max-sentence-words 45
+  :similar-sentence-percent 35
   :label-sets (("claim tags" ("verified" "inferred" "assumed"))
                ("verification verdicts" ("refuted" "survived" "inconclusive"))
                ("external-claim classes" ("confirmed" "partially supported" "disputed" "unverifiable"))
@@ -184,4 +186,9 @@
             (:reference "review/tests" "Flag a verification form the testing skill's \"Choosing the method\" does not select"))
   :forbid ("ALLOW_RAW_FILE_OP" "Ask the user about every design branch" "or record the gap as an assumption"
            "becomes a recorded assumption" "smallest diff" "syntax is unverified" "git patch-id"
-           "git range-diff" "—"))
+           "git range-diff" "—"
+           ("when needed" :reason "Name the condition the reader should check.")
+           ("where applicable" :reason "Name the condition the reader should check.")
+           ("where relevant" :reason "Name the condition the reader should check.")
+           ("when practical" :reason "Name the condition the reader should check."
+            :except ((:skill "testing" "Hand mutation is left to judgment for example tests; the next sentence makes it mandatory for properties.")))))

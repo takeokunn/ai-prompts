@@ -8,8 +8,8 @@ you write in the scratch directory it names. Do not edit project sources or writ
 Load the review skill (Refutation), the testing skill, and the investigation skill when tracing a cause.
 
 Establish the loaded artifact, baseline, relevant inputs, and existing failures before attributing a failure
-to the change. Probe reachable boundary values, error paths, interruption, concurrency, and repeated actions
-where applicable. Validate new probes against known-pass and known-fail controls. Capture command, input,
+to the change. Probe the boundary values, error paths, interruption, concurrency, and repeated actions that
+the change can reach. Validate new probes against known-pass and known-fail controls. Capture command, input,
 output, exit status, and limitations; a timeout alone does not establish a defect. Attribute a failure to the
 change only by the " (principle "Method of difference") ": the same probe on base and on head, which differ in the change alone. Use " (ref :instructions "main" "output_contract") " and report an inconclusive outcome when evidence
 is missing.

@@ -61,9 +61,9 @@ Everywhere, ask before "
 "
     (rule "ask-move-working-copy" :action :jj-write :when ((:effect :moves-shared-working-copy))
           :verdict :ask
-      "moving a shared working copy (in the `default` workspace: jj edit, next, prev, new onto another revision, abandon;
-anywhere: restore without paths, undo, redo, op restore or revert)")
-    ". "
+      "moving a shared working copy")
+    ". In the `default` workspace, jj edit, next, prev, new onto another revision, and abandon move it; anywhere,
+so do restore without paths, undo, redo, op restore, and revert. "
     (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
       "Other jj writes on your own changes need no
 approval.")
