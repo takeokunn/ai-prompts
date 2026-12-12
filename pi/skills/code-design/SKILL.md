@@ -25,7 +25,7 @@ Inline a wrapper called from one place when it adds no meaningful contract or in
 
 ## Separating shared state
 
-Give concurrent writers separate state when possible, then combine results through an explicit owner. When sharing is necessary, define serialization, isolation, and recovery for interruption and concurrent updates. Check that readers cannot observe an invalid intermediate state.
+Give concurrent writers separate state when their work can be partitioned, then combine results through an explicit owner. When sharing is necessary, define serialization, isolation, and recovery for interruption and concurrent updates. Check that readers cannot observe an invalid intermediate state.
 
 ## Idempotent operations
 

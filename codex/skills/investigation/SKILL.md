@@ -17,7 +17,7 @@ Inspect relevant commits, discussions, and PRs. Attribute reasons to their autho
 
 ## Diagnosing a failure
 
-Reproduce the symptom with its input and environment unless that needs access you lack, a destructive step, or more time than the question is worth. List competing hypotheses with the evidence for and against each ([Analysis of Competing Hypotheses](https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf)), prefer evidence that can clear at least one, reject a hypothesis by disproof rather than by accumulating support, and state remaining uncertainty. Identify the suspected layer and choose the narrowest signal that can confirm or clear it. Ask whether the observed state is valid before treating it as a defect; report when reproduction was unavailable.
+Reproduce the symptom with its input and environment unless that needs access you lack, a destructive step, or more time than the question is worth. List competing hypotheses with the evidence for and against each ([Analysis of Competing Hypotheses](https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf)), prefer evidence that can clear at least one, reject a hypothesis by disproof rather than by accumulating support, and state remaining uncertainty. Before running a probe, write each hypothesis's predicted result and choose a probe whose predictions differ. Identify the suspected layer and choose the narrowest signal that can confirm or clear it. Ask whether the observed state is valid before treating it as a defect; report when reproduction was unavailable.
 
 For a moving bisection boundary, repeat the identical probe before narrowing further. If results vary, check concurrent processes, shared caches, and temporary path collisions; disappearance alone does not establish a cause. A counter inside a guard measures gated executions, so inspect the guard, and when it can skip the events you are counting, instrument them before it.
 
@@ -35,7 +35,7 @@ Use bounded traces, logs, or targeted instrumentation to locate a causal path. R
 
 ## Tracing registration before concluding absence
 
-Search direct and semantic references, then inspect manifests, dependency injection, imports, registries, routes, generated configuration, feature flags, reflection, and external exports as applicable. A missing direct call does not prove absence, and a test-only call does not prove production use. For a new registered member, trace a working sibling through discovery and registration. Inspect the generator or source behind generated documentation.
+Search direct and semantic references, then inspect manifests, dependency injection, imports, registries, routes, generated configuration, feature flags, reflection, and external exports that the system uses. A missing direct call does not prove absence, and a test-only call does not prove production use. For a new registered member, trace a working sibling through discovery and registration. Inspect the generator or source behind generated documentation.
 
 ## Checking a completion claim against the artifact
 

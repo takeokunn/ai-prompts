@@ -43,4 +43,4 @@ Keep license notices, public API explanations, external constraints, and issue l
 
 ## Limits of same-model review
 
-A fresh context reduces anchoring but a refuter using the same model can share the original blind spots. Record that limitation as a gap when it applies.
+A fresh context reduces anchoring but a refuter using the same model can share the original blind spots and show self-enhancement bias ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)). Record that limitation as a gap when it applies.

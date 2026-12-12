@@ -13,11 +13,11 @@ Review corrections, discovered procedures, and missed checks. Keep lessons likel
 
 ## No-prose: enforceable claims into checks
 
-For each proposed rule, identify its consumer and the observable failure it prevents. Put mechanically decidable properties in the normal test, formatter, linter, or boundary checker. Scan generated behavior when possible: a whole-file regex may match an example or comment rather than a violation. Demonstrate a failing counterexample and a passing control. For judgment-based rules, name the decision and evidence a reviewer needs instead of claiming automation enforces it.
+For each proposed rule, identify its consumer and the observable failure it prevents. Put mechanically decidable properties in the normal test, formatter, linter, or boundary checker. When generated output can be executed, scan its behavior: a whole-file regex may match an example or comment rather than a violation. Demonstrate a failing counterexample and a passing control. For judgment-based rules, name the decision and evidence a reviewer needs instead of claiming automation enforces it.
 
 ## Eval: blind comparison
 
-For an authorized comparison, fix the tasks and rubric before running, include a representative failure and an unaffected control, and hold runtime, model, and tools constant where practical. Report confounders and unmeasured claims.
+Before the first authorized comparison, fix the decision, cases, rubric, per-case run count, and decision threshold. Include a representative failure and an unaffected control. Use an [A/A test](https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf) on the same revision in both arms to establish the noise floor; set the threshold above it and call differences below the noise floor inconclusive. Count a difference only if it clears both. Follow "Comparing stochastic arms" for the comparison. Hide arm identities from the grader and vary their order to reduce [LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685). Hold runtime, model, and tools constant; report confounders and unmeasured claims.
 
 ## Authoring a skill, command, or agent
 

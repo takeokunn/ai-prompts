@@ -21,7 +21,7 @@ Obtain the required approval before opening a PR in another owner's repository. 
 
 ## Commits
 
-Keep one self-contained change per PR ([Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)) and split independently reviewable changes when appropriate. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.
+Keep one self-contained change per PR ([Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)) and split changes that can be reviewed independently. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.
 
 ## Title
 

@@ -29,7 +29,7 @@ Capture relevant existing behavior at its observable boundary before changing st
 
 ## Testing behavior, not implementation
 
-Assert results and externally visible effects rather than internal call order or private helper structure. Keep tests structure-insensitive and behavior-sensitive ([Test Desiderata](https://testdesiderata.com/)). Use an independent expected value from a specification, fixture, or captured artifact; do not calculate it with the subject. Parse generated output using its real consumer where feasible.
+Assert results and externally visible effects rather than internal call order or private helper structure. Keep tests structure-insensitive and behavior-sensitive ([Test Desiderata](https://testdesiderata.com/)). Use an independent expected value from a specification, fixture, or captured artifact; do not calculate it with the subject. When the real consumer is available, parse generated output with it.
 
 ## Designing cases
 
