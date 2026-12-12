@@ -64,7 +64,7 @@ target's copy.
 ## Deploying a change
 
 After the checks pass on `main`, CI commits the generated tree to `generated`, with the source commit in the
-message, and pushes nothing when the tree is unchanged. nixos-configuration's `ai-prompts` workflow polls
-`generated` every 15 minutes. When it has moved, the workflow updates the `ai-prompts` input, runs
-`nix flake check`, and pushes the lockfile commit only if the check passes. GitHub may start a scheduled run
-late. Each machine receives the change when it next pulls nixos-configuration and switches.
+message, and pushes nothing when the tree is unchanged. nixos-configuration's daily `update` workflow (02:00 JST)
+updates every flake input, `ai-prompts` included, runs `nix flake check`, and pushes the lockfile commit only if the
+check passes. GitHub may start a scheduled run late. Each machine receives the change when it next pulls
+nixos-configuration and switches.
