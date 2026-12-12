@@ -128,14 +128,12 @@ After all tracks return, dispatch one new `verification` agent for each track wi
       (item "Review findings, Unproven, " (label "qa finding status" "Refuted") ", Cleared.")
       (item "Gaps, including pre_existing lines and \"refutation ran on the same model as the review\" (the review skill, " (ref :skill "review" "Limits of same-model review") ")."))
     (section "Change map"
-      "Include when the PR changes a runtime flow or persisted data. Draw only behavior the code shows, and note where code and description differ."
+      "Include when the PR changes a runtime flow or persisted data. Draw only behavior the code shows, and note where code and description differ. Follow the technical-writing skill, " (ref :skill "technical-writing" "Diagrams") " for diagram conventions."
       (ul
         "A flowchart of components passed and where values are stored."
         "A sequence diagram per changed operation with `alt`, `opt`, and `loop` for failure paths, participants ordered caller, API, internal service, database, external; before and after side by side when the flow's shape changes."
         "For persisted data: changed and unchanged stores, an erDiagram when entities relate, a state diagram of one value across operations with a missing row as a state, a table of what each operation writes, and before and after example rows."
         "Deployment order and behavior while old and new versions coexist."
-        "Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages."
-        "Follow each diagram with one to three sentences on what it omits or may mislead."
         "Add a table of input combinations and results where they decide the outcome, and of a value's form per layer where it differs."))
     (section "Accepted-input requirements"
       "Produce when the PR changes an acceptance rule or the request asks. For each rule, give what it rejects and allows, including unstated conditions such as an optional part, any position, or no upper bound. Also give its source file:line and where its reason is written, or \"no reason found\"; where an accepted value is stored and matched, or \"unchecked\"; and how far it was checked (read, ported and compared, or run against the real library or server)."
