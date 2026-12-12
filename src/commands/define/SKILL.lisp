@@ -31,9 +31,8 @@ there following the open-design skill and cite the project and artifact. Without
 and name the missing design as a gap."))
   (section "Decide the design"
     (ol
-      "Where real alternatives exist, compare at least two design shapes as the code-design skill's \"Comparing design
-shapes\" describes, giving each piece of state one owner. The alternatives include changing nothing and
-using an existing primitive."
+      (item "Where real alternatives exist, compare at least two design shapes as the code-design skill's " (ref :skill "code-design" "Comparing design shapes") " describes, giving each piece of state one owner. The alternatives include changing nothing and
+using an existing primitive.")
       (item "When only running code can settle a branch (performance, an unfamiliar API, a UX feel), build two or three
 prototypes in the scratch directory and decide from what they show; for a UX feel, compare them as the ui-design
 skill's " (ref :skill "ui-design" "Visual decisions") " and " (ref :skill "ui-design" "Rendering and looking") " describe.")

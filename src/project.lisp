@@ -163,7 +163,7 @@
             (:skill "testing" "preconditions on the model's current state")
             (:skill "testing" "## Property strength")
             (:skill "testing" "scripted phase sequence with per-phase expectations are example tests")
-            (:skill "testing" "own GitHub owners (CLAUDE.md hard_rules), judged by the owner of the remote you push to, verify behavior with properties")
+            (:skill "testing" "own GitHub owners (CLAUDE.md \"hard_rules\"), judged by the owner of the remote you push to, verify behavior with properties")
             (:skill "testing" "check the invariants the requirement promises with TLC")
             (:skill "testing" "state the contract in Lean 4")
             (:skill "testing" "Add no test library, model, or proof tool")

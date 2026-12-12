@@ -3,7 +3,7 @@
   (section "pi_runtime_adapter"
     "Apply the other sections in pi with pi's tools."
     (ul "When a prompt names a Claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement."
-        "pi runs no hooks: the guardrail hook that hard_rules mentions does not run here, so nothing blocks a forbidden command for you. Apply hard_rules yourself before every command.")
+        (item "pi runs no hooks: the guardrail hook that " (ref :instructions "main" "hard_rules") " mentions does not run here, so nothing blocks a forbidden command for you. Apply " (ref :instructions "main" "hard_rules") " yourself before every command."))
     (section "Tool mapping"
       (table :columns ("Claude Code mechanism" "pi equivalent")
         (row "Agent tool / sub-agents / subagent_type"

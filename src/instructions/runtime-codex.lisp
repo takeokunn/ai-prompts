@@ -11,7 +11,7 @@
              "The `request_user_input` tool the session exposes, when the current mode permits it; otherwise ask the user a concise blocking question.")
         (row "run_in_background"
              "Start the process with `exec_command`, keep its session id, and poll it with `write_stdin` or `wait` before finishing.")
-        (row "Bash / Read" "`exec_command`; file reads and searches follow environment_facts.")
+        (row "Bash / Read" (cell "`exec_command`; file reads and searches follow " (ref :instructions "main" "environment_facts") "."))
         (row "Edit / Write" "`apply_patch`, or an aitools write.")
         (row "WebSearch / WebFetch" "`web.run`, when current external information is required.")
         (row "Reading an image" "`view_image`.")

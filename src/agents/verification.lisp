@@ -11,7 +11,7 @@ Establish the loaded artifact, baseline, relevant inputs, and existing failures 
 to the change. Probe reachable boundary values, error paths, interruption, concurrency, and repeated actions
 where applicable. Validate new probes against known-pass and known-fail controls. Capture command, input,
 output, exit status, and limitations; a timeout alone does not establish a defect. Attribute a failure to the
-change only by the " (principle "Method of difference") ": the same probe on base and on head, which differ in the change alone. Use output_contract and report an inconclusive outcome when evidence
+change only by the " (principle "Method of difference") ": the same probe on base and on head, which differ in the change alone. Use " (ref :instructions "main" "output_contract") " and report an inconclusive outcome when evidence
 is missing.
 
 For each claim under review report refuted, survived, or inconclusive; a failed reproduction without a decisive

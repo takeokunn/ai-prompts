@@ -5,7 +5,7 @@
   :claude-code (("disable-model-invocation" :true))
   :codex (("policy" (("allow_implicit_invocation" :false))))
   :pi (("disable-model-invocation" :true))
-  "Implement the requested task, verify it, and land it as CLAUDE.md hard_rules allows."
+  "Implement the requested task, verify it, and land it as CLAUDE.md " (ref :instructions "main" "hard_rules") " allows."
   (section "Prepare"
     (ol
       (item "When /define wrote a specification file for this task (the path its " (ref :command "define" "Specification file") " names), read it and
@@ -18,13 +18,11 @@ decision before implementing."))
   (section "Implement"
     (ol
       (item "Settle types and data paths before logic, as the code-design skill's " (ref :skill "code-design" "Types and paths before logic") " describes.")
-      "Before removing or migrating a definition, search for the identifier itself, including declarations, comments,
-and test doubles. Before adding a member to a family, follow the investigation skill's \"Tracing registration
-before concluding absence\"."
+      (item "Before removing or migrating a definition, search for the identifier itself, including declarations, comments,
+and test doubles. Before adding a member to a family, follow the investigation skill's " (ref :skill "investigation" "Tracing registration before concluding absence") ".")
       (item "Verify behavior in the form the testing skill's " (ref :skill "testing" "Choosing the method") " selects, including any model check or proof
 it requires. For a defect a test can reproduce cheaply, write that test first and watch it fail (the testing
-skill, " (ref :skill "testing" "Failing test first") "). Before a refactor, pin the current behavior (the testing skill, \"Pinning behavior
-before a refactor\"). A user instruction not to write tests takes precedence. Document changed public behavior.")
+skill, " (ref :skill "testing" "Failing test first") "). Before a refactor, pin the current behavior (the testing skill, " (ref :skill "testing" "Pinning behavior before a refactor") "). A user instruction not to write tests takes precedence. Document changed public behavior.")
       (item "When the task commits, put structural changes (refactors) and behavior changes in separate commits: reverting a
 structural commit must leave behavior unchanged. Create and split commits with jj, passing explicit paths. The
 pull-request skill's " (ref :skill "pull-request" "Commits") " governs how a whole pull request is split.")
