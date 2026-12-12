@@ -37,4 +37,4 @@ Identify one or two facts on which the change's safety depends and record their 
   (section "Comment review"
     "Keep license notices, public API explanations, external constraints, and issue links. For a workaround explaining a defect in this code, investigate correcting the cause; retain a constraint that remains necessary to understand behavior.")
   (section "Limits of same-model review"
-    "A fresh context reduces anchoring but a refuter using the same model can share the original blind spots. Record that limitation as a gap when it applies."))
+    "A fresh context reduces anchoring but a refuter using the same model can share the original blind spots and show self-enhancement bias (" (principle "LLM-as-a-judge biases") "). Record that limitation as a gap when it applies."))

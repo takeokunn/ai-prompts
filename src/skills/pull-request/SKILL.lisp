@@ -9,7 +9,7 @@
   (section "Draft PRs in other owners' repositories"
     "Obtain the required approval before opening a PR in another owner's repository. Show the repository, base and head, changes, and verification results. Open it as Draft; leave the ready-for-review decision to the user.")
   (section "Commits"
-    "Keep one self-contained change per PR (" (principle "Small CLs") ") and split independently reviewable changes when appropriate. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.")
+    "Keep one self-contained change per PR (" (principle "Small CLs") ") and split changes that can be reviewed independently. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.")
   (section "Title"
     "Follow repository rules and recent merged PR language. Otherwise use the " (principle "Conventional Commits") " form `<type>[optional scope]: <description>`, and describe the actual outcome with every claim supported by the diff.")
   (section "Body"

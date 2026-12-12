@@ -11,6 +11,6 @@
   (section "Reader load"
     "Inline a wrapper called from one place when it adds no meaningful contract or independently useful name.")
   (section "Separating shared state"
-    "Give concurrent writers separate state when possible, then combine results through an explicit owner. When sharing is necessary, define serialization, isolation, and recovery for interruption and concurrent updates. Check that readers cannot observe an invalid intermediate state.")
+    "Give concurrent writers separate state when their work can be partitioned, then combine results through an explicit owner. When sharing is necessary, define serialization, isolation, and recovery for interruption and concurrent updates. Check that readers cannot observe an invalid intermediate state.")
   (section "Idempotent operations"
     "Compute the required change from current observed state, not an assumption about the previous attempt. Make retries converge, including after interruption or an unknown outcome. For file replacement, write and validate a temporary file on the target filesystem, then rename it into place; define cleanup and durability when required by the contract."))

@@ -29,6 +29,8 @@
                 "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf")
                ("Analysis of Competing Hypotheses"
                 "https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf")
+               ("Conceptual integrity"
+                "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
                ("Common random numbers"
                 "https://econpapers.repec.org/article/inmormnsc/v_3a38_3ay_3a1992_3ai_3a6_3ap_3a884-908.htm")
                ("Complete mediation"
@@ -79,6 +81,8 @@
                 "https://archive.dni.gov/files/documents/ICD/ICD-203.pdf")
                ("Lateral reading"
                 "https://stacks.stanford.edu/file/druid:yk133ht8603/Wineburg%20McGrew_Lateral%20Reading%20and%20the%20Nature%20of%20Expertise.pdf")
+               ("LLM-as-a-judge biases"
+                "https://arxiv.org/abs/2306.05685")
                ("List-detail layout"
                 "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail")
                ("Make illegal states unrepresentable"
@@ -187,6 +191,11 @@
   :forbid ("ALLOW_RAW_FILE_OP" "Ask the user about every design branch" "or record the gap as an assumption"
            "becomes a recorded assumption" "smallest diff" "syntax is unverified" "git patch-id"
            "git range-diff" "—"
+           ("where practical" :reason "Name the condition the reader should check.")
+           ("when possible" :reason "Name the condition the reader should check.")
+           ("as applicable" :reason "Name the condition the reader should check.")
+           ("where feasible" :reason "Name the condition the reader should check.")
+           ("when appropriate" :reason "Name the condition the reader should check.")
            ("when needed" :reason "Name the condition the reader should check.")
            ("where applicable" :reason "Name the condition the reader should check.")
            ("where relevant" :reason "Name the condition the reader should check.")
