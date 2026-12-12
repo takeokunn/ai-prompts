@@ -1,9 +1,8 @@
 (instructions "runtime-codex"
   :targets ("codex")
   (section "codex_runtime_adapter"
-    "The other sections and the skills were written for Claude Code. Apply them in Codex with Codex tool semantics."
-    (ul "When a prompt names a Claude-only mechanism, translate the intent to the Codex tools available in the current session instead of treating the name as a literal requirement."
-        "If the user's instructions conflict with a skill's instructions, follow the user's instructions.")
+    "Apply the other sections in Codex with Codex tool semantics."
+    (ul "When a prompt names a Claude-only mechanism, translate the intent to the Codex tools available in the current session instead of treating the name as a literal requirement.")
     (section "Tool mapping"
       (table :columns ("Claude Code mechanism" "Codex equivalent")
         (row "Agent tool / sub-agents / subagent_type"

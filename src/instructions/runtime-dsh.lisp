@@ -1,7 +1,7 @@
 (instructions "runtime-dsh"
   :targets ("dsh")
   (section "dsh_runtime_adapter"
-    "The other sections and the skills were written for Claude Code. Apply them here with dsh's tools."
+    "Apply the other sections here with dsh's tools."
     (ul "environment_facts' zsh note covers Claude Code and Codex only: dsh's `bash` tool runs `bash -c`."
         "hard_rules' hook override (`ALLOW_DESTRUCTIVE_GIT=1`) has no dsh counterpart. A PreToolUse guard still blocks destructive git and jj commands and secret paths for `bash`, `read`, `write` and `edit`; its message arrives as the tool error. Treat it as a boundary and do not retry with another spelling."
         "The `bash` tool call must include its `description` argument; a call without it fails."

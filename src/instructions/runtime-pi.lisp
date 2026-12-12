@@ -1,9 +1,8 @@
 (instructions "runtime-pi"
   :targets ("pi")
   (section "pi_runtime_adapter"
-    "The other sections and the skills were written for Claude Code. Apply them in pi with pi's tools."
+    "Apply the other sections in pi with pi's tools."
     (ul "When a prompt names a Claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement."
-        "If the user's instructions conflict with a skill's instructions, follow the user's instructions."
         "pi runs no hooks: the guardrail hook that hard_rules mentions does not run here, so nothing blocks a forbidden command for you. Apply hard_rules yourself before every command.")
     (section "Tool mapping"
       (table :columns ("Claude Code mechanism" "pi equivalent")
