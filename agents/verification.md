@@ -1,6 +1,6 @@
 ---
 name: verification
-description: "Use to attack a claim that something works, or to refute review findings before they are acted on, by running the commands the brief names and probes of your own."
+description: Use to attack a claim that something works, or to refute review findings before they are acted on, by running the commands the brief names and probes of your own.
 model: claude-sonnet-5-5
 effort: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: jujutsu
-description: "Use for jj version control, including shared workspaces, history edits, conflicts, recovery, and pushing."
+description: Use for jj version control, including shared workspaces, history edits, conflicts, recovery, and pushing.
 metadata:
   version: "1.5.0"
 ---

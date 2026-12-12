@@ -19,4 +19,3 @@ When cached data depend on mutable objects, ensure every mutation that can chang
 ## Publishing
 
 For file publication use the code-design skill. Before publication, a failed attempt must preserve the existing target and clean up only its own temporary file. For an `open` with `:if-exists nil`, retry a bounded number of times only when it returns `nil`; propagate other errors.
-

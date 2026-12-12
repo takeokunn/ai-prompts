@@ -26,36 +26,14 @@ def forbid(text, pattern, label):
     check(re.search(pattern, text, re.I | re.S) is None, label)
 
 
-def frontmatter(path, fields):
-    text = path.read_text()
-    check(bool(text.strip()), f"empty input: {path}")
-    match = re.match(r"\A---\n(.*?)\n---(?:\n|$)", text, re.S)
-    if not match:
-        failures.append(f"missing frontmatter: {path}")
-        return {}
-    result = dict(re.findall(r"^([\w-]+):\s*(.+)$", match.group(1), re.M))
-    for key in fields:
-        check(bool(result.get(key, "").strip(' \"\'')), f"missing {key}: {path}")
-    return result
+# prompt-generator enforces frontmatter, size limits, and the description budget; see src/.
+def frontmatter(path):
+    match = re.match(r"\A---\n(.*?)\n---(?:\n|$)", path.read_text(), re.S)
+    return dict(re.findall(r"^([\w-]+):\s*(.+)$", match.group(1), re.M)) if match else {}
 
 
-def byte_limit(data, limit):
-    return len(data) <= limit
-
-
-# Exercise the exact byte-limit predicate on both sides of the boundary.
-check(byte_limit(b"x" * 9000, 9000), "budget fixture: limit rejected")
-check(not byte_limit(b"x" * 9001, 9000), "budget fixture: one byte over accepted")
-print("budget fixtures: 2 assertions (9000 and 9001 bytes)")
-
-claude_path = prompts / "instructions/CLAUDE.md"
-claude_bytes = claude_path.read_bytes()
-claude = claude_bytes.decode()
+claude = (prompts / "instructions/CLAUDE.md").read_text()
 check(bool(claude.strip()), "CLAUDE.md is empty")
-lines = len(claude.splitlines())
-print(f"CLAUDE.md bytes={len(claude_bytes)} limit=9000 lines={lines} limit<200")
-check(byte_limit(claude_bytes, 9000), "CLAUDE.md exceeds 9000 bytes")
-check(lines < 200, "CLAUDE.md has 200 or more lines")
 
 commands = {"ask": "[question]", "define": "[message]", "execute": "[task-description]", "qa": "[pr-number-or-url]"}
 expected_skills = set("execution-workflow investigation testing code-design trust-boundaries review prompt-engineering technical-writing ai-slop-detector performance-benchmarking pull-request ui-design jujutsu nix-ecosystem common-lisp-ecosystem emacs-lisp-ecosystem".split())
@@ -67,34 +45,9 @@ for kind, actual, expected in (("commands", actual_commands, set(commands)), ("s
     print(f"{kind}: actual={len(actual)} expected={len(expected)}")
     check(actual == expected, f"{kind} mismatch: missing={sorted(expected - actual)} extra={sorted(actual - expected)}")
 
-l1 = 0
 for name in sorted(actual_commands):
     path = prompts / "commands" / name / "SKILL.md"
-    if not path.is_file():
-        failures.append(f"missing {path}")
-        continue
-    fm = frontmatter(path, ("description", "argument-hint"))
-    check(fm.get("argument-hint") == commands.get(name), f"argument-hint mismatch: {path}")
-    l1 += len(fm.get("description", "").strip(' \"\'').encode())
-for name in sorted(actual_skills):
-    path = skills / name / "SKILL.md"
-    if not path.is_file():
-        failures.append(f"missing {path}")
-        continue
-    fm = frontmatter(path, ("name", "description"))
-    check(fm.get("name", "").strip(' \"\'') == name, f"name mismatch: {path}")
-    l1 += len(fm.get("description", "").strip(' \"\'').encode())
-for name in sorted(actual_agents):
-    path = prompts / "agents" / (name + ".md")
-    fm = frontmatter(path, ("name", "description"))
-    check(fm.get("name", "").strip(' \"\'') == ("Explore" if name == "explore" else name), f"name mismatch: {path}")
-    l1 += len(fm.get("description", "").strip(' \"\'').encode())
-for path in sorted(list((prompts / "commands").glob("*/SKILL.md")) + list(skills.glob("*/SKILL.md"))):
-    count = len(path.read_text().splitlines())
-    print(f"skill lines: {path} {count}")
-    check(count < 500, f"SKILL.md has 500 or more lines: {path}")
-print(f"L1 description bytes={l1} limit=4000")
-check(l1 > 0 and l1 <= 4000, "L1 descriptions empty or exceed 4000 bytes")
+    check(frontmatter(path).get("argument-hint") == commands.get(name), f"argument-hint mismatch: {path}")
 
 # nixos-configuration compares this list with the owners its guards trust.
 owner_match = re.search(r"GitHub owners?\s*\(([^)]*)\)", claude, re.I | re.S)

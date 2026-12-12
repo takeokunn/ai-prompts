@@ -15,17 +15,35 @@ as the flake input `ai-prompts` and installs each file for every agent.
 The global instructions live under `instructions/` so that an agent working in this repository does not load
 them a second time as project instructions.
 
+The Markdown is generated. Each file has a source under `src/` at the same path with `.lisp` in place of `.md`,
+written in [prompt-generator](https://github.com/nerima-lisp/prompt-generator)'s
+[source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/). `src/project.lisp` holds the
+description budget and the facts, values that configuration also needs; `facts.json` is generated from it.
+
+## Changing a prompt
+
+1. Edit the source under `src/`, never the Markdown.
+2. Run `nix run . -- generate src .` to rewrite the Markdown and `facts.json`.
+3. Run `nix flake check`.
+4. Commit the source and the generated files together and push to `main`.
+
+A reference to another section is written as `(ref :skill "testing" "Choosing the method")`; the check fails
+when that section is renamed or removed, and when the Markdown differs from what the sources generate.
+
 ## Checks
 
-```sh
-python3 tests/check.py
-```
+`nix flake check` runs two checks, and CI runs it on pushes to `main` and on pull requests:
 
-The script checks frontmatter, the expected sets of skills, commands, and agents, size budgets, and phrases
-that other files depend on. CI runs it on every push. nixos-configuration separately checks that the GitHub
-owner list in `instructions/CLAUDE.md` matches the owners its guards trust.
+- `generated`: prompt-generator checks references, frontmatter, size limits, the description budget, and
+  facts, and that the committed Markdown is what `src/` generates.
+- `content`: `tests/check.py` checks the expected sets of skills, commands, and agents, the commands'
+  argument hints, and phrases that other files and tools depend on.
+
+nixos-configuration separately checks that the GitHub owner list in `instructions/CLAUDE.md` matches the owners
+its guards trust.
 
 ## Deploying a change
 
-After a push to `main`, nixos-configuration picks up the change when its lockfile moves: the daily update
-workflow does this, or run `nix flake update ai-prompts` there.
+nixos-configuration's `ai-prompts` workflow polls this repository every 15 minutes. When `main` has moved, it
+updates the `ai-prompts` input, runs `nix flake check`, and pushes the lockfile commit only if the check passes.
+Each machine receives the change at its next switch.
