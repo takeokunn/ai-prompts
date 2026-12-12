@@ -25,12 +25,10 @@
       generatorFor = system: nixpkgs.lib.getExe prompt-generator.packages.${system}.default;
     in
     {
-      apps = forAllSystems (system: {
-        default = {
-          type = "app";
-          program = generatorFor system;
-          meta.description = "Run prompt-generator: generate or check src against the Markdown";
-        };
+      packages = forAllSystems (system: {
+        default = nixpkgs.legacyPackages.${system}.runCommand "ai-prompts" { } ''
+          ${generatorFor system} generate ${self}/src $out
+        '';
       });
 
       checks = forAllSystems (
@@ -39,12 +37,8 @@
           pkgs = nixpkgs.legacyPackages.${system};
         in
         {
-          generated = pkgs.runCommand "ai-prompts-generated" { } ''
-            ${generatorFor system} check ${self}/src ${self}
-            touch $out
-          '';
           content = pkgs.runCommand "ai-prompts-content" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-            python3 -I ${self}/tests/check.py ${self}
+            python3 -I ${self}/tests/check.py ${self.packages.${system}.default}
             touch $out
           '';
         }
