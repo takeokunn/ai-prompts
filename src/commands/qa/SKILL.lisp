@@ -45,7 +45,7 @@
   (section "Choose the depth"
     (ul
       "`full`: bring-up can be derived and the PR changes a file that affects runtime behavior."
-      "`review`: everything else, including tests-, docs-, or lint-only PRs and PRs whose bring-up the infra lens cannot derive (cite its file:line). Skip Probe; prove findings with tests, scripts, and type checks in the QA worktree. Status is at best warning, with \"probes not run\" as a gap.")
+      "`review`: everything else, including tests-, docs-, or lint-only PRs and PRs whose bring-up the infra lens cannot derive (cite its file:line). A tool missing from PATH does not choose this depth until `nix run nixpkgs#<tool>` or the repository's development shell has failed once. Skip Probe; prove findings with tests, scripts, and type checks in the QA worktree. Status is at best warning, with \"probes not run\" as a gap.")
     "Write the depth and its reason at the top of the report. A depth the request names overrides this.")
   (section "Classify the change"
     "Group changed paths by repository indicators, not extensions. Record each class's deciding definition and unclassified groups."
@@ -100,7 +100,7 @@ For a stacked PR whose lower PR has a ledger, cite its finding ID instead of rep
   (section "Prove, attribute, and refute"
     "Apply the review skill's " (ref :skill "review" "Proof tiers") ", " (ref :skill "review" "What not to flag") ", and " (ref :skill "review" "Pre-existing versus introduced") ". For critical and important correctness, security, and data findings, tier 4 and Unproven follow " (ref :skill "review" "Proof tiers") ". Record pre_existing findings under Gaps.
 
-State each finding as input, actual result, and required result, with the CLAUDE.md output_contract severity and no adjective the evidence does not carry.
+State each finding as input, actual result, and required result, with the CLAUDE.md output_contract severity and no adjective the evidence does not carry. Set severity by the impact the finding would have if true: missing proof makes a critical or important finding Unproven at that severity, never a lower one, so it cannot leave the refutation step by losing proof.
 
 Rerun failed and unmet probes in an isolated merge-base workspace with the same shell, order, and concurrency; classify each pr_caused, pre_existing, or unattributed, recording the command that would settle an unattributed one. Report a runner that never reached the artifact as a setup failure.
 

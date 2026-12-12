@@ -88,14 +88,17 @@ breakdown."))
     "A premise still assumed at handoff cannot support dependent tasks: list those tasks as blocked, apart from the ready
 ones.")
   (section "Check before returning"
-    "Check that every factual premise is verified or its dependent tasks are listed as blocked, every Outstanding issue
-meets its definition, a simpler alternative was considered, acceptance is observable, and each task is ready or
-names its blocker. Give a fresh-context agent the specification and the repository, without your reasoning, and
-ask it to assume the plan was implemented and failed (" (principle "Premortem") "), list the most plausible
-causes, and check each load-bearing premise against source as the review skill's " (ref :skill "review" "Refutation") " describes. Fold
-each confirmed objection into the specification and list each unconfirmed one as an Outstanding issue with the
-tasks it blocks. Then run the ai-slop-detector skill and the technical-writing skill's " (ref :skill "technical-writing" "Cold read") "; the
-specification counts as prose for other readers.")
+    "Return only after all three steps:"
+    (ol
+      "Check that every factual premise is verified or its dependent tasks are listed as blocked, every Outstanding
+issue meets its definition, a simpler alternative was considered, acceptance is observable, and each task is ready
+or names its blocker."
+      (item "Give a fresh-context agent the specification and the repository, without your reasoning, and ask it to assume
+the plan was implemented and failed (" (principle "Premortem") "), list the most plausible causes, and check each
+load-bearing premise against source as the review skill's " (ref :skill "review" "Refutation") " describes. Fold each confirmed objection into
+the specification and list each unconfirmed one as an Outstanding issue with the tasks it blocks.")
+      (item "Run the ai-slop-detector skill and the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " on the specification, which
+counts as prose for other readers, and name both in the reply.")))
   (section "Specification file"
     "Write the specification, and every later revision, to
 `${XDG_STATE_HOME:-$HOME/.local/state}/specs/<repository name>/<YYYYMMDD>-<slug>.md`, outside every repository, and
