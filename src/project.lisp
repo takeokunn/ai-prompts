@@ -155,7 +155,7 @@
                  ("working copy" "The files of one workspace on disk, which jj snapshots into that workspace's `@` revision.")
                  ("project root" "The directory the task is confined to: the repository or workspace the user named, the workspace an orchestrator assigns, or a workspace the task has you create and use as the root."))))
   :actions (:push :merge :post :delete :release :deploy :jj-write :retry-blocked-command
-            :use-override-prefix :change-gate :change-configuration :edit-prompts)
+            :use-override-prefix :change-gate :change-configuration :edit-prompts :mark-ready :signal-process)
   :dimensions ((:owner :own :other)
                (:branch :default :shared :private)
                (:history :fast-forward :rewrite)
@@ -165,7 +165,7 @@
                (:effect :moves-shared-working-copy :local)
                (:approval :granted :missing)
                (:defect :demonstrated :undemonstrated))
-  :exhaustive ((:push (:owner :other)) (:post (:owner :other)) :release :deploy)
+  :exhaustive (:push (:post (:owner :other)) :release :deploy :merge :delete :jj-write)
   :require ((:instructions "main" "In repositories under your own GitHub owners (`takeokunn`")
             (:instructions "main" "Open each pull request there as a draft")
             (:command "qa" "critical and important correctness, security, and data findings, tier 4")

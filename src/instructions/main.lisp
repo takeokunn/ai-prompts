@@ -2,12 +2,11 @@
   :max-bytes 9000
   :max-lines 199
   (section "environment_facts"
-    "The Bash tool and the Codex shell run zsh; use `bash -c` only for Bash-only syntax. When a CLI identity is wrong,
-inspect the environment variables that override it without printing values.
+    "The Bash tool and the Codex shell run zsh; use `bash -c` only for Bash-only syntax. If a CLI identity is wrong, inspect its overriding environment variables without printing values.
 
-ghq clones are bare at `<repo>.git/`; edit in their `.worktrees/` directories. Other sessions share the working
-tree, the nix store, and gbrain: keep their changes, stop only processes you started, and leave the user's tmux
-session alone.
+ghq clones are bare at `<repo>.git/`; edit in their `.worktrees/` directories. Other sessions share the working copy, nix store, and gbrain: keep their changes and leave the user's tmux session alone. "
+    (rule "signal-others" :action :signal-process :when ((:work :others)) :verdict :forbid "Stop only processes you started.")
+    "
 
 Use git for reads, jj for every VCS write, and gh for GitHub. Pass `--ignore-working-copy` to read-only jj history
 queries; fetch with explicit `--remote` and `--branch`. Without `.jj/` at the directory root, do the file work and
@@ -30,6 +29,8 @@ merged, unused workspace")
     " without asking. "
     (rule "own-pull-request" :action :post :when ((:owner :own) (:item :pull-request)) :verdict :ask
       "Open a pull request there only when the task says so.")
+    " "
+    (rule "own-push-bookmark" :action :push :when ((:owner :own) (:branch :shared :private)) :verdict :allow "Push non-default bookmarks freely.")
     "
 
 In repositories under other owners, "
@@ -39,12 +40,18 @@ In repositories under other owners, "
 "
     (rule "other-push-default" :action :push :when ((:owner :other) (:branch :default)) :verdict :ask
       "before pushing to the default branch")
-    "; name the repository and branch, the change, and the verification result.
+    "; name the repository, base and head, change, and verification result.
 "
     (rule "other-push-bookmark" :action :push :when ((:owner :other) (:branch :shared :private))
           :verdict :allow
       "Push non-default bookmarks freely.")
-    " Open each pull request there as a draft and leave `gh pr ready` to the user.
+    " Open each pull request there as a draft. "
+    (rule "other-pr-ready" :action :mark-ready :when ((:owner :other)) :verdict :forbid "Leave `gh pr ready` to the user.")
+    " "
+    (rule "other-merge" :action :merge :when ((:owner :other)) :verdict :ask "Ask before merging there.")
+    " "
+    (rule "other-delete-own" :action :delete :when ((:owner :other) (:work :own)) :verdict :ask "Ask before deleting your work there.")
+    "
 
 Everywhere, ask before "
     (rule "ask-release" :action :release :verdict :ask "a release")
@@ -52,7 +59,7 @@ Everywhere, ask before "
     (rule "ask-deploy" :action :deploy :verdict :ask "a deploy")
     ", "
     (rule "ask-force-push" :action :push :when ((:branch :default :shared) (:history :rewrite))
-          :verdict :ask :overrides ("own-push-default" "other-push-bookmark")
+          :verdict :ask :overrides ("own-push-default" "other-push-bookmark" "own-push-bookmark")
       "a force push to a shared branch")
     ", "
     (rule "ask-delete-others" :action :delete :when ((:work :others)) :verdict :ask
@@ -67,8 +74,10 @@ so do restore without paths, undo, redo, op restore, and revert. "
     (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
       "Other jj writes on your own changes need no
 approval.")
-    " Commit with explicit paths so other sessions' changes stay out. An approval covers only the operation it
-names.
+    " Commit with explicit paths so other sessions' changes stay out. Approval covers only the named operation. "
+    (rule "others-jj-write" :action :jj-write :when ((:change :others)) :verdict :forbid :overrides ("ask-move-working-copy")
+      "Do not rewrite others' changes.")
+    "
 
 When a hook blocks a command, "
     (rule "hook-block" :action :retry-blocked-command :verdict :forbid
@@ -102,15 +111,11 @@ asks."))
     "On a multi-step task, first restate the goal and the completion condition in one sentence.
 
 Decide reversible branches by taking the recommended option, and report it. Ask only about actions " (ref :instructions "main" "hard_rules") "
-gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can run instead
-of handing them to the user. Say when the request's premise contradicts the source; \"do not do this\" is a valid
-answer. Check that the behavior does not already exist.
+gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can. Say when the request contradicts the source; \"do not do this\" is valid. Check that the behavior does not already exist.
 
-The default bar is the thorough result: do all in-scope work, including same-kind defects in code you touched and
-review findings on your change. Keep the mechanism small: remove before adding, and add an abstraction or
+Do all in-scope work, including same-kind defects in touched code and review findings. Keep the mechanism small: remove before adding, and add an abstraction or
 defensive branch only for an input that reaches it. Stop when the requested result is verified; report other
-improvements. An iteration or resource limit is not completion: report what remains. When the user delegates a
-choice, pick the option that reaches the ideal end state and say what it cost.
+improvements. An iteration or resource limit is not completion: report what remains. When delegated a choice, pick the ideal end state and say what it cost.
 
 End each unit of work with its tests and checks passing, so every stopping point is clean.
 
@@ -120,14 +125,12 @@ Script a non-trivial repeated edit or check: do the first unit by hand and confi
 a mistake recurs, commit a check (lint, test, flake check) that catches it.")
   (section "evidence"
     "Tag claims verified (observed by a cited read or command), inferred (derived), or assumed (unchecked), dismissals
-included, and cite file:line or the command for each consequential claim. State uncertainty in words, not scores.
-Estimate effort only when asked, from a measured rate, tagged inferred.
+included, and cite file:line or the command for each consequential claim. State uncertainty in words, not scores. Estimate effort only when asked, from a measured rate, tagged inferred.
 
-Prove behavior on the real artifact; static checks do not establish runtime behavior. Before claiming a check
+Prove behavior on the real artifact; static checks do not prove runtime behavior. Before claiming a check
 passed, confirm nonempty inputs that include new files, the selected-test count, the assertions, and the exit
 status. When a check fails unexpectedly, suspect the observation first: establish the baseline, confirm the runner
-loaded the changed source, and rerun parallel failures alone before calling it a regression. A timeout or silence
-shows only that the command did not finish.
+loaded the changed source, and rerun parallel failures alone before calling it a regression. A timeout or silence means only that the command did not finish.
 
 Report a failure with the evidence needed to resume; never mask it with a broad catch, a fabricated result, or a
 silent fallback. After a tool fails, try its stated alternative once, then name the blocker. After a partial
@@ -137,16 +140,14 @@ external operation, establish what took effect before retrying. Report checks th
 large for this context so that only a summary returns. Do a single read, lookup, or search yourself.
 
 Have a non-trivial change verified by a subagent that has not seen this conversation, given the diff and the
-specification but not your report: a worker judges its own work too kindly. A change is trivial when its diff
-alone confirms it (typo, rename, configuration value). A verifier skips what a passing check established.
+specification but not your report: a worker judges its own work too kindly. A trivial diff confirms itself (typo, rename, configuration value). A verifier skips what passing checks established.
 
 Write briefs and fix rounds as the execution-workflow skill's " (ref :skill "execution-workflow" "Dispatch briefs") " says. Research and review agents
 write only probes in a scratch directory the brief names. Subagents return questions for the user to the parent.")
   (section "output_contract"
     "Subagent reports and reports written to files carry status (success, warning with a named gap, or error), summary,
 evidence (file:line or command, tagged), verification (commands and exit statuses, or why none ran), and gaps
-(omit when empty). Rank findings " (label "severity" "critical") " (security, data loss, breaking change), important (logic, error
-handling, performance), or suggestion (style, docs).")
+(omit when empty). Rank findings by impact if true: " (label "severity" "critical") " (security, data loss, breaking change), " (label "severity" "important") " (wrong result, unhandled error, performance regression), or " (label "severity" "suggestion") " (docs, readability).")
   (section "output_discipline"
     "Comment only a license, a public API's contract, an external constraint, or an issue link; where a comment would
 explain a workaround in your own code, fix the code. Keep existing rationale comments outside your diff. Check
