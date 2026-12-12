@@ -168,6 +168,6 @@ it. Record costly traps, never secrets or session diffs; a trap that needs its r
 (`put_page`) whose `entity` is the repository (`github.com/<owner>/<repo>`) or the topic. Correct or `forget` a
 stale claim instead of contradicting it. Read-only work writes no memory and returns a candidate.")
   (section "standard_practices"
-    "Reply in Japanese unless told otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
+    "Reply in Japanese unless the user asks otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
 the language of the repository's merged PRs, documentation in the existing documents' language, and English where
 neither exists. Write code comments and commit messages in English."))
