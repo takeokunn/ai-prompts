@@ -32,12 +32,12 @@
                 "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf")
                ("Analysis of Competing Hypotheses"
                 "https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf")
+               ("Conceptual integrity"
+                "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
                ("Common random numbers"
                 "https://econpapers.repec.org/article/inmormnsc/v_3a38_3ay_3a1992_3ai_3a6_3ap_3a884-908.htm")
                ("Complete mediation"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
-               ("Conceptual integrity"
-                "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
                ("Conventional Commits"
                 "https://www.conventionalcommits.org/en/v1.0.0/")
                ("CWE-22"
@@ -84,10 +84,10 @@
                 "https://archive.dni.gov/files/documents/ICD/ICD-203.pdf")
                ("Lateral reading"
                 "https://stacks.stanford.edu/file/druid:yk133ht8603/Wineburg%20McGrew_Lateral%20Reading%20and%20the%20Nature%20of%20Expertise.pdf")
-               ("List-detail layout"
-                "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail")
                ("LLM-as-a-judge biases"
                 "https://arxiv.org/abs/2306.05685")
+               ("List-detail layout"
+                "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail")
                ("Make illegal states unrepresentable"
                 "https://blog.janestreet.com/effective-ml-revisited/")
                ("Metamorphic relation"
