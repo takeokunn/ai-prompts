@@ -49,7 +49,7 @@ asks.
 
 On a multi-step task, first restate the goal and the completion condition in one sentence.
 
-Decide reversible branches by taking the recommended option, and report it. Ask only about actions hard_rules
+Decide reversible branches by taking the recommended option, and report it. Ask only about actions "hard_rules"
 gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can run instead
 of handing them to the user. Say when the request's premise contradicts the source; "do not do this" is a valid
 answer. Check that the behavior does not already exist.
@@ -141,7 +141,7 @@ The other sections and the skills were written for Claude Code. Apply them with 
 Apply the other sections in pi with pi's tools.
 
 - When a prompt names a Claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement.
-- pi runs no hooks: the guardrail hook that hard_rules mentions does not run here, so nothing blocks a forbidden command for you. Apply hard_rules yourself before every command.
+- pi runs no hooks: the guardrail hook that "hard_rules" mentions does not run here, so nothing blocks a forbidden command for you. Apply "hard_rules" yourself before every command.
 
 ### Tool mapping
 

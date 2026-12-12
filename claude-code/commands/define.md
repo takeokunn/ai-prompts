@@ -35,8 +35,7 @@ understood, tell the user to run /execute instead of writing a specification.
 
 ## Decide the design
 
-1. Where real alternatives exist, compare at least two design shapes as the code-design skill's "Comparing design
-   shapes" describes, giving each piece of state one owner. The alternatives include changing nothing and
+1. Where real alternatives exist, compare at least two design shapes as the code-design skill's "Comparing design shapes" describes, giving each piece of state one owner. The alternatives include changing nothing and
    using an existing primitive.
 2. When only running code can settle a branch (performance, an unfamiliar API, a UX feel), build two or three
    prototypes in the scratch directory and decide from what they show; for a UX feel, compare them as the ui-design

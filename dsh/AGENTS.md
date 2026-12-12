@@ -49,7 +49,7 @@ asks.
 
 On a multi-step task, first restate the goal and the completion condition in one sentence.
 
-Decide reversible branches by taking the recommended option, and report it. Ask only about actions hard_rules
+Decide reversible branches by taking the recommended option, and report it. Ask only about actions "hard_rules"
 gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can run instead
 of handing them to the user. Say when the request's premise contradicts the source; "do not do this" is a valid
 answer. Check that the behavior does not already exist.
@@ -140,8 +140,8 @@ The other sections and the skills were written for Claude Code. Apply them with 
 
 Apply the other sections here with dsh's tools.
 
-- environment_facts' zsh note covers Claude Code and Codex only: dsh's `bash` tool runs `bash -c`.
-- hard_rules' hook override (`ALLOW_DESTRUCTIVE_GIT=1`) has no dsh counterpart. A PreToolUse guard still blocks destructive git and jj commands and secret paths for `bash`, `read`, `write` and `edit`; its message arrives as the tool error. Treat it as a boundary and do not retry with another spelling.
+- The zsh note in "environment_facts" covers Claude Code and Codex only: dsh's `bash` tool runs `bash -c`.
+- The hook override in "hard_rules" (`ALLOW_DESTRUCTIVE_GIT=1`) has no dsh counterpart. A PreToolUse guard still blocks destructive git and jj commands and secret paths for `bash`, `read`, `write` and `edit`; its message arrives as the tool error. Treat it as a boundary and do not retry with another spelling.
 - The `bash` tool call must include its `description` argument; a call without it fails.
 - A named Claude Code agent role (exploration, review, verification, general-purpose) becomes a `subagent` call whose prompt states the role and its scope, or a check performed yourself. Claude Code's tool names map to dsh's: Agent tool to `subagent` or `subagent_fork`, AskUserQuestion to `ask_user_question`, WebSearch and WebFetch to `web_search` and `web_fetch`, Read, Write and Edit to `read`, `write` and `edit`.
 

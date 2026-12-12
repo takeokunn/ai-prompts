@@ -126,7 +126,7 @@ Classify each unresolved thread fix, dismiss, or ask (the review skill, "Triage 
 
 Apply the review skill's "Proof tiers", "What not to flag", and "Pre-existing versus introduced". For critical and important correctness, security, and data findings, tier 4 and Unproven follow "Proof tiers". Record pre_existing findings under Gaps.
 
-State each finding as input, actual result, and required result, with the CLAUDE.md output_contract severity and no adjective the evidence does not carry. Set severity by the impact the finding would have if true: missing proof makes a critical or important finding Unproven at that severity, never a lower one, so it cannot leave the refutation step by losing proof.
+State each finding as input, actual result, and required result, with the CLAUDE.md "output_contract" severity and no adjective the evidence does not carry. Set severity by the impact the finding would have if true: missing proof makes a critical or important finding Unproven at that severity, never a lower one, so it cannot leave the refutation step by losing proof.
 
 Rerun failed and unmet probes in an isolated merge-base workspace with the same shell, order, and concurrency; classify each pr_caused, pre_existing, or unattributed, recording the command that would settle an unattributed one. Report a runner that never reached the artifact as a setup failure.
 
@@ -139,7 +139,7 @@ After all tracks return, for each track with critical or important proven findin
 3. Write the report, inserting Review findings, Unproven, and Refuted from `qa-findings render <ledger>`.
 4. Run `qa-mermaid-check <report>` after every edit to the report, fix each NG block, and state how many blocks passed.
 
-The report carries the CLAUDE.md output_contract fields and, in order:
+The report carries the CLAUDE.md "output_contract" fields and, in order:
 
 - Header: PR, branch, head, base tip, and merge-base SHAs, lower PR when stacked, worktree and ledger paths.
 - Depth and rerun scope with reasons; the change table against the previous run.

@@ -49,7 +49,7 @@ asks.
 
 On a multi-step task, first restate the goal and the completion condition in one sentence.
 
-Decide reversible branches by taking the recommended option, and report it. Ask only about actions hard_rules
+Decide reversible branches by taking the recommended option, and report it. Ask only about actions "hard_rules"
 gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can run instead
 of handing them to the user. Say when the request's premise contradicts the source; "do not do this" is a valid
 answer. Check that the behavior does not already exist.

@@ -49,7 +49,7 @@ asks.
 
 On a multi-step task, first restate the goal and the completion condition in one sentence.
 
-Decide reversible branches by taking the recommended option, and report it. Ask only about actions hard_rules
+Decide reversible branches by taking the recommended option, and report it. Ask only about actions "hard_rules"
 gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can run instead
 of handing them to the user. Say when the request's premise contradicts the source; "do not do this" is a valid
 answer. Check that the behavior does not already exist.
@@ -149,7 +149,7 @@ Apply the other sections in Codex with Codex tool semantics.
 | Agent tool / sub-agents / subagent_type | `spawn_agent` with a role from the agent catalog, then `wait_agent`; `send_message` or `followup_task` continues one, `list_agents` and `interrupt_agent` manage them. If a requested role is unavailable, perform its checks yourself and identify that limitation; do not recreate a role that requires unavailable runtime restrictions. |
 | AskUserQuestion | The `request_user_input` tool the session exposes, when the current mode permits it; otherwise ask the user a concise blocking question. |
 | run_in_background | Start the process with `exec_command`, keep its session id, and poll it with `write_stdin` or `wait` before finishing. |
-| Bash / Read | `exec_command`; file reads and searches follow environment_facts. |
+| Bash / Read | `exec_command`; file reads and searches follow "environment_facts". |
 | Edit / Write | `apply_patch`, or an aitools write. |
 | WebSearch / WebFetch | `web.run`, when current external information is required. |
 | Reading an image | `view_image`. |
