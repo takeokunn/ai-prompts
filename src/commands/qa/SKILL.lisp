@@ -1,7 +1,9 @@
 (command "qa"
   :argument-hint "[pr-number-or-url]"
   :description "Reproduce a pull request locally and collect merge-decision evidence. Use when asked to QA a PR; applies no fixes."
-  :frontmatter (("disable-model-invocation" :true))
+  :claude-code (("disable-model-invocation" :true))
+  :codex (("policy" (("allow_implicit_invocation" :false))))
+  :pi (("disable-model-invocation" :true))
   "Reproduce one PR locally, run probes, prepare manual checks, and review the diff in parallel. Supply evidence for the merge decision; leave the decision and any fix to the human."
   (section "Safety boundaries"
     (ul

@@ -1,4 +1,4 @@
-(instructions "CLAUDE"
+(instructions "main"
   :max-bytes 9000
   :max-lines 199
   (section "environment_facts"

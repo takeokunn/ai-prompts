@@ -6,18 +6,21 @@ and dsh load, written as [prompt-generator](https://github.com/nerima-lisp/promp
 [nixos-configuration](https://github.com/takeokunn/nixos-configuration) installs the Markdown generated from
 them for every agent.
 
-`main` holds only the sources. CI generates the Markdown and pushes it to the `generated` branch, which
-nixos-configuration reads as the flake input `ai-prompts`. Each source under `src/` produces the file at the
-same path with `.md` in place of `.lisp`:
+`main` holds only the sources. CI generates the files and pushes them to the `generated` branch, which
+nixos-configuration reads as the flake input `ai-prompts`. `src/project.lisp` declares one target per agent,
+and each target writes its own directory in that agent's format:
 
-| Generated path | Installed as |
-|---|---|
-| `instructions/CLAUDE.md` | Global instructions: Claude Code's `CLAUDE.md`, and the body of `AGENTS.md` for Codex, pi, and dsh |
-| `skills/<name>/SKILL.md` | Agent skills for every agent |
-| `commands/<name>/SKILL.md` | Claude Code slash commands; skills for Codex and pi |
-| `agents/<name>.md` | Subagent definitions |
-| `output-styles/<name>.md` | Claude Code output style; appended to `AGENTS.md` for the others |
-| `facts.json` | Values from `src/project.lisp` that configuration also reads |
+| Directory | Format | Installed for |
+|---|---|---|
+| `claude-code/` | `CLAUDE.md`, `skills/`, `commands/<name>.md`, `agents/<name>.md`, `output-styles/` | Claude Code |
+| `codex/` | `AGENTS.md`, `skills/` (commands included, with `agents/openai.yaml`), `agents/<name>.toml` | Codex |
+| `pi/` | `AGENTS.md`, `skills/` (commands included) | pi |
+| `dsh/` | `AGENTS.md`, `skills/` | dsh |
+| `facts.json` | Values from `src/project.lisp` that configuration also reads | nixos-configuration |
+
+Each `AGENTS.md` joins `src/instructions/main.lisp`, the runtime notes written for that agent, and the output
+style. A source's `:targets` limits which agents get it; `:claude-code`, `:codex`, and `:pi` hold the
+frontmatter fields only that agent reads.
 
 ## Changing a prompt
 
@@ -48,11 +51,14 @@ to `main`, on pull requests, and on demand.
   Generating fails when two rules give different verdicts in one situation and neither names the other in
   `:overrides`, and when an action listed under `:exhaustive` in `src/project.lisp` has a situation no rule
   covers. `src/project.lisp` declares the actions and the dimensions of a situation.
+- Constraints. `:constraints` in `src/project.lisp` fixes the four command names and their argument hints and
+  forbids a `model` field in any agent, skill, or command.
 - Phrases. `:require` in `src/project.lisp` lists phrases a document must keep, and `:forbid` lists phrases no
   document may contain. Matching ignores case and line wrapping.
 
-nixos-configuration separately checks that the GitHub owner list in `instructions/CLAUDE.md` matches the owners
-its guards trust.
+nixos-configuration separately checks that the GitHub owner list in each instruction file matches the owners
+its guards trust, and that the skills it installs for every agent from `claude-code/skills/` match each
+target's copy.
 
 ## Deploying a change
 

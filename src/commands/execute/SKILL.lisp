@@ -1,7 +1,9 @@
 (command "execute"
   :argument-hint "[task-description]"
   :description "Implement a task and verify it. Use when the scope is understood."
-  :frontmatter (("disable-model-invocation" :true))
+  :claude-code (("disable-model-invocation" :true))
+  :codex (("policy" (("allow_implicit_invocation" :false))))
+  :pi (("disable-model-invocation" :true))
   "Implement the requested task, verify it, and land it as CLAUDE.md hard_rules allows."
   (section "Prepare"
     (ol

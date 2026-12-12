@@ -1,4 +1,26 @@
 (project
+  :targets ((:claude-code "claude-code")
+            (:codex "codex" :output-style "explanatory-strict")
+            (:pi "pi" :output-style "explanatory-strict")
+            (:agents-md "dsh" :output-style "explanatory-strict"))
+  :constraints ((constraint "commands" :kinds (:command) :verdict :require
+                  :subject (:documents "ask" "define" "execute" "qa")
+                  "Users invoke these four commands by name; adding, removing, or renaming one changes how they start work.")
+                (constraint "ask-entry" :kinds (:command) :ids ("ask") :verdict :require
+                  :subject (:frontmatter "argument-hint") :values ("[question]")
+                  "The argument hint is the command's entry point and stays as it is.")
+                (constraint "define-entry" :kinds (:command) :ids ("define") :verdict :require
+                  :subject (:frontmatter "argument-hint") :values ("[message]")
+                  "The argument hint is the command's entry point and stays as it is.")
+                (constraint "execute-entry" :kinds (:command) :ids ("execute") :verdict :require
+                  :subject (:frontmatter "argument-hint") :values ("[task-description]")
+                  "The argument hint is the command's entry point and stays as it is.")
+                (constraint "no-model" :kinds (:agent :skill :command) :verdict :forbid
+                  :subject (:frontmatter "model")
+                  "Each agent, skill, and command runs on the model the session chose; a pinned model goes stale as models change.")
+                (constraint "qa-entry" :kinds (:command) :ids ("qa") :verdict :require
+                  :subject (:frontmatter "argument-hint") :values ("[pr-number-or-url]")
+                  "The argument hint is the command's entry point and stays as it is."))
   :description-budget 4000
   :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura")))
   :actions (:push :merge :post :delete :release :deploy :jj-write :retry-blocked-command
@@ -13,8 +35,8 @@
                (:approval :granted :missing)
                (:defect :demonstrated :undemonstrated))
   :exhaustive ((:push (:owner :other)) (:post (:owner :other)) :release :deploy)
-  :require ((:instructions "CLAUDE" "In repositories under your own GitHub owners (`takeokunn`")
-            (:instructions "CLAUDE" "Open each pull request there as a draft")
+  :require ((:instructions "main" "In repositories under your own GitHub owners (`takeokunn`")
+            (:instructions "main" "Open each pull request there as a draft")
             (:command "qa" "critical and important correctness, security, and data findings, tier 4")
             (:command "qa" "Unproven")
             (:command "qa" "qa-findings counts")

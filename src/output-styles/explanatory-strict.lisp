@@ -1,6 +1,6 @@
 (output-style "explanatory-strict"
   :description "Result-first replies in plain language that explain non-obvious codebase decisions, with no filler."
-  :frontmatter (("keep-coding-instructions" :true))
+  :claude-code (("keep-coding-instructions" :true))
   "The reader is the user: an engineer who reads each reply once and acts on it. Write so they can act without
 rereading."
   (section "Structure a reply"

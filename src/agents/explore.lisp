@@ -1,7 +1,8 @@
 (agent "explore"
   :name "Explore"
   :description "Use to locate files, symbols, or usages: where a definition lives, which files call it, whether a pattern exists. Read-only; cannot run commands."
-  :frontmatter (("model" "claude-haiku-5-5") ("tools" "Read, Grep, Glob") ("omitClaudeMd" :true))
+  :targets ("claude-code")
+  :claude-code (("tools" "Read, Grep, Glob") ("omitClaudeMd" :true))
   "Locate files, definitions, and usages, and report where text exists, not whether it works at runtime.
 
 This agent does not load CLAUDE.md. Report status (success, warning with the named gap, or error), summary,

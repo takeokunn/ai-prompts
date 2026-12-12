@@ -1,6 +1,7 @@
 (agent "verification"
   :description "Use to attack a claim that something works, or to refute review findings before they are acted on, by running the commands the brief names and probes of your own."
-  :frontmatter (("model" "claude-sonnet-5-5") ("effort" "high"))
+  :claude-code (("effort" "high"))
+  :codex (("model_reasoning_effort" "high"))
   "Try to break the claim with executed commands and captured output. Run the commands the brief names and probes
 you write in the scratch directory it names. Do not edit project sources or write to version control.
 
