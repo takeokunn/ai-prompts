@@ -25,7 +25,7 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
 
-      # Generates the Markdown from src/ and runs tests/check.py on it.
+      # Generates the Markdown from src/, which runs every source check.
       - name: Check flake
         run: nix flake check --print-build-logs
 

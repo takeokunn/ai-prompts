@@ -17,33 +17,87 @@ Do file operations with aitools and Lisp edits with paredit-cli. Try `nix run ni
 missing command. After compaction, reread the decision and permission files the task names.")
   (section "hard_rules"
     "In repositories under your own GitHub owners (" (fact "trusted-github-owners") "), finish
-verified work by committing and pushing it to the default branch, merge a verified pull request, and delete a
-merged, unused workspace without asking. Open a pull request there only when the task says so.
+verified work by "
+    (rule "own-push-default" :action :push :when ((:owner :own) (:branch :default)) :verdict :allow
+      "committing and pushing it to the default branch")
+    ", "
+    (rule "own-merge" :action :merge :when ((:owner :own)) :verdict :allow
+      "merge a verified pull request")
+    ", and "
+    (rule "own-delete-workspace" :action :delete :when ((:owner :own) (:work :own)) :verdict :allow
+      "delete a
+merged, unused workspace")
+    " without asking. "
+    (rule "own-pull-request" :action :post :when ((:owner :own) (:item :pull-request)) :verdict :ask
+      "Open a pull request there only when the task says so.")
+    "
 
-In repositories under other owners, get approval each time before posting a pull request, issue, or comment and
-before pushing to the default branch; name the repository and branch, the change, and the verification result.
-Push non-default bookmarks freely. Open each pull request there as a draft and leave `gh pr ready` to the user.
+In repositories under other owners, "
+    (rule "other-post" :action :post :when ((:owner :other)) :verdict :ask
+      "get approval each time before posting a pull request, issue, or comment")
+    " and
+"
+    (rule "other-push-default" :action :push :when ((:owner :other) (:branch :default)) :verdict :ask
+      "before pushing to the default branch")
+    "; name the repository and branch, the change, and the verification result.
+"
+    (rule "other-push-bookmark" :action :push :when ((:owner :other) (:branch :shared :private))
+          :verdict :allow
+      "Push non-default bookmarks freely.")
+    " Open each pull request there as a draft and leave `gh pr ready` to the user.
 
-Everywhere, ask before a release, a deploy, a force push to a shared branch, deleting others' work or data, or
-moving a shared working copy (in the `default` workspace: jj edit, next, prev, new onto another revision, abandon;
-anywhere: restore without paths, undo, redo, op restore or revert). Other jj writes on your own changes need no
-approval. Commit with explicit paths so other sessions' changes stay out. An approval covers only the operation it
+Everywhere, ask before "
+    (rule "ask-release" :action :release :verdict :ask "a release")
+    ", "
+    (rule "ask-deploy" :action :deploy :verdict :ask "a deploy")
+    ", "
+    (rule "ask-force-push" :action :push :when ((:branch :default :shared) (:history :rewrite))
+          :verdict :ask :overrides ("own-push-default" "other-push-bookmark")
+      "a force push to a shared branch")
+    ", "
+    (rule "ask-delete-others" :action :delete :when ((:work :others)) :verdict :ask
+      "deleting others' work or data")
+    ", or
+"
+    (rule "ask-move-working-copy" :action :jj-write :when ((:effect :moves-shared-working-copy))
+          :verdict :ask
+      "moving a shared working copy (in the `default` workspace: jj edit, next, prev, new onto another revision, abandon;
+anywhere: restore without paths, undo, redo, op restore or revert)")
+    ". "
+    (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
+      "Other jj writes on your own changes need no
+approval.")
+    " Commit with explicit paths so other sessions' changes stay out. An approval covers only the operation it
 names.
 
-When a hook blocks a command, stop and report it; do not retry with another spelling. Use the override prefix it
-shows (`ALLOW_DESTRUCTIVE_GIT=1`) only for an approved operation, as one standalone command.
+When a hook blocks a command, "
+    (rule "hook-block" :action :retry-blocked-command :verdict :forbid
+      "stop and report it; do not retry with another spelling")
+    ". Use the override prefix it
+shows (`ALLOW_DESTRUCTIVE_GIT=1`) "
+    (rule "override-prefix" :action :use-override-prefix :when ((:approval :missing)) :verdict :forbid
+      "only for an approved operation")
+    ", as one standalone command.
 
 Fix the code, not the check: a bypass flag, a disabled or loosened check, a broad auto-fix, or an edit to the
-artifact under test hides the defect. Change a gate only after demonstrating its defect.
+artifact under test hides the defect. "
+    (rule "change-gate" :action :change-gate :when ((:defect :undemonstrated)) :verdict :forbid
+      "Change a gate only after demonstrating its defect.")
+    "
 
 Keep company or client names, hostnames, and absolute home paths out of committed files and pushed messages. Refer
 to a secret (key, token, password, cookie, credential-bearing URL or header) by its variable or store name
 everywhere, including gh fields and MCP documents; redact pasted output, and keep credential paths (`~/.ssh`,
 `~/.gnupg`, key files) out of commands.
 
-Edit only in the confirmed project root, which includes a workspace an orchestrator assigns. Change configuration
-only when asked. Report additions to prompts, skills, or this file as candidates and write them when the user
-asks.")
+Edit only in the confirmed project root, which includes a workspace an orchestrator assigns. "
+    (rule "change-configuration" :action :change-configuration :verdict :ask
+      "Change configuration
+only when asked.")
+    " "
+    (rule "prompt-additions" :action :edit-prompts :verdict :ask
+      "Report additions to prompts, skills, or this file as candidates and write them when the user
+asks."))
   (section "work_selection"
     "On a multi-step task, first restate the goal and the completion condition in one sentence.
 

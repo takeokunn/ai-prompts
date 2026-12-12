@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     prompt-generator = {
-      url = "github:nerima-lisp/prompt-generator/v0.1.0";
+      url = "github:nerima-lisp/prompt-generator/1e467f68d34279359da43ec3cf71cb6e503506d2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -31,18 +31,11 @@
         '';
       });
 
-      checks = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        {
-          content = pkgs.runCommand "ai-prompts-content" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-            python3 -I ${self}/tests/check.py ${self.packages.${system}.default}
-            touch $out
-          '';
-        }
-      );
+      # Generating the tree runs every source check, including the rules and phrases in
+      # src/project.lisp.
+      checks = forAllSystems (system: {
+        generate = self.packages.${system}.default;
+      });
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };

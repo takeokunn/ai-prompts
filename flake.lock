@@ -69,17 +69,17 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797057105,
-        "narHash": "sha256-EeY9e8UW1IphYDZCDzR31X6WiHoxkhZAoYNBcHR2mCw=",
+        "lastModified": 1797059498,
+        "narHash": "sha256-w16DgSo8bAd9iSpqQtKCLhXiLBW3SEdmIXtBd0kt0Sg=",
         "owner": "nerima-lisp",
         "repo": "prompt-generator",
-        "rev": "de5402974b11a035aa7f59147d705e592e305cac",
+        "rev": "1e467f68d34279359da43ec3cf71cb6e503506d2",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
-        "ref": "v0.1.0",
         "repo": "prompt-generator",
+        "rev": "1e467f68d34279359da43ec3cf71cb6e503506d2",
         "type": "github"
       }
     },

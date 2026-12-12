@@ -28,19 +28,28 @@ same path with `.md` in place of `.lisp`:
 
 `nix build path:.` writes the generated tree to `result/` for a look at the Markdown before pushing.
 
-Adding or removing a skill, command, or agent also means updating its expected set in `tests/check.py`.
-
 A reference to another section is written as `(ref :skill "testing" "Choosing the method")`; generating fails
 when that section is renamed or removed.
 
 ## Checks
 
-`nix flake check` builds the generated tree and runs `tests/check.py` on it. CI runs it on pushes to `main`, on
-pull requests, and on demand.
+`nix flake check` generates the tree, and generating fails on any problem in the sources. CI runs it on pushes
+to `main`, on pull requests, and on demand.
 
-- Generating checks references, frontmatter, size limits, the description budget, and facts.
-- `tests/check.py` checks the expected sets of skills, commands, and agents, the commands' argument hints, and
-  phrases that other files and tools depend on.
+- References, frontmatter, size limits, the description budget, and facts.
+- Rules. A permission in the text is wrapped in a `rule` form that names its action, the situation it covers, and
+  its verdict:
+
+  ```lisp
+  (rule "other-push-default" :action :push :when ((:owner :other) (:branch :default)) :verdict :ask
+    "before pushing to the default branch")
+  ```
+
+  Generating fails when two rules give different verdicts in one situation and neither names the other in
+  `:overrides`, and when an action listed under `:exhaustive` in `src/project.lisp` has a situation no rule
+  covers. `src/project.lisp` declares the actions and the dimensions of a situation.
+- Phrases. `:require` in `src/project.lisp` lists phrases a document must keep, and `:forbid` lists phrases no
+  document may contain. Matching ignores case and line wrapping.
 
 nixos-configuration separately checks that the GitHub owner list in `instructions/CLAUDE.md` matches the owners
 its guards trust.
