@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     prompt-generator = {
-      url = "github:nerima-lisp/prompt-generator/3f6708b650035572dbc4136f736846b73a624d3b";
+      url = "github:nerima-lisp/prompt-generator/21c8f8c3e7ef7e04389959949bd01917d392087d";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -32,9 +32,13 @@
       });
 
       # Generating the tree runs every source check, including the rules and phrases in
-      # src/project.lisp.
+      # src/project.lisp. The mutants check fails when a seeded defect gets past those checks.
       checks = forAllSystems (system: {
         generate = self.packages.${system}.default;
+        mutants = nixpkgs.legacyPackages.${system}.runCommand "ai-prompts-mutants" { } ''
+          set -o pipefail
+          ${generatorFor system} mutants ${self}/src | tee $out
+        '';
       });
 
       # The sandbox of `nix flake check` has no network, so CI runs this beside it. Some publishers
