@@ -1,4 +1,4 @@
-(instructions "codex-runtime"
+(instructions "runtime-codex"
   :targets ("codex")
   (section "codex_runtime_adapter"
     "The other sections and the skills were written for Claude Code. Apply them in Codex with Codex tool semantics."

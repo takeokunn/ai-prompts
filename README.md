@@ -15,11 +15,12 @@ and each target writes its own directory in that agent's format:
 | `claude-code/` | `CLAUDE.md`, `skills/`, `commands/<name>.md`, `agents/<name>.md`, `output-styles/` | Claude Code |
 | `codex/` | `AGENTS.md`, `skills/` (commands included, with `agents/openai.yaml`), `agents/<name>.toml` | Codex |
 | `pi/` | `AGENTS.md`, `skills/` (commands included) | pi |
-| `dsh/` | `AGENTS.md`, `skills/` | dsh |
+| `dsh/` | `AGENTS.md`, `skills/` (not installed; dsh reads the shared skills from `claude-code/skills/`) | dsh |
 | `facts.json` | Values from `src/project.lisp` that configuration also reads | nixos-configuration |
 
-Each `AGENTS.md` joins `src/instructions/main.lisp`, the runtime notes written for that agent, and the output
-style. A source's `:targets` limits which agents get it; `:claude-code`, `:codex`, and `:pi` hold the
+Each `AGENTS.md` joins `src/instructions/main.lisp`, the runtime notes written for that agent
+(`src/instructions/runtime-<target>.lisp`), and the output style, in that order; instruction sources are joined in
+path order. A source's `:targets` limits which agents get it; `:claude-code`, `:codex`, and `:pi` hold the
 frontmatter fields only that agent reads.
 
 ## Changing a prompt

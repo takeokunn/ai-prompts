@@ -1,4 +1,4 @@
-(instructions "dsh-runtime"
+(instructions "runtime-dsh"
   :targets ("dsh")
   (section "dsh_runtime_adapter"
     "The other sections and the skills were written for Claude Code. Apply them here with dsh's tools."

@@ -1,4 +1,5 @@
 (command "define"
+  :targets ("claude-code" "codex" "pi")
   :argument-hint "[message]"
   :description "Turn a request into an implementation-ready specification. Use when scope is unresolved before implementation."
   "Turn the user's request into a specification an implementer can start from without asking anything. Write only the

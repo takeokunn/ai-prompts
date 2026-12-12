@@ -1,4 +1,4 @@
-(instructions "pi-runtime"
+(instructions "runtime-pi"
   :targets ("pi")
   (section "pi_runtime_adapter"
     "The other sections and the skills were written for Claude Code. Apply them in pi with pi's tools."

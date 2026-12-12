@@ -1,4 +1,5 @@
 (command "ask"
+  :targets ("claude-code" "codex" "pi")
   :argument-hint "[question]"
   :description "Answer a question about the repository or diagnose a reported failure from evidence. Use when the user asks how or why something works or wants a root cause; read-only."
   "Answer the user's question from evidence. Leave files, version control, and memory unchanged; return memory
