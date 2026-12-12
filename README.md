@@ -24,15 +24,18 @@ description budget and the facts, values that configuration also needs; `facts.j
 
 1. Edit the source under `src/`, never the Markdown.
 2. Run `nix run . -- generate src .` to rewrite the Markdown and `facts.json`.
-3. Run `nix flake check`.
+3. Run `nix flake check path:.`. A plain `nix flake check` sees only files Git tracks, so it skips a new
+   source until the file is committed.
 4. Commit the source and the generated files together and push to `main`.
+
+Adding or removing a skill, command, or agent also means updating its expected set in `tests/check.py`.
 
 A reference to another section is written as `(ref :skill "testing" "Choosing the method")`; the check fails
 when that section is renamed or removed, and when the Markdown differs from what the sources generate.
 
 ## Checks
 
-`nix flake check` runs two checks, and CI runs it on pushes to `main` and on pull requests:
+`nix flake check` runs two checks, and CI runs it on pushes to `main`, on pull requests, and on demand:
 
 - `generated`: prompt-generator checks references, frontmatter, size limits, the description budget, and
   facts, and that the committed Markdown is what `src/` generates.
@@ -45,5 +48,6 @@ its guards trust.
 ## Deploying a change
 
 nixos-configuration's `ai-prompts` workflow polls this repository every 15 minutes. When `main` has moved, it
-updates the `ai-prompts` input, runs `nix flake check`, and pushes the lockfile commit only if the check passes.
-Each machine receives the change at its next switch.
+updates the `ai-prompts` input, runs this repository's checks and its own `nix flake check`, and pushes the
+lockfile commit only if both pass. GitHub may start a scheduled run late. Each machine receives the change
+when it next pulls nixos-configuration and switches.
