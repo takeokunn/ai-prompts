@@ -30,7 +30,7 @@ or external contract, follow "Checking external claims".
    current source, including caches, install prefixes, and containers. When they differ, report the mismatch and
    stop.
 2. Reproduce in a scratch directory outside the repository, and state whether the failure reproduced and how.
-   Call a cause confirmed only when changing that cause alone flips the outcome ([Method of difference](https://www.gutenberg.org/cache/epub/27942/pg27942.txt));
+   Call a cause established only when changing that cause alone flips the outcome ([Method of difference](https://www.gutenberg.org/cache/epub/27942/pg27942.txt));
    otherwise name the missing reproduction.
 3. Name every other site of the same mechanism. Recommend a fix and its risks without applying it.
 

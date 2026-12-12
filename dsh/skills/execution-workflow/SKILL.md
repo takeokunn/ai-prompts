@@ -25,6 +25,13 @@ State the unit's observable result, dependencies, and check before editing. Befo
 
 Use the jujutsu skill for workspace and revision operations. In Claude Code, omit automatic worktree isolation when assigning an existing checkout: it creates a different checkout. Inspect existing workspaces, ownership, base, and untracked changes before creating one. Use a verified base and an assigned destination, and establish the new workspace as the project root. Check inherited configuration and ignore rules. Distinguish ancestry from content when deciding whether work landed; squash merges may preserve content without ancestry.
 
+Each of these words names a different place; use the one you mean:
+
+- workspace: One checkout of the repository that jj tracks, with its own `@` revision; `jj workspace add` makes one.
+- worktree: A directory under a ghq clone's `.worktrees/`, or the separate checkout that Claude Code's worktree isolation creates.
+- working copy: The files of one workspace on disk, which jj snapshots into that workspace's `@` revision.
+- project root: The directory the task is confined to: the repository or workspace the user named, or the workspace an orchestrator assigns.
+
 ## Concurrent sessions in one checkout
 
 Avoid whole-tree formatting while others edit, inspect lockfile side effects, and commit only owned explicit paths. If a file interleaves another session's edits, leave it out and report it. Integrate scoped changes against current content rather than mirroring a worktree over a shared checkout. Confirm an earlier writer has stopped before reassigning its paths.

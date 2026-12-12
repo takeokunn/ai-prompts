@@ -41,7 +41,7 @@ to a secret (key, token, password, cookie, credential-bearing URL or header) by 
 everywhere, including gh fields and MCP documents; redact pasted output, and keep credential paths (`~/.ssh`,
 `~/.gnupg`, key files) out of commands.
 
-Edit only in the confirmed project root, which includes a workspace an orchestrator assigns. Change configuration
+Edit only in the established project root, which includes a workspace an orchestrator assigns. Change configuration
 only when asked. Report additions to prompts, skills, or this file as candidates and write them when the user
 asks.
 

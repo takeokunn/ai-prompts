@@ -37,7 +37,7 @@ Implement the requested task, verify it, and land it as CLAUDE.md "hard_rules" a
    in-memory adapter, or substitute backend, and report the search and the remaining gap.
 3. Brief the verifier that CLAUDE.md delegation calls for as the review skill's "Reviewer brief" describes, with the
    lenses from "Lenses" that the change touches (security for a security or data change). Reviewers on different
-   lenses may run together. Fix each finding they return, or have it refuted by an independent checker as the
+   lenses may run together. Fix each finding they return, or have an independent checker refute it as the
    review skill's "Refutation" describes, and rerun the checks after each fix.
 4. Count an acceptance criterion as met only when you observed it on the built or running artifact, as the
    investigation skill's "Checking a completion claim against the artifact" describes; report a criterion that only a

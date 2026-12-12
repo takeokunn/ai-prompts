@@ -106,7 +106,7 @@ Return only after all three steps:
    or names its blocker.
 2. Give a fresh-context agent the specification and the repository, without your reasoning, and ask it to assume
    the plan was implemented and failed ([Premortem](https://hbr.org/2007/09/performing-a-project-premortem)), list the most plausible causes, and check each
-   load-bearing premise against source as the review skill's "Refutation" describes. Fold each confirmed objection into
+   load-bearing premise against source as the review skill's "Refutation" describes. Fold each upheld objection into
    the specification and list each unconfirmed one as an Outstanding issue with the tasks it blocks.
 3. Run the ai-slop-detector skill and the technical-writing skill's "Cold read" on the specification, which
    counts as prose for other readers, and name both in the reply.
