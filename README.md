@@ -51,11 +51,20 @@ to `main`, on pull requests, and on demand.
 
   Generating fails when two rules give different verdicts in one situation and neither names the other in
   `:overrides`, and when an action listed under `:exhaustive` in `src/project.lisp` has a situation no rule
-  covers. `src/project.lisp` declares the actions and the dimensions of a situation.
+  covers. It also fails on a rule that decides no situation, because other rules override it or reach the same
+  verdict wherever it applies. `src/project.lisp` declares the actions and the dimensions of a situation.
 - Constraints. `:constraints` in `src/project.lisp` fixes the four command names and their argument hints and
   forbids a `model` field in any agent, skill, or command.
 - Phrases. `:require` in `src/project.lisp` lists phrases a document must keep, and `:forbid` lists phrases no
   document may contain. Matching ignores case and line wrapping.
+- Principles. `:principles` in `src/project.lisp` pairs each named principle with its source URL, and the text
+  cites one with `(principle "name")`. Generating fails on a citation of an undeclared name and on a declared
+  principle no document cites.
+- Repeated sentences. A sentence of eight or more words may appear in only one document
+  (`:unique-sentence-words`); state shared text once, as `src/instructions/runtime-all.lisp` does.
+
+The sandbox of `nix flake check` has no network, so the `links` CI job checks the URLs in the generated tree
+with `nix run .#check-links`. A dead link fails that job but does not hold back publishing.
 
 nixos-configuration separately checks that the GitHub owner list in each instruction file matches the owners
 its guards trust, and that the skills it installs for every agent from `claude-code/skills/` match each

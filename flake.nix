@@ -37,6 +37,20 @@
         generate = self.packages.${system}.default;
       });
 
+      # The sandbox of `nix flake check` has no network, so CI runs this beside it. Some publishers
+      # reject lychee's default user agent with 403.
+      apps = forAllSystems (system: {
+        check-links = {
+          type = "app";
+          program = toString (
+            nixpkgs.legacyPackages.${system}.writeShellScript "check-links" ''
+              exec ${nixpkgs.lib.getExe nixpkgs.legacyPackages.${system}.lychee} --no-progress --max-retries 2 \
+                --user-agent curl/8 '${self.packages.${system}.default}/claude-code/**/*.md'
+            ''
+          );
+        };
+      });
+
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };
 }

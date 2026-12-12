@@ -29,6 +29,21 @@ jobs:
       - name: Check flake
         run: nix flake check --print-build-logs
 
+  # A dead source link fails this job without holding back publish: the link is outside this repository.
+  links:
+    name: Check source links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+
+      - name: Check links
+        run: nix run .#check-links
+
   publish:
     name: Publish to the generated branch
     needs: check
