@@ -81,7 +81,7 @@ badge of its own.
 - Visual difference has two jobs: drawing attention and telling things apart. Attention is a budget that stacked
   strong devices (saturated fill, heavy weight, border, motion, uppercase) spend; a marker (a small badge or icon
   repeated on every row) costs little. Spend it on the hero and on what needs action now.
-- Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role ([WCAG 2.2 SC 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)), keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme ([WCAG 2.2 SC 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)), and keep control boundaries and focus indicators at least 3:1 ([WCAG 2.2 SC 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).
+- Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role ([WCAG 2.2 SC 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)). Keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme ([WCAG 2.2 SC 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)), and keep control boundaries and focus indicators at least 3:1 ([WCAG 2.2 SC 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).
 - When the direction is open, build two or three named options with the real components and data, show them side by
   side, recommend one, and record the rejected options with their reasons.
 

@@ -11,9 +11,8 @@ Implement the requested task, verify it, and land it as CLAUDE.md "hard_rules" a
    treat its decisions as settled: follow its task breakdown, and leave a task it lists as blocked undone until the
    user resolves the blocker.
 2. Run `jj status` first when you will need to tell your changes apart from existing ones at the end.
-3. When the work will ship as a pull request, compare the planned diff with the repository's PR size guideline, or
-   the median of its recent merged pull requests. When it is larger, propose a split and wait for the user's
-   decision before implementing.
+3. When the work will ship as a pull request, size the planned diff as the pull-request skill's "Size"
+   says, and wait for the user's decision on any split before implementing.
 
 ## Implement
 

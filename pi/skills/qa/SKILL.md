@@ -130,7 +130,7 @@ State each finding as input, actual result, and required result, with the CLAUDE
 
 Rerun failed and unmet probes in an isolated merge-base workspace with the same shell, order, and concurrency; classify each pr_caused, pre_existing, or unattributed, recording the command that would settle an unattributed one. Report a runner that never reached the artifact as a setup failure.
 
-After all tracks return, for each track with critical or important proven findings dispatch one new `verification` agent with the QA workspace, head and merge-base SHAs, the intent restatement, and each finding with evidence, severity, and its proof command to rerun, without the producer's reasoning (the review skill, "Refutation"). Move a finding to Refuted, with the reason, only when the rerun ran and shows no failure or no contradiction of the intent. A finding the agent could not rerun (environment or setup failure) is inconclusive: keep its original severity and record the gap. Change severity only where returned evidence shows a different impact; an inconclusive critical stays critical. Merge findings sharing a root cause, listing the original IDs. Mark each still present or resolved on the settled tree, and name the weakest consequential claim.
+After all tracks return, dispatch one new `verification` agent for each track with critical or important proven findings, without the producer's reasoning (the review skill, "Refutation"). Give it the QA workspace, head and merge-base SHAs, the intent restatement, and each finding with evidence, severity, and its proof command to rerun. Move a finding to Refuted, with the reason, only when the rerun ran and shows no failure or no contradiction of the intent. A finding the agent could not rerun (environment or setup failure) is inconclusive: keep its original severity and record the gap. Change severity only where returned evidence shows a different impact; an inconclusive critical stays critical. Merge findings sharing a root cause, listing the original IDs. Mark each still present or resolved on the settled tree, and name the weakest consequential claim.
 
 ## Write the ledger and report
 
@@ -170,7 +170,7 @@ Include when the PR changes a runtime flow or persisted data. Draw only behavior
 
 ### Accepted-input requirements
 
-Produce when the PR changes an acceptance rule or the request asks. Per rule: what it rejects and allows, including unstated conditions such as an optional part, any position, or no upper bound; its source file:line and where its reason is written, or "no reason found"; where an accepted value is stored and matched, or "unchecked"; and how far it was checked (read, ported and compared, or run against the real library or server).
+Produce when the PR changes an acceptance rule or the request asks. For each rule, give what it rejects and allows, including unstated conditions such as an optional part, any position, or no upper bound. Also give its source file:line and where its reason is written, or "no reason found"; where an accepted value is stored and matched, or "unchecked"; and how far it was checked (read, ported and compared, or run against the real library or server).
 
 - "Same as existing" and "as described" show only unchanged behavior, not a correct rule.
 - Check each item separately; a property of one item does not extend to a similar one. State absence of exceptions only after checking every item, and frequency only with evidence.

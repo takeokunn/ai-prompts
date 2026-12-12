@@ -11,6 +11,10 @@ Read the repository's PR template and contribution rules, then inspect the base-
 
 Identify the latest contiguous range whose changes and dependencies were verified together. A requested revision is only a ceiling: stop before an unverified or dependent change, and report the excluded range and missing checks. Confirm the branch and base before publication.
 
+## Size
+
+When planning work that will ship as pull requests, compare each planned diff with the repository's PR size guideline, or the median of its recent merged pull requests. When one is larger, propose a split and let the user decide before implementing it.
+
 ## Draft PRs in other owners' repositories
 
 Obtain the required approval before opening a PR in another owner's repository. Show the repository, base and head, changes, and verification results. Open it as Draft; leave the ready-for-review decision to the user.
@@ -41,4 +45,4 @@ Observe CI and use execution-workflow, "CI failure triage", to investigate failu
 
 ## Before submitting
 
-Confirm the base, head, range, authorization, repository format, title, body, image references, and evidence. Verify that claims and links are accurate, Markdown renders, and no secret or private detail is included. Apply ai-slop-detector's "Cleaning a diff before review" where relevant.
+Confirm the base, head, range, authorization, repository format, title, body, image references, and evidence. Verify that claims and links are accurate, Markdown renders, and no secret or private detail is included. Apply ai-slop-detector's "Cleaning a diff before review" to the diff.

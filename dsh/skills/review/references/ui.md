@@ -1,7 +1,7 @@
 # UI
 
-The author briefs the reviewer with the screen's purpose sentence, the reader and the job they come to do, what is fixed
-(brand identity, existing navigation), the captures named by width, scheme, and slice, the states that were captured,
+The author briefs the reviewer with the screen's purpose sentence, the reader and the job they come to do, and what is fixed
+(brand identity, existing navigation). The brief also gives the captures named by width, scheme, and slice, the states that were captured,
 and the URL of the running page. Withhold the code, the author's rationale, and earlier rounds' findings, so the
 reviewer judges what a reader sees. Use a new reviewer for each round.
 

@@ -25,8 +25,8 @@ before pushing to the default branch; name the repository and branch, the change
 Push non-default bookmarks freely. Open each pull request there as a draft and leave `gh pr ready` to the user.
 
 Everywhere, ask before a release, a deploy, a force push to a shared branch, deleting others' work or data, or
-moving a shared working copy (in the `default` workspace: jj edit, next, prev, new onto another revision, abandon;
-anywhere: restore without paths, undo, redo, op restore or revert). Other jj writes on your own changes need no
+moving a shared working copy. In the `default` workspace, jj edit, next, prev, new onto another revision, and abandon move it; anywhere,
+so do restore without paths, undo, redo, op restore, and revert. Other jj writes on your own changes need no
 approval. Commit with explicit paths so other sessions' changes stay out. An approval covers only the operation it
 names.
 
@@ -41,7 +41,7 @@ to a secret (key, token, password, cookie, credential-bearing URL or header) by 
 everywhere, including gh fields and MCP documents; redact pasted output, and keep credential paths (`~/.ssh`,
 `~/.gnupg`, key files) out of commands.
 
-Edit only in the established project root, which includes a workspace an orchestrator assigns. Change configuration
+Edit only in the verified project root, which includes a workspace an orchestrator assigns. Change configuration
 only when asked. Report additions to prompts, skills, or this file as candidates and write them when the user
 asks.
 
