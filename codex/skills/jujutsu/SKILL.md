@@ -7,7 +7,7 @@ metadata:
 
 ## Workspaces
 
-Confirm `.jj` exists at the checkout root: a directory under a bare repository can resolve to the bare workspace. A Git-based check in a non-colocated workspace sees the bare repository or no files, so list files with `jj file list --ignore-working-copy -r @`. `jj workspace add` copies the current workspace's sparse patterns; pass `--no-colocate --sparse-patterns full` and confirm the new workspace has the expected files. In shared repositories, check `jj log --ignore-working-copy -r 'divergent()'` for concurrent rewrites of the same change.
+Confirm `.jj` exists at the project root: a directory under a bare repository can resolve to the bare workspace. A Git-based check in a non-colocated workspace sees the bare repository or no files, so list files with `jj file list --ignore-working-copy -r @`. `jj workspace add` copies the current workspace's sparse patterns; pass `--no-colocate --sparse-patterns full` and confirm the new workspace has the expected files. In shared repositories, check `jj log --ignore-working-copy -r 'divergent()'` for concurrent rewrites of the same change.
 
 ## Unattended commands
 

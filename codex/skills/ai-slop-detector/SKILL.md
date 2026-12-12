@@ -41,7 +41,6 @@ from a named example; quotation marks or code fences alone do not settle the dis
 ## Cleaning a diff before review
 
 Inspect each changed hunk against the merge base for the code tells. Fix in-scope defects and report others.
-This focused pass complements the whole-file prose scan and precedes review.
 
 ## Reporting a finding
 

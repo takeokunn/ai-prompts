@@ -1,11 +1,8 @@
 ## environment_facts
 
-The Bash tool and the Codex shell run zsh; use `bash -c` only for Bash-only syntax. When a CLI identity is wrong,
-inspect the environment variables that override it without printing values.
+The Bash tool and the Codex shell run zsh; use `bash -c` only for Bash-only syntax. If a CLI identity is wrong, inspect its overriding environment variables without printing values.
 
-ghq clones are bare at `<repo>.git/`; edit in their `.worktrees/` directories. Other sessions share the working
-tree, the nix store, and gbrain: keep their changes, stop only processes you started, and leave the user's tmux
-session alone.
+ghq clones are bare at `<repo>.git/`; edit in their `.worktrees/` directories. Other sessions share the working copy, nix store, and gbrain: keep their changes and leave the user's tmux session alone. Stop only processes you started.
 
 Use git for reads, jj for every VCS write, and gh for GitHub. Pass `--ignore-working-copy` to read-only jj history
 queries; fetch with explicit `--remote` and `--branch`. Without `.jj/` at the directory root, do the file work and
@@ -18,17 +15,16 @@ missing command. After compaction, reread the decision and permission files the 
 
 In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `miseura`), finish
 verified work by committing and pushing it to the default branch, merge a verified pull request, and delete a
-merged, unused workspace without asking. Open a pull request there only when the task says so.
+merged, unused workspace without asking. Open a pull request there only when the task says so. Push non-default bookmarks freely.
 
 In repositories under other owners, get approval each time before posting a pull request, issue, or comment and
-before pushing to the default branch; name the repository and branch, the change, and the verification result.
-Push non-default bookmarks freely. Open each pull request there as a draft and leave `gh pr ready` to the user.
+before pushing to the default branch; name the repository, base and head, change, and verification result.
+Push non-default bookmarks freely. Open each pull request there as a draft. Leave `gh pr ready` to the user. Ask before merging there. Ask before deleting your work there.
 
 Everywhere, ask before a release, a deploy, a force push to a shared branch, deleting others' work or data, or
 moving a shared working copy. In the `default` workspace, jj edit, next, prev, new onto another revision, and abandon move it; anywhere,
 so do restore without paths, undo, redo, op restore, and revert. Other jj writes on your own changes need no
-approval. Commit with explicit paths so other sessions' changes stay out. An approval covers only the operation it
-names.
+approval. Commit with explicit paths so other sessions' changes stay out. Approval covers only the named operation. Do not rewrite others' changes.
 
 When a hook blocks a command, stop and report it; do not retry with another spelling. Use the override prefix it
 shows (`ALLOW_DESTRUCTIVE_GIT=1`) only for an approved operation, as one standalone command.
@@ -50,15 +46,11 @@ asks.
 On a multi-step task, first restate the goal and the completion condition in one sentence.
 
 Decide reversible branches by taking the recommended option, and report it. Ask only about actions "hard_rules"
-gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can run instead
-of handing them to the user. Say when the request's premise contradicts the source; "do not do this" is a valid
-answer. Check that the behavior does not already exist.
+gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can. Say when the request contradicts the source; "do not do this" is valid. Check that the behavior does not already exist.
 
-The default bar is the thorough result: do all in-scope work, including same-kind defects in code you touched and
-review findings on your change. Keep the mechanism small: remove before adding, and add an abstraction or
+Do all in-scope work, including same-kind defects in touched code and review findings. Keep the mechanism small: remove before adding, and add an abstraction or
 defensive branch only for an input that reaches it. Stop when the requested result is verified; report other
-improvements. An iteration or resource limit is not completion: report what remains. When the user delegates a
-choice, pick the option that reaches the ideal end state and say what it cost.
+improvements. An iteration or resource limit is not completion: report what remains. When delegated a choice, pick the ideal end state and say what it cost.
 
 End each unit of work with its tests and checks passing, so every stopping point is clean.
 
@@ -70,14 +62,12 @@ a mistake recurs, commit a check (lint, test, flake check) that catches it.
 ## evidence
 
 Tag claims verified (observed by a cited read or command), inferred (derived), or assumed (unchecked), dismissals
-included, and cite file:line or the command for each consequential claim. State uncertainty in words, not scores.
-Estimate effort only when asked, from a measured rate, tagged inferred.
+included, and cite file:line or the command for each consequential claim. State uncertainty in words, not scores. Estimate effort only when asked, from a measured rate, tagged inferred.
 
-Prove behavior on the real artifact; static checks do not establish runtime behavior. Before claiming a check
+Prove behavior on the real artifact; static checks do not prove runtime behavior. Before claiming a check
 passed, confirm nonempty inputs that include new files, the selected-test count, the assertions, and the exit
 status. When a check fails unexpectedly, suspect the observation first: establish the baseline, confirm the runner
-loaded the changed source, and rerun parallel failures alone before calling it a regression. A timeout or silence
-shows only that the command did not finish.
+loaded the changed source, and rerun parallel failures alone before calling it a regression. A timeout or silence means only that the command did not finish.
 
 Report a failure with the evidence needed to resume; never mask it with a broad catch, a fabricated result, or a
 silent fallback. After a tool fails, try its stated alternative once, then name the blocker. After a partial
@@ -89,8 +79,7 @@ In a session the user started directly, write the code yourself. Delegate large 
 large for this context so that only a summary returns. Do a single read, lookup, or search yourself.
 
 Have a non-trivial change verified by a subagent that has not seen this conversation, given the diff and the
-specification but not your report: a worker judges its own work too kindly. A change is trivial when its diff
-alone confirms it (typo, rename, configuration value). A verifier skips what a passing check established.
+specification but not your report: a worker judges its own work too kindly. A change is trivial when its diff alone confirms it (typo, rename, configuration value). A verifier skips what passing checks established.
 
 Write briefs and fix rounds as the execution-workflow skill's "Dispatch briefs" says. Research and review agents
 write only probes in a scratch directory the brief names. Subagents return questions for the user to the parent.
@@ -99,8 +88,7 @@ write only probes in a scratch directory the brief names. Subagents return quest
 
 Subagent reports and reports written to files carry status (success, warning with a named gap, or error), summary,
 evidence (file:line or command, tagged), verification (commands and exit statuses, or why none ran), and gaps
-(omit when empty). Rank findings critical (security, data loss, breaking change), important (logic, error
-handling, performance), or suggestion (style, docs).
+(omit when empty). Rank findings by impact if true: critical (security, data loss, breaking change), important (wrong result, unhandled error, performance regression), or suggestion (docs, readability).
 
 ## output_discipline
 

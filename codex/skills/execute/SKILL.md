@@ -3,7 +3,7 @@ name: execute
 description: Implement a task and verify it. Use when the scope is understood.
 ---
 
-Implement the requested task, verify it, and land it as CLAUDE.md "hard_rules" allows.
+Implement the requested task, verify it, and land it as "hard_rules" allows.
 
 ## Prepare
 
@@ -12,7 +12,7 @@ Implement the requested task, verify it, and land it as CLAUDE.md "hard_rules" a
    user resolves the blocker.
 2. Run `jj status` first when you will need to tell your changes apart from existing ones at the end.
 3. When the work will ship as a pull request, size the planned diff as the pull-request skill's "Size"
-   says, and wait for the user's decision on any split before implementing.
+   says; choose a recommended split, implement it, and report it.
 
 ## Implement
 
@@ -34,7 +34,7 @@ Implement the requested task, verify it, and land it as CLAUDE.md "hard_rules" a
    "Verifiable units" describes.
 2. For behavior this machine cannot run, search the existing helpers, scripts, and configuration for a fixture,
    in-memory adapter, or substitute backend, and report the search and the remaining gap.
-3. Brief the verifier that CLAUDE.md delegation calls for as the review skill's "Reviewer brief" describes, with the
+3. Brief the verifier that "delegation" calls for as the review skill's "Reviewer brief" describes, with the
    lenses from "Lenses" that the change touches (security for a security or data change). Reviewers on different
    lenses may run together. Fix each finding they return, or have an independent checker refute it as the
    review skill's "Refutation" describes, and rerun the checks after each fix.

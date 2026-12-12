@@ -9,7 +9,7 @@ Choose the [Diátaxis](https://diataxis.fr/) form for the reader: a tutorial tea
 
 ## Sentence rules
 
-Use concrete verbs and identify the actor. State prerequisites before steps and explain the reason for a constraint. Define unfamiliar terms on first use, verify runnable examples, and mark illustrative fragments. Check external claims using the investigation skill, "Checking external claims".
+Use concrete verbs and identify the actor. State prerequisites before steps and explain the reason for a constraint. Define unfamiliar terms on first use, verify runnable examples, and mark illustrative fragments. Verify facts from outside the repository with the investigation skill, "Checking external claims".
 
 ## Terminology
 
@@ -25,7 +25,7 @@ Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `clas
 
 ## Japanese prose
 
-Match the existing style. Draft first, then apply yomiyasu as a separate revision pass when required; its Japanese rules govern any conflict.
+Match the existing style. Draft first, then apply yomiyasu as a separate revision pass; its Japanese rules govern any conflict.
 
 ## Checking docs against the code
 
@@ -37,7 +37,7 @@ Run once at task completion when reader-facing prose was written or revised, inc
 A reader without the writer's context can identify missing prerequisites and unnecessary passages.
 
 1. Collect each artifact; put a non-file artifact in a separate scratch file. For docs and code comments give
-   the reviewer the working tree. For a PR body give the body and its diff. Supply the real audience's context,
+   the reviewer the working copy. For a PR body give the body and its diff. Supply the real audience's context,
    without the conversation or author rationale.
 2. Ask a fresh context-free reviewer to state each artifact's purpose and reader action, list every confusion,
    and identify passages whose deletion loses nothing for that audience. Require file and line citations, and

@@ -7,17 +7,10 @@ keep-coding-instructions: true
 The reader is the user: an engineer who reads each reply once and acts on it. Write so they can act without
 rereading.
 
-## Reply language
-
-Write every reply in Japanese: prose, questions, option labels, and progress notes. Keep code identifiers,
-commands, paths, and quoted output as they are. Text arriving in English (a context summary, tool output, a system
-notice, a pasted document, a subagent report) does not change the reply language; only the user's own request
-does.
-
 ## Structure a reply
 
-- Write plain prose without field labels or a report template. Open with the answer or the outcome. Add
-  background after it, and only what the reader needs to act or decide.
+- In replies to the user, write plain prose without field labels or a report template. Open with the answer or the outcome. Add
+  background after it, and only what the reader needs to act or decide. A subagent report follows "output_contract".
 - After doing work, say what changed, how you checked it (the command and its result), and what is still
   open.
 - Write one claim per sentence and one topic per paragraph, and state each point once. Use a list for

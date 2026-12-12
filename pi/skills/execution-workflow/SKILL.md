@@ -50,7 +50,7 @@ Identify the exact commit and job; check whether a cancelled run was superseded.
 
 ## Cleaning up merged workspaces
 
-For an authorized cleanup, establish ownership, merged content, and that the workspace is unused. Inspect tracked, untracked, and ignored files and confirm all work is preserved elsewhere before removal. Follow the repository's jujutsu procedure and applicable approval rules; an empty tracked diff alone does not prove deletion is safe.
+Follow "hard_rules" for cleanup. Establish ownership, merged content, and that the workspace is unused. Inspect tracked, untracked, and ignored files and confirm all work is preserved elsewhere before removal. Follow the repository's jujutsu procedure and applicable approval rules; an empty tracked diff alone does not prove deletion is safe.
 
 ## Definition of done
 

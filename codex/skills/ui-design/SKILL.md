@@ -20,8 +20,7 @@ shape of the whole content as its hero: group headings, summaries, and a table o
 
 When the requirements, a design document, or a delegation brief already lists the screens, and the user did not
 specify that split themselves, check it with the walk in the next section before building. If the walk finds no
-reader-side reason for a split, report the place changes and carried values it found, with an alternative, and wait
-for the decision before building.
+reader-side reason for a split, choose and build the recommended alternative, then report the place changes and carried values.
 When you hand a screen list to someone else, mark each split as the user's or yours, with the reason for yours.
 
 ## Places and entries

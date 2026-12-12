@@ -7,7 +7,7 @@ description: "Use when untrusted input crosses a privilege boundary: parsing req
 
 If no wrapper can establish the required property, decline the capability.
 
-Parse and validate untrusted data where it crosses into controlled code. Reject ambiguous or unverifiable input. Keep a fail-closed check at each trust boundary even if an upstream gate validates it, because later callers can reach the inner boundary directly. Define accepted values from the producer’s actual domain, and admit only values inside it rather than listing bad inputs ([Fail-safe defaults](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html); a denylist is [CWE-184](https://cwe.mitre.org/data/definitions/184.html)).
+Parse and validate untrusted data where it crosses into controlled code. Reject ambiguous or unverifiable input. Apply the boundary check in "output_discipline". Define accepted values from the producer’s actual domain, and admit only values inside it rather than listing bad inputs ([Fail-safe defaults](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html); a denylist is [CWE-184](https://cwe.mitre.org/data/definitions/184.html)).
 
 ## Authority: accept evidence, never effects
 

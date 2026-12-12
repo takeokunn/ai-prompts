@@ -13,15 +13,15 @@ Identify the latest contiguous range whose changes and dependencies were verifie
 
 ## Size
 
-When planning work that will ship as pull requests, compare each planned diff with the repository's PR size guideline, or the median of its recent merged pull requests. When one is larger, propose a split and let the user decide before implementing it.
+When planning work that will ship as pull requests, compare each planned diff with the repository's PR size guideline, or the median of its recent merged pull requests. When one is larger, choose a recommended split, implement it, and report it.
 
 ## Draft PRs in other owners' repositories
 
-Obtain the required approval before opening a PR in another owner's repository. Show the repository, base and head, changes, and verification results. Open it as Draft; leave the ready-for-review decision to the user.
+Follow "hard_rules" for approval and draft PRs in other owners' repositories.
 
 ## Commits
 
-Keep one self-contained change per PR ([Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)) and split changes that can be reviewed independently. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.
+Keep one self-contained change per PR ([Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)) and split changes that can be reviewed independently. Rewrite only your own commits with jj. Use the repository's message format and explain the reason that the diff cannot show.
 
 ## Title
 
@@ -29,11 +29,11 @@ Follow repository rules and recent merged PR language. Otherwise use the [Conven
 
 ## Body
 
-Lead with the concrete problem and resulting behavior; explain a workaround's reason, relevant exclusions or rejected alternatives, and checks absent from CI. Keep the body as short as the approval decision permits. The 90th percentile length of recent merged bodies is only a ceiling, not a target. Omit a walkthrough of the diff, CI results visible in checks, session history, and filler. User-explicit requests and repository requirements govern required content.
+Lead with the concrete problem and resulting behavior; explain a workaround's reason, relevant exclusions or rejected alternatives, and checks absent from CI. Keep the body under the 90th percentile length of the repository's recent merged bodies. Omit a walkthrough of the diff, CI results visible in checks, session history, and filler. User-explicit requests and repository requirements govern required content.
 
 ## Screenshots
 
-For visible UI changes attach actual before and after captures taken at the same widths and color schemes, as the ui-design skill's references/rendering.md describes, with context and concise descriptions. Inspect each image for sensitive information before uploading. Check the installed CLI help for attachment support. If an upload or edit fails, inspect what was actually published before retrying.
+For visible UI changes attach actual before and after captures taken at the same widths and color schemes, as the ui-design skill's [references/rendering.md](../ui-design/references/rendering.md) describes, with context and concise descriptions. Inspect each image for sensitive information before uploading. Check the installed CLI help for attachment support. If an upload or edit fails, inspect what was actually published before retrying.
 
 ## Revising an existing body
 
@@ -41,7 +41,7 @@ Fetch the current body before editing, preserve human-written content and image 
 
 ## Shepherding through CI and review
 
-Observe CI and use execution-workflow, "CI failure triage", to investigate failures. Classify review and bot findings using review, "Triage of review threads and bot findings"; support dismissals with evidence and escalate sensitive findings. Avoid rebase and force push while shepherding; follow authorization for external actions.
+Observe CI and use execution-workflow, "CI failure triage", to investigate failures. Classify review and bot findings using review, "Triage of review threads and bot findings"; support dismissals with evidence and escalate sensitive findings. Rewriting a pull request's head branch is a force push to a shared branch; follow "hard_rules".
 
 ## Before submitting
 
