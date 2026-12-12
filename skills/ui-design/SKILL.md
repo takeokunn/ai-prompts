@@ -71,7 +71,7 @@ badge of its own.
 - Audit the first screen in height, not in element count. For each block above or beside the hero, state what the
   reader gains for that height. Do not repeat what is already visible at that width, such as a title that repeats the
   selected tab or the header. At widths where the menu collapses, show the object and view names that the menu's
-selection was showing.
+  selection was showing.
 - Cap the width of content that needs a cap (paragraphs, forms), not the whole page. Decide where the remaining width
   goes and check the widest supported width.
 - Show items flat when the reader judges item by item; group them behind an expander, with a summary of their state
