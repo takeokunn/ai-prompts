@@ -4,10 +4,12 @@
     "Choose the " (principle "Diátaxis") " form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.")
   (section "Sentence rules"
     "Use concrete verbs and identify the actor. State prerequisites before steps and explain the reason for a constraint. Define unfamiliar terms on first use, verify runnable examples, and mark illustrative fragments. Check external claims using the investigation skill, " (ref :skill "investigation" "Checking external claims") ".")
+  (section "Terminology"
+    "Use one term per concept and one concept per term, and replace a wrong term with the name of the thing itself, not with a more abstract word. Names the user gave or the project defines stand as given. When unsure whether a term is right, check maintained human-written documents in the field, such as official translations and widely used open source documentation; AI-generated text and other documents in the same repository do not show that a term is right. Quote a UI string exactly as the screen shows it, and tell the user about an error in it instead of correcting the quote. When the user flags a word or phrase, search the whole document for the same pattern and judge each instance in its sentence; do not apply a replacement table.")
   (section "Articles and long form"
     "Choose the audience, question, and conclusion before drafting. Organize around reader decisions and connect evidence to claims. Keep each part of a series usable on its own and link its dependencies.")
   (section "Japanese prose"
-    "Match existing terminology and style. Draft first, then apply yomiyasu as a separate revision pass when required; its Japanese rules govern any conflict.")
+    "Match the existing style. Draft first, then apply yomiyasu as a separate revision pass when required; its Japanese rules govern any conflict.")
   (section "Checking docs against the code"
     "Trace each implementation claim to a reachable entry point and verify the named mechanism. Search for features described as unimplemented too. Classify claims as " (labels "prose-claim classes") ", and cite evidence. Pair retired names with similar names that remain current. When reversing a documented constraint, explain at the change site why the earlier rationale no longer applies if readers need that context.")
   (section "Cold read"
