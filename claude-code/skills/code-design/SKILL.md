@@ -5,7 +5,7 @@ description: Use when comparing design alternatives or shaping domain state, typ
 
 ## Comparing design shapes
 
-Describe at least two viable shapes against the same requirements, ownership boundaries, failure cases, and evidence. Give each piece of mutable state one owner. Trace dependencies from actual calls and data flows, including external consumers, rather than directory names. Name the tradeoffs, unknowns, and a discriminating experiment when evidence does not select a shape.
+Describe at least two viable shapes against the same requirements, ownership boundaries, failure cases, and evidence. Give each piece of mutable state one owner. Trace dependencies from actual calls and data flows, including external consumers, rather than directory names. Count observable behavior, not only the documented contract, as what consumers depend on ([Hyrum's Law](https://www.hyrumslaw.com/)). Name the tradeoffs, unknowns, and a discriminating experiment when evidence does not select a shape.
 
 ## Types and paths before logic
 
@@ -13,11 +13,11 @@ Before implementing behavior, identify the types, entrypoints, data path, persis
 
 ## Modeling the domain
 
-Represent domain states as data with explicit valid transitions.
+Represent domain states as data with explicit valid transitions. [Make illegal states unrepresentable](https://blog.janestreet.com/effective-ml-revisited/): a field that exists in only one state lives only in that state's variant.
 
 ## Parsing at the boundary
 
-Parse external representations into domain types at the boundary. Use the trust-boundaries skill for validation and authority.
+[Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/): at the boundary, return the more precise domain type instead of a checked copy of the input. Use the trust-boundaries skill for validation and authority.
 
 ## Reader load
 

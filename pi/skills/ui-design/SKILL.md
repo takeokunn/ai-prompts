@@ -27,14 +27,15 @@ When you hand a screen list to someone else, mark each split as the user's or yo
 ## Places and entries
 
 A place is a unit whose content replaces what the reader was looking at (a page, a full-screen pane). Each move
-loses what was visible, makes the reader carry values, and adds a way back.
+loses what was visible, makes the reader carry values in memory instead of recognizing them ([Recognition rather than recall](https://www.nngroup.com/articles/ten-usability-heuristics/)), and adds a way
+back.
 
 - Cut places by the reader's job, from its start to a point where they can stop. Counts of stages, states, object
   types, existing routes, PRs, or team ownership are not reasons for a separate place.
 - Walk a representative job at a realistic count (for example, 30 invoices processed in one morning). Write down
   each place change and what the reader must remember or loses sight of. Moves that scale with the count, or that
   make the reader carry something, are candidates for one place.
-- For a reader working through many items, open an item beside the list or inline, keeping the list. Give the
+- For a reader working through many items, open an item beside the list or inline, keeping the list ([List-detail layout](https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail)). Give the
   opened item its own identity, a direct link, and a close action. At a narrow width collapse to one pane.
 - Separate places for: an ordered procedure that breaks if the reader leaves midway, work done by another person or
   at another time, a rare first-time procedure, or one heavy item read at length on its own.
@@ -48,8 +49,9 @@ loses what was visible, makes the reader carry values, and adds a way back.
   where similar places can be confused or readers land mid-way from links or search. Omit them on single-place
   tools. A back link is an exit, not a location cue. Test: hide the back link and name the object and view from the
   screen at that width.
-- To simplify, choose Remove, Organize, Hide, or Displace explicitly. Complexity moves rather than disappears; when
-  hiding, keep a rediscovery path where the motive arises.
+- To simplify, choose Remove, Organize, Hide, or Displace explicitly. By [Tesler's law](https://www.nomodes.com/larry-tesler-consulting/complexity-law) the
+  irreducible part of the complexity stays; name who now carries it, and when hiding it keep a rediscovery path where
+  the motive arises.
 - Hide an action the role can never perform. Disable, with the reason shown, an action waiting on a condition.
 
 ## Data states
@@ -79,7 +81,7 @@ badge of its own.
 - Visual difference has two jobs: drawing attention and telling things apart. Attention is a budget that stacked
   strong devices (saturated fill, heavy weight, border, motion, uppercase) spend; a marker (a small badge or icon
   repeated on every row) costs little. Spend it on the hero and on what needs action now.
-- Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker.
+- Assign a color to each role: action, state, marker, surface. Do not reuse an action or state color as a marker. Never let color alone carry a state or role ([WCAG 2.2 SC 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)), keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme ([WCAG 2.2 SC 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)), and keep control boundaries and focus indicators at least 3:1 ([WCAG 2.2 SC 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).
 - When the direction is open, build two or three named options with the real components and data, show them side by
   side, recommend one, and record the rejected options with their reasons.
 

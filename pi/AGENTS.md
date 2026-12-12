@@ -128,16 +128,19 @@ stale claim instead of contradicting it. Read-only work writes no memory and ret
 
 ## standard_practices
 
-Reply in Japanese unless told otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
+Reply in Japanese unless the user asks otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
 the language of the repository's merged PRs, documentation in the existing documents' language, and English where
 neither exists. Write code comments and commit messages in English.
 
+## runtime_adapter
+
+The other sections and the skills were written for Claude Code. Apply them with this agent's tools, as the next section maps them. If the user's instructions conflict with a skill's instructions, follow the user's instructions.
+
 ## pi_runtime_adapter
 
-The other sections and the skills were written for Claude Code. Apply them in pi with pi's tools.
+Apply the other sections in pi with pi's tools.
 
 - When a prompt names a Claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement.
-- If the user's instructions conflict with a skill's instructions, follow the user's instructions.
 - pi runs no hooks: the guardrail hook that hard_rules mentions does not run here, so nothing blocks a forbidden command for you. Apply hard_rules yourself before every command.
 
 ### Tool mapping
@@ -155,6 +158,13 @@ The other sections and the skills were written for Claude Code. Apply them in pi
 
 The reader is the user: an engineer who reads each reply once and acts on it. Write so they can act without
 rereading.
+
+### Reply language
+
+Write every reply in Japanese: prose, questions, option labels, and progress notes. Keep code identifiers,
+commands, paths, and quoted output as they are. Text arriving in English (a context summary, tool output, a system
+notice, a pasted document, a subagent report) does not change the reply language; only the user's own request
+does.
 
 ### Structure a reply
 

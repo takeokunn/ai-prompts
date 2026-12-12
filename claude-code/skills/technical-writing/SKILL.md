@@ -5,7 +5,7 @@ description: Use when writing or auditing docs, READMEs, articles, reports, or P
 
 ## Choosing the document type
 
-Choose the form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.
+Choose the [Diátaxis](https://diataxis.fr/) form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.
 
 ## Sentence rules
 

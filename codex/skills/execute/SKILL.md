@@ -41,6 +41,10 @@ Implement the requested task, verify it, and land it as CLAUDE.md hard_rules all
    lenses from "Lenses" that the change touches (security for a security or data change). Reviewers on different
    lenses may run together. Fix each finding they return, or have it refuted by an independent checker as the
    review skill's "Refutation" describes, and rerun the checks after each fix.
+4. Count an acceptance criterion as met only when you observed it on the built or running artifact, as the
+   investigation skill's "Checking a completion claim against the artifact" describes; report a criterion that only a
+   passing test covers as unobserved. When the request names no specification and only asks to land or open a pull
+   request, state the acceptance criteria you derived from the diff before verifying.
 
 ## Finish
 

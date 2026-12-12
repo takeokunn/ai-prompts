@@ -29,11 +29,11 @@ Capture relevant existing behavior at its observable boundary before changing st
 
 ## Testing behavior, not implementation
 
-Assert results and externally visible effects rather than internal call order or private helper structure. A behavior-preserving refactor should not require rewriting assertions. Use an independent expected value from a specification, fixture, or captured artifact; do not calculate it with the subject. Parse generated output using its real consumer where feasible.
+Assert results and externally visible effects rather than internal call order or private helper structure. Keep tests structure-insensitive and behavior-sensitive ([Test Desiderata](https://testdesiderata.com/)). Use an independent expected value from a specification, fixture, or captured artifact; do not calculate it with the subject. Parse generated output using its real consumer where feasible.
 
 ## Designing cases
 
-Cover normal and error paths, boundary values, invariants, and realistic adversarial inputs. Identify the wrong outcome each assertion rejects. For classification families use stable case IDs in failure messages and record skips with reasons. Where an invariant applies across a domain, use property-based inputs from the tools "Choosing the method" allows, with a bounded generator, and judge the property by "Property strength". Check omission, null, and supplied values when the contract distinguishes them. Assert unrelated records remain unchanged.
+Cover normal and error paths, boundary values, invariants, and realistic adversarial inputs. Identify the wrong outcome each assertion rejects. For classification families use stable case IDs in failure messages and record skips with reasons. Where an invariant applies across a domain, use property-based inputs from the tools "Choosing the method" allows, with a bounded generator, and judge the property by "Property strength". Where no expected output can be computed independently of the subject, state a [Metamorphic relation](https://www.cse.ust.hk/~scc/publ/CS98-01-metamorphictesting.pdf), how the output must change when the input is transformed, and check it as a property. Check omission, null, and supplied values when the contract distinguishes them. Assert unrelated records remain unchanged.
 
 Test operation-count guarantees across input sizes rather than relying on noisy elapsed-time assertions. When a change affects generated declarative output such as configuration or build results, build every affected output and confirm that removed items are absent from it.
 
@@ -55,7 +55,7 @@ Issue a stimulus once and poll authoritative state with a bounded wait. Retry th
 
 Inspect skips, early exits, worker completion, subprocess status, discovery registries, and actual loaded source. A wrapper or trailing pipeline may conceal a failure. Compare test manifests with files and report exclusions.
 
-Challenge assertions with a concrete wrong result. Detect unconditional truth, exhaustive disjunctions, stimulus echoed as output, ambiguous substring matches, expected values derived from the subject, and doubles replacing the component under test. When practical, introduce a reachable contract-breaking mutation in an isolated copy and verify the test fails; report its scope and surviving mutations without generalizing from one result. A property needs this check every time, through the broken variants that "Property strength" requires.
+Challenge assertions with a concrete wrong result. Detect unconditional truth, exhaustive disjunctions, stimulus echoed as output, ambiguous substring matches, expected values derived from the subject, and doubles replacing the component under test. When practical, apply [Mutation analysis](https://mutationtesting.uni.lu/survey.pdf) by hand: introduce a reachable contract-breaking mutant in an isolated copy and verify a test kills it; report the mutants tried and the live ones without generalizing from one result. A live mutant is a test gap unless it is semantically equivalent to the original. A property needs this check every time, through the broken variants that "Property strength" requires.
 
 ## Tooling traps
 

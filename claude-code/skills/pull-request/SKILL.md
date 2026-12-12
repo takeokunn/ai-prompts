@@ -17,11 +17,11 @@ Obtain the required approval before opening a PR in another owner's repository. 
 
 ## Commits
 
-Keep one purpose per PR and split independently reviewable changes when appropriate. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.
+Keep one self-contained change per PR ([Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)) and split independently reviewable changes when appropriate. Shape only authorized commits with jj and preserve reviewed history unless asked otherwise. Use the repository's message format and explain the reason that the diff cannot show.
 
 ## Title
 
-Follow repository rules and recent merged PR language. Otherwise use a concise type and optional scope, and describe the actual outcome with every claim supported by the diff.
+Follow repository rules and recent merged PR language. Otherwise use the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) form `<type>[optional scope]: <description>`, and describe the actual outcome with every claim supported by the diff.
 
 ## Body
 

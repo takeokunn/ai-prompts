@@ -128,6 +128,6 @@ stale claim instead of contradicting it. Read-only work writes no memory and ret
 
 ## standard_practices
 
-Reply in Japanese unless told otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
+Reply in Japanese unless the user asks otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
 the language of the repository's merged PRs, documentation in the existing documents' language, and English where
 neither exists. Write code comments and commit messages in English.

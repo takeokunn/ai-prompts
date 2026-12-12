@@ -5,7 +5,7 @@ description: "Use when producing or judging performance numbers: benchmarks, spe
 
 ## Before measuring
 
-State the decision, workload, adoption thresholds, and no-regression conditions before measuring. Run identical code against itself to establish the noise floor for this harness, machine, and workload. A difference below that floor is unmeasured, not proof of no effect.
+State the decision, workload, adoption thresholds, and no-regression conditions before measuring. Run an [A/A test](https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf) (identical code in both arms) to establish the noise floor for this harness, machine, and workload. A difference below that floor is unmeasured, not proof of no effect.
 
 ## Protocol
 
@@ -21,11 +21,11 @@ Choose the metric that answers the decision: wall-clock time for user latency, t
 
 ## Naming the limiter
 
-Profile the representative workload and name the observed limiting resource and hot path before proposing an optimization. A profile shows where time or allocation is spent under that workload; it does not establish performance elsewhere.
+Profile the representative workload and name the observed limiting resource and hot path before proposing an optimization. For each candidate resource check utilization, saturation, and errors ([USE method](https://www.brendangregg.com/usemethod.html)) before naming it the limiter. A profile shows where time or allocation is spent under that workload; it does not establish performance elsewhere.
 
 ## Comparing stochastic arms
 
-Generate scenarios from fixed seeds and run each arm on the same scenarios. Report paired differences, sample count, and uncertainty. Increase the sample when rare events or a heavy tail can change the conclusion; treat an effect obscured by noise as inconclusive.
+Use [Common random numbers](https://econpapers.repec.org/article/inmormnsc/v_3a38_3ay_3a1992_3ai_3a6_3ap_3a884-908.htm): generate scenarios from fixed seeds, run each arm on the same scenarios, and report paired differences, sample count, and uncertainty. Increase the sample when rare events or a heavy tail can change the conclusion; treat an effect obscured by noise as inconclusive.
 
 ## Gating
 
@@ -35,10 +35,10 @@ Declare metric direction, threshold, uncertainty policy, and invalid-result beha
 
 ## Wording the claim
 
-Report the workload, versions, output representation, environment, samples, noise floor, uncertainty, and known limitations beside the result. Scope comparisons to the implementations and equivalent work measured. Record negative results with the change, measurement, and evidence needed to retry; identify the mechanism or say it is unknown.
+Report the workload, versions, output representation, environment, samples, noise floor, uncertainty, and known limitations beside the result. State what a speedup is measured against and give the base case's absolute time ([Hoefler and Belli rule 1](https://htor.inf.ethz.ch/publications/img/hoefler-scientific-benchmarking.pdf)). Scope comparisons to the implementations and equivalent work measured. Record negative results with the change, measurement, and evidence needed to retry; identify the mechanism or say it is unknown.
 
 ## Reporting a performance issue
 
-For parallel results report requested and effective worker counts and verify the parallel path ran. Compare skewed and even workloads with output equivalence and uncertainty. Preserve required output order by collecting results at original indices. Rate-limit expensive polling separately from cheap probes and defer it until any grace period expires.
+For parallel results report requested and effective worker counts and verify the parallel path ran. When the speedup falls short of the worker count, report the serial share before blaming the parallel path ([Amdahl's law](https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf)). Compare skewed and even workloads with output equivalence and uncertainty. Preserve required output order by collecting results at original indices. Rate-limit expensive polling separately from cheap probes and defer it until any grace period expires.
 
 Describe the observed slowdown, expected behavior, reproducible workload, environment, measurements, and profiler evidence naming the limiter. Separate observations from hypotheses and identify missing data.

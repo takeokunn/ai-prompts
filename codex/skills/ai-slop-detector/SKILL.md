@@ -26,11 +26,11 @@ Judge every hit in context: retain en dashes in ranges, technical terms such as 
 ## Code tells
 
 Inspect callers and contracts for unreachable guards, catch-and-rethrow blocks, abstractions without a
-second case or present contract, restated docstrings, placeholders and hardcoded results, ceremonial steps,
+second case or present contract ([YAGNI](https://martinfowler.com/bliki/Yagni.html)), restated docstrings, placeholders and hardcoded results, ceremonial steps,
 casts asserting unproved invariants, and compatibility paths without a consumer. Search references for
 implementations and consumers; one implementation alone does not disprove a boundary or test seam. Compare
 local conventions. Structural search locates casts and catch-and-rethrow; reachability requires reading callers.
-Keep fail-closed checks at trust boundaries because another caller can reach them directly. Review comments
+Keep fail-closed checks at trust boundaries because another caller can reach them directly ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Review comments
 using the review skill, "Comment review", and retain rationale outside the diff.
 
 ## The false-positive trap

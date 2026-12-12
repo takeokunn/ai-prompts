@@ -36,7 +36,8 @@ understood, tell the user to run /execute instead of writing a specification.
 ## Decide the design
 
 1. Where real alternatives exist, compare at least two design shapes as the code-design skill's "Comparing design
-   shapes" describes, giving each piece of state one owner.
+   shapes" describes, giving each piece of state one owner. The alternatives include changing nothing and
+   using an existing primitive.
 2. When only running code can settle a branch (performance, an unfamiliar API, a UX feel), build two or three
    prototypes in the scratch directory and decide from what they show; for a UX feel, compare them as the ui-design
    skill's "Visual decisions" and "Rendering and looking" describe.
@@ -44,8 +45,8 @@ understood, tell the user to run /execute instead of writing a specification.
    scratch directory and run TLC before writing the specification. Copy the model next to the specification file,
    record that path and the TLC result (invariants checked, bounds, distinct states, counterexamples) in the
    specification, and add a task that moves the model into the repository with its check.
-4. Ask of every feature the specification adds beyond the user's request why it must exist and what the user
-   experiences without it, and drop features with no answer. Generalize a one-off need only after three evidenced
+4. Apply [YAGNI](https://martinfowler.com/bliki/Yagni.html) to every feature the specification adds beyond the user's request: keep it only when you can say
+   what the user experiences without it. Generalize a one-off need only after three evidenced
    cases.
 5. Specify observable behavior, options, constraints, and load-bearing decisions; leave function names and
    algorithms to the implementer.
@@ -101,7 +102,11 @@ ones.
 
 Check that every factual premise is verified or its dependent tasks are listed as blocked, every Outstanding issue
 meets its definition, a simpler alternative was considered, acceptance is observable, and each task is ready or
-names its blocker. Then run the ai-slop-detector skill and the technical-writing skill's "Cold read"; the
+names its blocker. Give a fresh-context agent the specification and the repository, without your reasoning, and
+ask it to assume the plan was implemented and failed ([Premortem](https://hbr.org/2007/09/performing-a-project-premortem)), list the most plausible
+causes, and check each load-bearing premise against source as the review skill's "Refutation" describes. Fold
+each confirmed objection into the specification and list each unconfirmed one as an Outstanding issue with the
+tasks it blocks. Then run the ai-slop-detector skill and the technical-writing skill's "Cold read"; the
 specification counts as prose for other readers.
 
 ## Specification file

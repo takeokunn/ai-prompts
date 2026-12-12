@@ -19,7 +19,7 @@ Check every report against its assigned question, source, and evidence. Resolve 
 
 ## Verifiable units
 
-State the unit's observable result, dependencies, and check before editing. Before an irreversible migration or infrastructure change, identify affected resources, rollback, and failure signals, and establish backup and compatibility evidence before destructive or incompatible steps. Where a compatible path exists, stage the change and validate it in staging before production; if rollback fails, report the state and manual recovery required. Freeze changes feeding a shared artifact before building it; a mixed-generation build cannot establish the result. Preserve shared build artifacts while other sessions use them. Run the narrowest check covering the changed contract, then the required integration or canonical gate.
+State the unit's observable result, dependencies, and check before editing. Before an irreversible migration or infrastructure change, identify affected resources, rollback, and failure signals, and establish backup and compatibility evidence before destructive or incompatible steps. Where a compatible path exists, use [Parallel change](https://martinfowler.com/bliki/ParallelChange.html) (expand, migrate, contract) and validate each phase in staging before production; if rollback fails, report the state and manual recovery required. Freeze changes feeding a shared artifact before building it; a mixed-generation build cannot establish the result. Preserve shared build artifacts while other sessions use them. Run the narrowest check covering the changed contract, then the required integration or canonical gate.
 
 ## Workspace isolation
 

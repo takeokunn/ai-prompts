@@ -128,13 +128,17 @@ stale claim instead of contradicting it. Read-only work writes no memory and ret
 
 ## standard_practices
 
-Reply in Japanese unless told otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
+Reply in Japanese unless the user asks otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
 the language of the repository's merged PRs, documentation in the existing documents' language, and English where
 neither exists. Write code comments and commit messages in English.
 
+## runtime_adapter
+
+The other sections and the skills were written for Claude Code. Apply them with this agent's tools, as the next section maps them. If the user's instructions conflict with a skill's instructions, follow the user's instructions.
+
 ## dsh_runtime_adapter
 
-The other sections and the skills were written for Claude Code. Apply them here with dsh's tools.
+Apply the other sections here with dsh's tools.
 
 - environment_facts' zsh note covers Claude Code and Codex only: dsh's `bash` tool runs `bash -c`.
 - hard_rules' hook override (`ALLOW_DESTRUCTIVE_GIT=1`) has no dsh counterpart. A PreToolUse guard still blocks destructive git and jj commands and secret paths for `bash`, `read`, `write` and `edit`; its message arrives as the tool error. Treat it as a boundary and do not retry with another spelling.
@@ -145,6 +149,13 @@ The other sections and the skills were written for Claude Code. Apply them here 
 
 The reader is the user: an engineer who reads each reply once and acts on it. Write so they can act without
 rereading.
+
+### Reply language
+
+Write every reply in Japanese: prose, questions, option labels, and progress notes. Keep code identifiers,
+commands, paths, and quoted output as they are. Text arriving in English (a context summary, tool output, a system
+notice, a pasted document, a subagent report) does not change the reply language; only the user's own request
+does.
 
 ### Structure a reply
 
