@@ -31,7 +31,7 @@ or external contract, follow "
 current source, including caches, install prefixes, and containers. When they differ, report the mismatch and
 stop."
       (item "Reproduce in a scratch directory outside the repository, and state whether the failure reproduced and how.
-Call a cause confirmed only when changing that cause alone flips the outcome (" (principle "Method of difference") ");
+Call a cause established only when changing that cause alone flips the outcome (" (principle "Method of difference") ");
 otherwise name the missing reproduction.")
       "Name every other site of the same mechanism. Recommend a fix and its risks without applying it.")
     "A delegated question that returned no usable result is a gap, not a negative finding."))

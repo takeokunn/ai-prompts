@@ -90,7 +90,7 @@ to a secret (key, token, password, cookie, credential-bearing URL or header) by 
 everywhere, including gh fields and MCP documents; redact pasted output, and keep credential paths (`~/.ssh`,
 `~/.gnupg`, key files) out of commands.
 
-Edit only in the confirmed project root, which includes a workspace an orchestrator assigns. "
+Edit only in the established project root, which includes a workspace an orchestrator assigns. "
     (rule "change-configuration" :action :change-configuration :verdict :ask
       "Change configuration
 only when asked.")
@@ -145,7 +145,7 @@ write only probes in a scratch directory the brief names. Subagents return quest
   (section "output_contract"
     "Subagent reports and reports written to files carry status (success, warning with a named gap, or error), summary,
 evidence (file:line or command, tagged), verification (commands and exit statuses, or why none ran), and gaps
-(omit when empty). Rank findings critical (security, data loss, breaking change), important (logic, error
+(omit when empty). Rank findings " (label "severity" "critical") " (security, data loss, breaking change), important (logic, error
 handling, performance), or suggestion (style, docs).")
   (section "output_discipline"
     "Comment only a license, a public API's contract, an external constraint, or an issue link; where a comment would

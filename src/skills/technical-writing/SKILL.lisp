@@ -9,7 +9,7 @@
   (section "Japanese prose"
     "Match existing terminology and style. Draft first, then apply yomiyasu as a separate revision pass when required; its Japanese rules govern any conflict.")
   (section "Checking docs against the code"
-    "Trace each implementation claim to a reachable entry point and verify the named mechanism. Search for features described as unimplemented too. Classify claims as confirmed, over-claimed, under-claimed, wrong mechanism, or unresolved, and cite evidence. Pair retired names with similar names that remain current. When reversing a documented constraint, explain at the change site why the earlier rationale no longer applies if readers need that context.")
+    "Trace each implementation claim to a reachable entry point and verify the named mechanism. Search for features described as unimplemented too. Classify claims as " (labels "prose-claim classes") ", and cite evidence. Pair retired names with similar names that remain current. When reversing a documented constraint, explain at the change site why the earlier rationale no longer applies if readers need that context.")
   (section "Cold read"
     "Run once at task completion when reader-facing prose was written or revised, including docs and PR bodies.
 A reader without the writer's context can identify missing prerequisites and unnecessary passages."

@@ -132,6 +132,19 @@
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8
+  :label-sets (("claim tags" ("verified" "inferred" "assumed"))
+               ("verification verdicts" ("refuted" "survived" "inconclusive"))
+               ("external-claim classes" ("confirmed" "partially supported" "disputed" "unverifiable"))
+               ("prose-claim classes"
+                ("confirmed" "over-claimed" "under-claimed" "wrong mechanism" "unresolved"))
+               ("qa finding status" ("proven" "unproven" "refuted" "pre_existing"))
+               ("severity" ("critical" "important" "suggestion"))
+               ("work locations" ("workspace" "worktree" "working copy" "project root")
+                :definitions
+                (("workspace" "One checkout of the repository that jj tracks, with its own `@` revision; `jj workspace add` makes one.")
+                 ("worktree" "A directory under a ghq clone's `.worktrees/`, or the separate checkout that Claude Code's worktree isolation creates.")
+                 ("working copy" "The files of one workspace on disk, which jj snapshots into that workspace's `@` revision.")
+                 ("project root" "The directory the task is confined to: the repository or workspace the user named, or the workspace an orchestrator assigns."))))
   :actions (:push :merge :post :delete :release :deploy :jj-write :retry-blocked-command
             :use-override-prefix :change-gate :change-configuration :edit-prompts)
   :dimensions ((:owner :own :other)

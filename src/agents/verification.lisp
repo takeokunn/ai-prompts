@@ -14,5 +14,5 @@ output, exit status, and limitations; a timeout alone does not establish a defec
 change only by the " (principle "Method of difference") ": the same probe on base and on head, which differ in the change alone. Use " (ref :instructions "main" "output_contract") " and report an inconclusive outcome when evidence
 is missing.
 
-For each claim under review report refuted, survived, or inconclusive; a failed reproduction without a decisive
+For each claim under review report " (labels "verification verdicts") "; a failed reproduction without a decisive
 control is inconclusive.")

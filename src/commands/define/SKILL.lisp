@@ -94,7 +94,7 @@ issue meets its definition, a simpler alternative was considered, acceptance is 
 or names its blocker."
       (item "Give a fresh-context agent the specification and the repository, without your reasoning, and ask it to assume
 the plan was implemented and failed (" (principle "Premortem") "), list the most plausible causes, and check each
-load-bearing premise against source as the review skill's " (ref :skill "review" "Refutation") " describes. Fold each confirmed objection into
+load-bearing premise against source as the review skill's " (ref :skill "review" "Refutation") " describes. Fold each upheld objection into
 the specification and list each unconfirmed one as an Outstanding issue with the tasks it blocks.")
       (item "Run the ai-slop-detector skill and the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " on the specification, which
 counts as prose for other readers, and name both in the reply.")))
