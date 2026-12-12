@@ -12,20 +12,20 @@
     "Trace each implementation claim to a reachable entry point and verify the named mechanism. Search for features described as unimplemented too. Classify claims as confirmed, over-claimed, under-claimed, wrong mechanism, or unresolved, and cite evidence. Pair retired names with similar names that remain current. When reversing a documented constraint, explain at the change site why the earlier rationale no longer applies if readers need that context.")
   (section "Cold read"
     "Run once at task completion when reader-facing prose was written or revised, including docs and PR bodies.
-A reader without the writer's context can identify missing prerequisites and unnecessary passages.
-
-1. Collect each artifact; put a non-file artifact in a separate scratch file. For docs and code comments give
-   the reviewer the working tree. For a PR body give the body and its diff. Supply the real audience's context,
-   without the conversation or author rationale.
-2. Ask a fresh context-free reviewer to state each artifact's purpose and reader action, list every confusion,
-   and identify passages whose deletion loses nothing for that audience. Require file and line citations, and
-   prohibit file, version-control, and external writes and secrets in the report. If an independent reviewer is
-   unavailable, perform a separate reader pass and report that limitation.
-3. Apply the report once. Keep a proposed cut only if it would remove a reader decision, prerequisite, or
-   warning, and name that loss. Anchor each confusion to a fact the reader can see. Add prose only for a
-   reported confusion or information unavailable elsewhere. Rewrite from the survivors if most is cut.
-4. For a procedure, tutorial, or setup guide supplied or trusted by the user, also have a fresh reader follow
-   the steps in scratch space and report failures and missing prerequisites. Inspect commands first; report
-   remote execution, credential or elevated access, version-control writes, and writes outside scratch as not
-   run. A load-bearing document may have a second reader in the same pass for a different audience or evidence
-   base. Judge each cut by information lost, not reviewer count."))
+A reader without the writer's context can identify missing prerequisites and unnecessary passages."
+    (ol
+      "Collect each artifact; put a non-file artifact in a separate scratch file. For docs and code comments give
+the reviewer the working tree. For a PR body give the body and its diff. Supply the real audience's context,
+without the conversation or author rationale."
+      "Ask a fresh context-free reviewer to state each artifact's purpose and reader action, list every confusion,
+and identify passages whose deletion loses nothing for that audience. Require file and line citations, and
+prohibit file, version-control, and external writes and secrets in the report. If an independent reviewer is
+unavailable, perform a separate reader pass and report that limitation."
+      "Apply the report once. Keep a proposed cut only if it would remove a reader decision, prerequisite, or
+warning, and name that loss. Anchor each confusion to a fact the reader can see. Add prose only for a
+reported confusion or information unavailable elsewhere. Rewrite from the survivors if most is cut."
+      "For a procedure, tutorial, or setup guide supplied or trusted by the user, also have a fresh reader follow
+the steps in scratch space and report failures and missing prerequisites. Inspect commands first; report
+remote execution, credential or elevated access, version-control writes, and writes outside scratch as not
+run. A load-bearing document may have a second reader in the same pass for a different audience or evidence
+base. Judge each cut by information lost, not reviewer count.")))

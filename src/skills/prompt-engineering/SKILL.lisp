@@ -9,15 +9,16 @@
   (section "Eval: blind comparison"
     "For an authorized comparison, fix the tasks and rubric before running, include a representative failure and an unaffected control, and hold runtime, model, and tools constant where practical. Report confounders and unmeasured claims.")
   (section "Authoring a skill, command, or agent"
-    "1. Read the request, current artifact, callers, and applicable runtime adapters. State the observed problem and the reader's desired action; preserve the existing interface and authorization boundaries.
-2. Choose the narrowest location: always-loaded rules for universal, non-mechanical requirements; a skill for conditional procedures; a command for an explicit entry point; an agent for a distinct responsibility. Confirm the runtime supports each frontmatter field and tool before naming it.
-3. Write concrete affirmative instructions. Give the reason where it changes a decision, state the triggering condition, and order steps where sequence matters. Define inputs, expected output, and failure or stop conditions. Separate task data from instructions when they could be confused.
-4. Start a description with when to use the artifact and distinguish neighboring scopes. Keep a skill description within 200 bytes and its SKILL.md under 500 lines. Put conditional detail in linked references and say when to read each; a link alone does not load its contents.
-5. Use a small number of relevant examples only when they clarify a decision or output. Mark examples as examples and cover a meaningful boundary without turning an example into a universal rule.
-6. Check that Claude Code, Codex, and pi can follow the procedure through their adapters. Avoid depending on one runtime's tool name where an equivalent operation suffices. Inspect generated artifacts as well as source when packaging changes.
-7. Reread the complete diff. Remove repeated rules, generic praise, placeholders, unsupported claims, and instructions that do not change a decision. Check references, names, byte and line budgets, and the repository's relevant validation; report what those checks cannot establish.
-
-[Anthropic prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) explains clarity, context, examples, and structured inputs. Apply model-specific advice to other runtimes only after checking it there.")
+    (ol
+      "Read the request, current artifact, callers, and applicable runtime adapters. State the observed problem and the reader's desired action; preserve the existing interface and authorization boundaries."
+      "Choose the narrowest location: always-loaded rules for universal, non-mechanical requirements; a skill for conditional procedures; a command for an explicit entry point; an agent for a distinct responsibility. Confirm the runtime supports each frontmatter field and tool before naming it."
+      "Write concrete affirmative instructions. Give the reason where it changes a decision, state the triggering condition, and order steps where sequence matters. Define inputs, expected output, and failure or stop conditions. Separate task data from instructions when they could be confused."
+      "Start a description with when to use the artifact and distinguish neighboring scopes. Keep a skill description within 200 bytes and its SKILL.md under 500 lines. Put conditional detail in linked references and say when to read each; a link alone does not load its contents."
+      "Use a small number of relevant examples only when they clarify a decision or output. Mark examples as examples and cover a meaningful boundary without turning an example into a universal rule."
+      "Check that Claude Code, Codex, and pi can follow the procedure through their adapters. Avoid depending on one runtime's tool name where an equivalent operation suffices. Inspect generated artifacts as well as source when packaging changes."
+      "Reread the complete diff. Remove repeated rules, generic praise, placeholders, unsupported claims, and instructions that do not change a decision. Check references, names, byte and line budgets, and the repository's relevant validation; report what those checks cannot establish.")
+    (link "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" "Anthropic prompting guidance")
+    " explains clarity, context, examples, and structured inputs. Apply model-specific advice to other runtimes only after checking it there.")
   (section "Writing always-loaded rules"
     "Keep rules that apply across tasks and cannot be reliably enforced by a check. For each line ask what mistake would follow from removing it; remove lines that change no decision. Move conditional procedures into the skill that owns them, and reference resident contracts without duplicating them.")
   (section "When two rules appear to contradict"

@@ -9,15 +9,14 @@ The reviewer judges layout and visual hierarchy from the captures only: what is 
 what repeats at the same width. A claim about how a screen feels needs the visible feature behind it. A finding
 names the capture (width, scheme, slice), the element, the reader's job it affects, and a proposed change.
 
-Classify each finding:
-
-- Defeats the purpose: the hero is not what the eye reaches first, the reader cannot tell what to do next, or the
-  place split makes the job carry values between screens.
-- Breaks consistency: departs from the product's tokens, components, navigation, or role-to-look mapping.
-- Below the floor: horizontal overflow, clipped or overlapping content, unreadable contrast, growth after load,
-  console errors, a state from the brief with no capture.
-
-Repeat the capture and review while findings that defeat the purpose or fall below the floor remain.
+Classify each finding:"
+  (ul
+    "Defeats the purpose: the hero is not what the eye reaches first, the reader cannot tell what to do next, or the
+place split makes the job carry values between screens."
+    "Breaks consistency: departs from the product's tokens, components, navigation, or role-to-look mapping."
+    "Below the floor: horizontal overflow, clipped or overlapping content, unreadable contrast, growth after load,
+console errors, a state from the brief with no capture.")
+  "Repeat the capture and review while findings that defeat the purpose or fall below the floor remain.
 
 The same reviewer opens the URL with the Playwright MCP tools and checks the accessibility tree, keyboard navigation,
 and accessible names against WCAG 2.2 AA unless the product names another standard.")

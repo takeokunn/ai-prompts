@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     prompt-generator = {
-      url = "github:nerima-lisp/prompt-generator/1e467f68d34279359da43ec3cf71cb6e503506d2";
+      url = "github:nerima-lisp/prompt-generator/cd8d240f646d00188fa7116d2bc7da292586b23d";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

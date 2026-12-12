@@ -5,17 +5,14 @@
 that each sentence conveys information. Ask what a reader loses when a sentence is cut. For Japanese prose,
 use yomiyasu's lint and inspect its hits.
 
-Search case-insensitively for these English candidates:
-
-| Tell | Pattern |
-|---|---|
-| Announcement or restatement | `in this (section\\|article\\|document)\\|^overall,\\|in summary\\|it is worth noting` |
-| Empty quality claim | `\\b(robust\\|comprehensive\\|seamless\\|successfully\\|significantly)\\b` |
-| Empty hedge | `\\b(essentially\\|basically\\|arguably)\\b` |
-| Formulaic contrast | `not only .* but also\\|it('s\\| is) not just .*, it('s\\| is)` |
-| Praise as an opener | `^(you('re\\| are) absolutely right\\|great question\\|excellent point)` |
-
-Japanese reply candidates: `rg -n '非常に|深掘りする|正面から扱う|効く|壊れる|黙って|について説明します|まとめると|：[[:space:]]*$' <file>`; also run yomiyasu's lint for Japanese documents.
+Search case-insensitively for these English candidates:"
+    (table :columns ("Tell" "Pattern")
+      (row "Announcement or restatement" "`in this (section|article|document)|^overall,|in summary|it is worth noting`")
+      (row "Empty quality claim" "`\\b(robust|comprehensive|seamless|successfully|significantly)\\b`")
+      (row "Empty hedge" "`\\b(essentially|basically|arguably)\\b`")
+      (row "Formulaic contrast" "`not only .* but also|it('s| is) not just .*, it('s| is)`")
+      (row "Praise as an opener" "`^(you('re| are) absolutely right|great question|excellent point)`"))
+    "Japanese reply candidates: `rg -n '非常に|深掘りする|正面から扱う|効く|壊れる|黙って|について説明します|まとめると|：[[:space:]]*$' <file>`; also run yomiyasu's lint for Japanese documents.
 English em dash: `rg -n '\\x{2014}' <file>`; emoji: `rg -n '[\\x{1F300}-\\x{1FAFF}\\x{2600}-\\x{2604}\\x{2606}-\\x{27BF}]' <file>`.
 Judge every hit in context: retain en dashes in ranges, technical terms such as robust standard errors, functional status symbols, and the decision-note star.")
   (section "Code tells"
