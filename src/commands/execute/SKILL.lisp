@@ -39,7 +39,11 @@ in-memory adapter, or substitute backend, and report the search and the remainin
       (item "Brief the verifier that CLAUDE.md delegation calls for as the review skill's " (ref :skill "review" "Reviewer brief") " describes, with the
 lenses from " (ref :skill "review" "Lenses") " that the change touches (security for a security or data change). Reviewers on different
 lenses may run together. Fix each finding they return, or have it refuted by an independent checker as the
-review skill's " (ref :skill "review" "Refutation") " describes, and rerun the checks after each fix.")))
+review skill's " (ref :skill "review" "Refutation") " describes, and rerun the checks after each fix.")
+      (item "Count an acceptance criterion as met only when you observed it on the built or running artifact, as the
+investigation skill's " (ref :skill "investigation" "Checking a completion claim against the artifact") " describes; report a criterion that only a
+passing test covers as unobserved. When the request names no specification and only asks to land or open a pull
+request, state the acceptance criteria you derived from the diff before verifying.")))
   (section "Finish"
     "Run the ai-slop-detector skill over everything you wrote, and the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " when prose
 for other readers changed, then land the work.

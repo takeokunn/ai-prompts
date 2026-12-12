@@ -75,6 +75,8 @@
                 "https://htor.inf.ethz.ch/publications/img/hoefler-scientific-benchmarking.pdf")
                ("Hyrum's Law"
                 "https://www.hyrumslaw.com/")
+               ("ICD 203 analytic standards"
+                "https://archive.dni.gov/files/documents/ICD/ICD-203.pdf")
                ("Lateral reading"
                 "https://stacks.stanford.edu/file/druid:yk133ht8603/Wineburg%20McGrew_Lateral%20Reading%20and%20the%20Nature%20of%20Expertise.pdf")
                ("List-detail layout"
@@ -97,6 +99,8 @@
                 "https://martinfowler.com/bliki/ParallelChange.html")
                ("Parse, don't validate"
                 "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/")
+               ("Premortem"
+                "https://hbr.org/2007/09/performing-a-project-premortem")
                ("Recognition rather than recall"
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("References one level deep"

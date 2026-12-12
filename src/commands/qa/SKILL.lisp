@@ -70,7 +70,7 @@
       (row "design" "Always" "Introduced complexity, duplication, dead code; convention departures citing both sides' file:line")
       (row "performance" "A hot path changes" "Measured on both sides")
       (row "docs" "A documented interface changes" (cell ))
-      (row "claims" "Always" "Correctness lens, whole PR: mark each description claim correct, incomplete, wrong, or unchecked; assess author concerns; check each change request"))
+      (row "claims" "Always" "Correctness lens, whole PR: mark each description claim correct, incomplete, wrong, or unchecked; assess author concerns; check each change request; mark each objection this PR's reviewers repeated on their recent merged PRs in this repository met, violated, or unchecked, citing the earlier thread"))
     "Each brief follows the review skill, "
     (ref :skill "review" "Reviewer brief")
     ", and adds the QA worktree path, head and merge-base SHAs, and the intent restatement. Only the claims agent receives the description and review history. Reviewers exclude generated code, keep schema definitions, and skip scope the description defers to a later PR.
@@ -151,4 +151,4 @@ After all tracks return, for each track with critical or important proven findin
       "error: a pr_caused failure, a critical finding surviving refutation, or a blocked central question.")
     "Before replying, list every write, confirm the reviewed source is unchanged, and confirm worktree paths and stop commands are in the report. Persist only durable learning such as a bring-up recipe or a verified flaky probe; per-PR outcomes stay in the report.
 
-Reply leading with the report path, the status, and the counts from `qa-findings counts`."))
+Reply leading with the report path, the status, and the counts from `qa-findings counts`. When the request also asks for fixes, end by naming /execute with the finding IDs to fix as the next step."))

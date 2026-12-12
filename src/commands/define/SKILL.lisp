@@ -32,7 +32,8 @@ and name the missing design as a gap."))
   (section "Decide the design"
     (ol
       "Where real alternatives exist, compare at least two design shapes as the code-design skill's \"Comparing design
-shapes\" describes, giving each piece of state one owner."
+shapes\" describes, giving each piece of state one owner. The alternatives include changing nothing and
+using an existing primitive."
       (item "When only running code can settle a branch (performance, an unfamiliar API, a UX feel), build two or three
 prototypes in the scratch directory and decide from what they show; for a UX feel, compare them as the ui-design
 skill's " (ref :skill "ui-design" "Visual decisions") " and " (ref :skill "ui-design" "Rendering and looking") " describe.")
@@ -89,7 +90,11 @@ ones.")
   (section "Check before returning"
     "Check that every factual premise is verified or its dependent tasks are listed as blocked, every Outstanding issue
 meets its definition, a simpler alternative was considered, acceptance is observable, and each task is ready or
-names its blocker. Then run the ai-slop-detector skill and the technical-writing skill's " (ref :skill "technical-writing" "Cold read") "; the
+names its blocker. Give a fresh-context agent the specification and the repository, without your reasoning, and
+ask it to assume the plan was implemented and failed (" (principle "Premortem") "), list the most plausible
+causes, and check each load-bearing premise against source as the review skill's " (ref :skill "review" "Refutation") " describes. Fold
+each confirmed objection into the specification and list each unconfirmed one as an Outstanding issue with the
+tasks it blocks. Then run the ai-slop-detector skill and the technical-writing skill's " (ref :skill "technical-writing" "Cold read") "; the
 specification counts as prose for other readers.")
   (section "Specification file"
     "Write the specification, and every later revision, to
