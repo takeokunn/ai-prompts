@@ -9,7 +9,7 @@
   (section "Articles and long form"
     "Choose the audience, question, and conclusion before drafting. Organize around reader decisions and connect evidence to claims. Keep each part of a series usable on its own and link its dependencies.")
   (section "Diagrams"
-    "Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages. Follow each diagram with one to three sentences on what it omits or may mislead. Run `qa-mermaid-check <report>`, fix every NG block, and report the number of blocks checked.")
+    "Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages. Follow each diagram with one to three sentences on what it omits or may mislead. Check the report with `qa-mermaid-check <report>`, correct all NG blocks, and state the count of blocks checked.")
   (section "Japanese prose"
     "Match the existing style. Draft first, then apply yomiyasu as a separate revision pass; its Japanese rules govern any conflict.")
   (section "Checking docs against the code"

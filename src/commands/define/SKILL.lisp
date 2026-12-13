@@ -53,7 +53,7 @@ algorithms to the implementer."))
       "Runtime behavior: a probe in the scratch directory."
       "A reversible design branch: adopt the recommended option and record it with its tradeoff, so the user can
 overrule it before /execute."
-      (item "A hard-to-reverse design branch, an action that " (ref :instructions "main" "hard_rules") " gates, or a fact only the user holds: ask,
+      (item "For a design choice that is hard to undo, an action gated by " (ref :instructions "main" "hard_rules") ", or a fact only the user holds: ask,
 with the runtime's question tool when it has one and the recommended option first."))
     "Rank questions by how much the answer changes the solution's shape, then how expensive a wrong answer is to undo,
 then how much it moves the size of the work. Record each answer, check it against the investigation's findings,
@@ -81,8 +81,8 @@ it, and mark each requirement that rests on it."
 file in two concurrent tasks), its dependencies, its verification command, its references, and its constraints.
 Order the units so each ends with its checks passing, and give each the proof it needs: a test in the form the
 testing skill's " (ref :skill "testing" "Choosing the method") " selects, a check on the real artifact, or a measurement for a performance
-claim. When the work ships as pull requests, size each as the pull-request skill's " (ref :skill "pull-request" "Size") " says,
-choose a recommended split, use it, and report it."))
+claim. For work delivered through pull requests, size each as the pull-request skill's " (ref :skill "pull-request" "Size") " says,
+recommend a division, apply it, and report that division."))
     "A premise still assumed at handoff cannot support dependent tasks: list those tasks as blocked, apart from the ready
 ones.")
   (section "Check before returning"

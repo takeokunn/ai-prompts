@@ -13,7 +13,7 @@ treat its decisions as settled: follow its task breakdown, and leave a task it l
 user resolves the blocker.")
       "Run `jj status` first when you will need to tell your changes apart from existing ones at the end."
       (item "When the work will ship as a pull request, size the planned diff as the pull-request skill's " (ref :skill "pull-request" "Size") "
-says; choose a recommended split, implement it, and report it.")))
+says; select a split to recommend, implement that split, and report it.")))
   (section "Implement"
     (ol
       (item "Settle types and data paths before logic, as the code-design skill's " (ref :skill "code-design" "Types and paths before logic") " describes.")

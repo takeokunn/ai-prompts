@@ -1,7 +1,7 @@
 (instructions "runtime-pi"
   :targets ("pi")
   (section "pi_runtime_adapter"
-    (ul "When a prompt names a Claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement."
+    (ul "Translate a prompt's Claude-only mechanisms to the tools this session exposes, following their intent rather than treating their names as literal requirements."
         (item "pi runs no hooks: the guardrail hook that " (ref :instructions "main" "hard_rules") " mentions does not run here, so nothing blocks a forbidden command for you. Apply " (ref :instructions "main" "hard_rules") " yourself before every command."))
     (section "Tool mapping"
       (table :columns ("Claude Code mechanism" "pi equivalent")
