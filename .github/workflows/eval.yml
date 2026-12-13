@@ -1,0 +1,99 @@
+name: eval
+
+# Paid. Starts only from workflow_dispatch; no push or pull_request trigger. See "Changing a prompt" in README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: Exact case name (control, diagnose, speedup, regression); empty runs every case
+        type: string
+        default: ""
+      runs:
+        description: Runs per case; empty keeps each case's own count (5)
+        type: string
+        default: ""
+      max_cost_usd:
+        description: Cost ceiling in USD for this whole invocation (at most 10)
+        type: string
+        default: "5"
+      against:
+        description: Revision to compare with; empty runs with/without on this commit, set runs base, head, base
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    name: claude plugin eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+
+      - name: Validate inputs
+        env:
+          CASE: ${{ inputs.case }}
+          RUNS: ${{ inputs.runs }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          AGAINST: ${{ inputs.against }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ -z "$CASE" ] || printf '%s' "$CASE" | grep -Eqx '[A-Za-z0-9_-]+' || fail "case must be an exact name"
+          [ -z "$RUNS" ] || { printf '%s' "$RUNS" | grep -Eqx '[0-9]+' && [ "$RUNS" -ge 1 ] && [ "$RUNS" -le 50 ]; } || fail "runs must be 1 to 50"
+          printf '%s' "$MAX_COST_USD" | grep -Eqx '[0-9]+(\.[0-9]+)?' || fail "max_cost_usd must be a number"
+          awk -v c="$MAX_COST_USD" 'BEGIN { exit !(c > 0 && c <= 10) }' || fail "max_cost_usd must be above 0 and at most 10; raising it needs the operator's approval"
+          [ -z "$AGAINST" ] || git rev-parse --verify --quiet "$AGAINST^{commit}" > /dev/null || fail "against is not a commit in this repository"
+
+      # Free. Records what the Claude Code sandbox needs, so a sandbox error in the eval has a cause beside it.
+      - name: Sandbox prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          bwrap --version
+          sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          bwrap --ro-bind / / --unshare-user --unshare-pid true && echo "bwrap user namespace: ok" || echo "bwrap user namespace: failed"
+
+      - name: Install Claude Code
+        run: |
+          nix shell nixpkgs#nodejs -c npm install --global --prefix "$RUNNER_TEMP/claude" @anthropic-ai/claude-code
+          echo "$RUNNER_TEMP/claude/bin" >> "$GITHUB_PATH"
+
+      - name: Run eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CASE: ${{ inputs.case }}
+          RUNS: ${{ inputs.runs }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          AGAINST: ${{ inputs.against }}
+        run: |
+          set -o pipefail
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::secret ANTHROPIC_API_KEY is not set"; exit 1; }
+          claude --version
+          args=(--max-cost-usd "$MAX_COST_USD")
+          [ -z "$CASE" ] || args+=(--case "$CASE")
+          [ -z "$RUNS" ] || args+=(--runs "$RUNS")
+          [ -z "$AGAINST" ] || args+=(--against "$AGAINST")
+          nix run .#eval-prompts -- "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/eval.log"
+
+      # run.py prints "<case> <arm> <n>: error=<error> score=<score>" for every run and exits 1 when any run
+      # has an error, is aborted, or is missing, so this lists which error stopped which run.
+      - name: Summarize run errors
+        if: always()
+        run: |
+          {
+            echo '### Per-run result'
+            echo '```'
+            grep -P ' (with|without) \d+: error=|^eval exited|missing runs|^eval-prompts:|^estimated cost|^verdict |delta=|\t' "$RUNNER_TEMP/eval.log" || echo "no per-run lines; see the log of the Run eval step"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
