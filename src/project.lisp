@@ -78,6 +78,8 @@
                 "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
                ("Diátaxis"
                 "https://diataxis.fr/")
+               ("Fail fast"
+                "https://www.martinfowler.com/ieeeSoftware/failFast.pdf")
                ("Fail-safe defaults"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Falsifiability"
@@ -142,6 +144,8 @@
                 "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.1")
                ("RFC 9110 §4.2.4"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.4")
+               ("Rule of three"
+                "https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)")
                ("Severe testing"
                 "https://errorstatistics.com/2018/10/16/tour-guide-mementos-excursion-1-tour-i-of-how-to-get-beyond-the-statistics-wars/")
                ("Small CLs"
@@ -162,10 +166,6 @@
                 "https://www.w3.org/TR/WCAG22/#contrast-minimum")
                ("WCAG 2.2 SC 1.4.11"
                 "https://www.w3.org/TR/WCAG22/#non-text-contrast")
-               ("WCAG 2.2 SC 2.1.1"
-                "https://www.w3.org/TR/WCAG22/#keyboard")
-               ("WCAG 2.2 SC 2.4.7"
-                "https://www.w3.org/TR/WCAG22/#focus-visible")
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8

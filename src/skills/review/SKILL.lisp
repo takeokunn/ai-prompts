@@ -1,7 +1,7 @@
 (skill "review"
   :description "Use when reviewing a diff or PR, refuting findings, or triaging review threads and automated comments."
   (section "Reviewer brief"
-    "Restate the change's intended behavior from the request, commits, and review history. Give each independent reviewer the intent, one lens, the false-positive exclusions below, allowed probes with the scratch directory they may write to, and the required evidence. Supply the exact diff and base except for the ui lens, which receives captures as its reference specifies. Keep the author's reasoning and other reviewers' reports out of the brief so they do not bias the review. If sources disagree about intent, record the conflict and examine both interpretations.")
+    "Restate the change's intended behavior from the request, commits, and review history. Give each independent reviewer the intent, one lens, the false-positive exclusions below, allowed probes with the scratch directory they may write to, and the required evidence. Supply the exact diff and base. Keep the author's reasoning and other reviewers' reports out of the brief so they do not bias the review. If sources disagree about intent, record the conflict and examine both interpretations.")
   (section "Lenses"
     "Read only the relevant references: "
     (link (:reference "review/correctness") "correctness")
@@ -15,10 +15,8 @@
     (link (:reference "review/docs") "docs")
     ", "
     (link (:reference "review/infra") "infrastructure")
-    ", "
-    (link (:reference "review/design") "design")
     ", and "
-    (link (:reference "review/ui") "ui")
+    (link (:reference "review/design") "design")
     ". State which lenses were applied and what was outside the review.")
   (section "Proof tiers"
     "Record the strongest evidence for each finding: 1, assertion alone; 2, cited file and line; 3, traced failure path and reachability; 4, executed test or script calling real code; 5, reproduction in a running application. For critical or important correctness, security, and data findings, require tier 4 or higher, with command, output, and intended output. A reviewer that may not run code returns the proof command for its parent to run. If proof is insufficient, record the claim, proposed command, and reason as Unproven (a claim not established by the required evidence); an Unproven claim raises the report status to at most warning, not error. Consistency, design, and documentation findings need at least tier 2 citations for both changed and established behavior.
