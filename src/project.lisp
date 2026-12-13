@@ -96,8 +96,6 @@
                 "https://plato.stanford.edu/entries/implicature/")
                ("Match your prompt style to the output you want"
                 "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices")
-               ("Help users recognize, diagnose, and recover from errors"
-                "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("Hoefler and Belli rule 1"
                 "https://htor.inf.ethz.ch/publications/img/hoefler-scientific-benchmarking.pdf")
                ("Holdout scenarios"
@@ -112,8 +110,6 @@
                 "https://stacks.stanford.edu/file/druid:yk133ht8603/Wineburg%20McGrew_Lateral%20Reading%20and%20the%20Nature%20of%20Expertise.pdf")
                ("LLM-as-a-judge biases"
                 "https://arxiv.org/abs/2306.05685")
-               ("List-detail layout"
-                "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail")
                ("Make illegal states unrepresentable"
                 "https://blog.janestreet.com/effective-ml-revisited/")
                ("Metamorphic relation"
@@ -122,8 +118,6 @@
                 "https://www.gutenberg.org/cache/epub/27942/pg27942.txt")
                ("Mutation analysis"
                 "https://mutationtesting.uni.lu/survey.pdf")
-               ("Nielsen's response-time limits"
-                "https://www.nngroup.com/articles/response-times-3-important-limits/")
                ("Non-inferiority trial"
                 "https://www.fda.gov/media/78504/download")
                ("Omit needless words"
@@ -150,8 +144,6 @@
                 "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/")
                ("Principle of least privilege"
                 "https://www.cs.virginia.edu/~evans/cs551/saltzer/")
-               ("Recognition rather than recall"
-                "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("References one level deep"
                 "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
                ("Reusable holdout"
@@ -170,8 +162,6 @@
                 "https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf")
                ("Tell Claude what to do instead of what not to do"
                 "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices")
-               ("Tesler's law"
-                "https://www.nomodes.com/larry-tesler-consulting/complexity-law")
                ("Test Desiderata"
                 "https://testdesiderata.com/")
                ("Twyman's law"
@@ -186,12 +176,6 @@
                 "https://digital.gov/guides/plain-language/principles/write-for-reader")
                ("公用文作成の考え方"
                 "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf")
-               ("WCAG 2.2 SC 1.4.1"
-                "https://www.w3.org/TR/WCAG22/#use-of-color")
-               ("WCAG 2.2 SC 1.4.3"
-                "https://www.w3.org/TR/WCAG22/#contrast-minimum")
-               ("WCAG 2.2 SC 1.4.11"
-                "https://www.w3.org/TR/WCAG22/#non-text-contrast")
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8

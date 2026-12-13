@@ -15,7 +15,7 @@
         (row "WebSearch / WebFetch" "`web.run`, when current external information is required.")
         (row "Reading an image" "`view_image`.")
         (row "Playwright MCP"
-             (cell "Use Playwright MCP for browser verification and interaction checks; take screenshots as the ui-design skill's " (link (:reference "ui-design/rendering") "references/rendering.md") " describes."))))
+             "Use Playwright MCP for browser verification and interaction checks.")))
     (section "aitools forms"
       "aitools does not take grep, find, or sed flags. Patterns and paths are positional."
       (table :columns ("Task" "Form")
