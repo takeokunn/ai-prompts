@@ -71,6 +71,28 @@ class Wrapper(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertNotIn(DUMMY, result.stdout + result.stderr)
 
+    def test_run_executes_the_command_with_the_variables(self):
+        self.write_settings(0o600, f'CLAUDE_CODE_OAUTH_TOKEN={DUMMY}\n')
+        result = self.run_wrapper('--run', 'nix', 'probe', 'x')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('nix probe x', result.stdout)
+        self.assertNotIn('eval-prompts', result.stdout)
+        self.assertIn('token variable is set', result.stdout)
+        self.assertNotIn(DUMMY, result.stdout + result.stderr)
+        self.assertNotIn('CLAUDE_CODE_OAUTH_TOKEN', os.environ)
+
+    def test_run_checks_the_file_before_the_command(self):
+        result = self.run_wrapper('--run', 'nix')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('eval.env is missing', result.stderr)
+        self.assertEqual(result.stdout, '')
+
+    def test_run_without_a_command_fails(self):
+        self.write_settings(0o600)
+        result = self.run_wrapper('--run')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('--run needs a command', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

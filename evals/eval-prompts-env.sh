@@ -2,6 +2,7 @@
 # Run `nix run path:.#eval-prompts` with the variables of
 # ${XDG_CONFIG_HOME:-$HOME/.config}/ai-prompts/eval.env, which is mode 600 and holds lines such as
 # CLAUDE_CODE_OAUTH_TOKEN=... The variables reach only the child process.
+# With `--run COMMAND...` as the first arguments, it runs COMMAND instead of eval-prompts.
 set -eu
 
 file="${XDG_CONFIG_HOME:-$HOME/.config}/ai-prompts/eval.env"
@@ -30,5 +31,14 @@ fi
 set -a
 . "$file"
 set +a
+
+if [ "${1-}" = --run ]; then
+  shift
+  if [ "$#" -eq 0 ]; then
+    echo "eval-prompts-env: --run needs a command" >&2
+    exit 1
+  fi
+  exec "$@"
+fi
 
 exec nix run path:.#eval-prompts -- "$@"
