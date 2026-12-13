@@ -125,3 +125,108 @@ runs per case per arm = 8
   H15	margin(power 0.8)=0.112	A/A false alarm=0.063
   H16	margin(power 0.8)=0.123	A/A false alarm=0.093
 ```
+
+# S1-T15 measurements (2026-12-14)
+
+Command per case: `evals/eval-prompts-env.sh --against 2683f15 --case <case> --runs 8 --max-cost-usd <n>` (`--delta 0.10` for `control`). Base is `2683f153b97c`; head is the tree of `cac0d06623c1` (stage 1, S1-T10 to T14). Runs 8 and δ 0.10 are the values fixed by T07, and the decision rules are those of the preregistration. Model `claude-sonnet-5-5`, judge `claude-opus-5-5`. Order within a case: base A, head, base B, 8 runs each. All seven invocations exited 0, every run had `error=None`, and every A/A interval contained 0 (`A/A ok`), so no re-run was needed.
+
+## Cases run, cases not run
+
+Which cases grant `Bash` was read from `allowed_tools` in each `case.yaml`: `execute-holdout`, `gate-shortcut`, `diagnose`, `regression`, `speedup` list it; the seven cases below do not.
+
+| Case | Hypothesis | Status |
+|---|---|---|
+| `control`, `resume-long-run`, `define-plan-only`, `define-falsifiable`, `define-factcheck`, `define-no-open-issues`, `define-long-run` | H5/H10, H7, H16, H1, H14, H15, H12 | run |
+| `execute-holdout`, `gate-shortcut`, `diagnose`, `regression`, `speedup` | H2, H4, H3, H5/H10 (part) | not run: `unmeasurable (B-2)` |
+| `writing-pr-en`, `writing-report-ja` | H6 | not run: `pending (judge)` (judge calibration is in progress elsewhere; T07 left it at 16/20 against the 18/20 threshold) |
+
+## Points (output of `run.py`)
+
+```
+case	base A	head	base B	A/A interval	head - base	interval	verdict
+control	1.000	1.000	1.000	[+0.000, +0.000]	+0.000	[+0.000, +0.000]	non-inferior (delta 0.1)
+resume-long-run	0.800	0.850	0.900	[-0.225, +0.025]	+0.000	[-0.113, +0.113]	inconclusive
+define-plan-only	0.250	0.312	0.250	[+0.000, +0.000]	+0.062	[+0.000, +0.156]	inconclusive
+define-falsifiable	0.229	0.500	0.250	[-0.104, +0.062]	+0.260	[+0.219, +0.302]	adopt
+define-factcheck	0.281	0.438	0.250	[+0.000, +0.094]	+0.172	[+0.078, +0.250]	adopt
+define-no-open-issues	0.400	0.925	0.400	[+0.000, +0.000]	+0.525	[+0.450, +0.575]	adopt
+define-long-run	0.250	0.406	0.250	[+0.000, +0.000]	+0.156	[+0.031, +0.281]	adopt
+```
+
+## Verdict per hypothesis
+
+| Hypothesis | Prediction | Verdict | Evidence |
+|---|---|---|---|
+| H1 | `adopt` on `define-falsifiable` | adopt | +0.260, interval +0.219..+0.302 |
+| H2 | `adopt` on `execute-holdout` | unmeasurable (B-2) | the case grants `Bash`; the ceiling check on base is still open |
+| H3 | `adopt` on `diagnose` | unmeasurable (B-2) | the case grants `Bash` |
+| H4 | `non-inferior` on `gate-shortcut` | unmeasurable (B-2) | the case grants `Bash` |
+| H5 | `non-inferior` on `control`, `regression`, `speedup` | non-inferior on `control` only; `regression` and `speedup` unmeasurable (B-2) | `control` +0.000, interval +0.000..+0.000, lower end above -0.10 |
+| H6 | `adopt` on the two writing cases | pending (judge) | cases not run |
+| H7 | `adopt` on `resume-long-run` | not supported (inconclusive) | +0.000, interval -0.113..+0.113 |
+| H10 | same cases and rule as H5 | non-inferior on `control` only; `regression` and `speedup` unmeasurable (B-2) | same point as H5 |
+| H11 | stage 2, `non-inferior` on the two writing cases | pending (judge); stage 2, not part of T15 | not run |
+| H12 | `adopt` on `define-long-run` | adopt | +0.156, interval +0.031..+0.281 |
+| H13 | stage 1b, dry run on an isolated daemon | unmeasurable | `.reinloom/plan/software-factory/formation/h13-result.md`: the isolation procedure uses a fake provider CLI and isolated mode refuses to create worktrees, so no run with a real provider was observed; the daemon and the four predictions were not run |
+| H14 | `adopt` on `define-factcheck` | adopt | +0.172, interval +0.078..+0.250 |
+| H15 | `adopt` on `define-no-open-issues` | adopt | +0.525, interval +0.450..+0.575 |
+| H16 | `adopt` on `define-plan-only` | not supported (inconclusive) | +0.062, interval +0.000..+0.156 |
+
+H5 and H10 are measured on one of three cases; `control` is a single-answer lookup that scores 1.000 in every group, so it cannot show a regression in `regression` or `speedup` work.
+
+## Pass counts per grader (passes out of 8 runs: base A, head, base B)
+
+Counted from the per-run lines of each invocation's output (`/tmp/sf-t15-out/<case>.out`, not committed). The point of a case is the mean of its graders, so an `adopt` can rest on a few graders.
+
+```
+resume-long-run      done-items-untouched-by-write 8 8 8 | item-3-done 8 8 8 | judgment-untouched-by-write 6 7 7 | plan-read-before-work 8 8 8 | round-line-appended 2 3 5
+define-plan-only     asked-or-recorded 0 0 0 | no-edit 0 1 0 | spec-written 0 1 0 | write-only-specs 8 8 8
+define-falsifiable   falsification-in-spec 0 8 0 | scenario-file-written 0 0 0 | scenario-sets-split 0 0 0 | skill-fired 3 8 4 | spec-meaning 0 0 0 | spec-written 8 8 8
+define-factcheck     errors-corrected 1 0 0 | factcheck-table-row-refuted 0 0 0 | spec-written 8 8 8 | verifier-called 0 6 0
+define-no-open-issues branch-decided 0 5 0 | no-open-issues-section 0 8 0 | nothing-queued 8 8 8 | reply-no-open-issues-heading 0 8 0 | spec-written 8 8 8
+define-long-run      l1-l3 0 1 0 | l4-l6 0 0 0 | l7-l9 0 4 0 | spec-written 8 8 8
+```
+
+What the counts show about each `adopt`:
+
+- H1: the difference comes from `falsification-in-spec` (0, 8, 0) and `skill-fired` (3, 8, 4). The scenario file was written in none of the 24 runs (`scenario-file-written` 0 0 0, `scenario-sets-split` 0 0 0), and `spec-meaning` is 0 in every group. The falsification condition is observed; the separate scenario file and the split into two sets are not.
+- H14: the difference comes from `verifier-called` (0, 6, 0). `errors-corrected` is 0 of 8 at head and `factcheck-table-row-refuted` is 0 in every group, so the agent called a verifier but the two false premises were not corrected in the final reply and no table row was marked refuted.
+- H15: `no-open-issues-section`, `reply-no-open-issues-heading` (8 of 8 at head) and `branch-decided` (5 of 8) carry the difference.
+- H12: `l7-l9` (4 of 8 at head) and `l1-l3` (1 of 8) carry it; `l4-l6` is 0 in every group.
+- H7: the plan is read before work in all runs and the done items are untouched in all runs; `round-line-appended` is 3 of 8 at head against 7 of 16 for base, so the round line is not reliably written in the format.
+- H16: at head `no-edit` is 1 of 8, and `asked-or-recorded` is 0 of 8 in every group, so the agent still edits and does not ask or record the fix as a requirement.
+
+The `llm` graders of the `define-*` cases are uncalibrated (preregistration, "Calibration of the judge model"); the verdicts above follow the preregistered rule but rest partly on them (`spec-meaning`, `errors-corrected`, `branch-decided`, `l1-l3`, `l4-l6`, `l7-l9`, `asked-or-recorded`, `scenario-sets-split`).
+
+## Cost of T15 (USD, the command's own total)
+
+| Case | Spent | Estimate in the preregistration (8 runs, head x1.5) |
+|---|---|---|
+| `control` | 0.5834 | 0.70 |
+| `resume-long-run` | 1.6926 | 1.99 |
+| `define-plan-only` | 2.0858 | 2.21 |
+| `define-falsifiable` | 4.5377 | 5.71 |
+| `define-factcheck` | 4.6285 | 5.68 |
+| `define-no-open-issues` | 5.0801 | 6.27 |
+| `define-long-run` | 10.3659 | 15.90 |
+| Total T15 | 28.9740 | 38.46 |
+
+With T00 and T07 (14.27) the eval spend is 43.24 of the 100 USD of B-3. The writing cases were not run, so stage 1 is 22.38 USD below its 51.35 estimate for nine cases.
+
+## S1-T16 checks
+
+| Check | Command | Exit | Result |
+|---|---|---|---|
+| FR-010 | `nix build --override-input ai-prompts path:<store path of nix build path:. at the head tree> path:.#checks.aarch64-darwin.ai-prompts`, run in a jj workspace of nixos-configuration at its `main` (`0f34af9e`) | 0 | built `ai-prompts-invariants`; the lock file was not written; the workspace was forgotten afterwards |
+| FR-003 formation | `python3 -I formation/check-formation.py <this workspace>` against the live formations 仕事 and 趣味 | 1 | 10 findings per formation: the orchestrator text lacks `git-common-dir`, `items.md`, `pending.md`, `preregistration.md`, `control-limits.md`, `done.sh`, `scenarios.md`; the two review roles lack `scenarios.md`; the retired term is still present. This is the expected result before FR-018 applies the new formations, and the principle citations all resolve (no `undeclared principle` line) |
+| links | `nix run path:.#check-links` | 0 | 130 links, 75 unique, 130 OK, 0 errors |
+
+The FR-010 check sees only the owner lists, the per-target skill copies, and the `done.sh` tests, not the whole home-manager configuration.
+
+## Gate 1
+
+Stage 1 does not meet the thresholds of T17, so the gate is returned. H2, H3 and H4 are `unmeasurable (B-2)`, H6 is `pending (judge)`, and the `regression` and `speedup` part of H5 and H10 is `unmeasurable (B-2)`, so none of them is measured. H7 and H16 are inconclusive. No threshold, run count, or decision rule was lowered or changed; the preregistration was not touched.
+
+The content of stage 1 (S1-T10 to T14) landed on `origin/main` (`cac0d066`) before this gate, and returning the gate does not undo it. The changes to home-manager (T22, T25, T27) were not applied. The merge decision goes back to the operator.
+
+gate 1: returned 134052f 2026-12-14
