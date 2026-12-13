@@ -40,24 +40,15 @@ the runs of several cases: `adopt` when the lower bound exceeds 0, `revert` when
 first checks that the interval of base A minus base B contains 0, and reports `unmeasurable` and exits 1 when it
 does not. Each invocation grants `Bash`, `Write`, and `Edit` only to a case whose `allowed_tools` lists it.
 
-The diagnose, speedup, and regression cases have not been run in an environment with a working Claude Code Bash
-sandbox; their `max_turns` and `timeout_seconds` limits are uncalibrated. On the machine where the sandbox rejects
-a symbolic link in the GnuPG credential store, those cases cannot run until the environment is fixed. The control
-case lists no Bash and gets none; select it with `--case control`.
+The diagnose, speedup, and regression cases use Bash and do not run on the maintainer's machine now: the eval's Bash
+sandbox rejects a symbolic link in the GnuPG credential store. Their `max_turns` and `timeout_seconds` limits are
+uncalibrated. The control case lists no Bash and gets none; select it with `--case control`.
 
-The `eval` workflow (`.github/workflows/eval.yml`) runs the same `eval-prompts` app on a GitHub runner, where
-that credential store does not exist. It starts only with `workflow_dispatch`. The repository secret
-`ANTHROPIC_API_KEY` must exist; register it with `gh secret set ANTHROPIC_API_KEY`. Start it with
-`gh workflow run eval.yml -f case=<name> -f runs=<n> -f max_cost_usd=<usd> -f against=<revision>`; every input
-is optional. An empty `against` runs with/without on the dispatched commit, and a revision runs the base, head,
-base comparison described above. Whether the sandbox works on a runner is not yet known. `run.py` exits 1 when any
-run has an `error`, is aborted, has no score, or is missing, and the `Per-run result` summary lists
-`<case> <arm> <n>: error=<error>` for each run and the `verdict` lines, so read the errors before comparing
-scores. `Sandbox prerequisites` records the runner's user-namespace state beside them.
-
-Paid runs total at most $10: one `against` run and one with/without run, each with `max_cost_usd` 5 (the default),
-so the two sum to $10. The workflow rejects a value above 10. When a run looks likely to pass the ceiling, stop it
-and report; raising the ceiling needs the operator's approval again.
+Run the eval by hand; no CI workflow runs it. Paid runs total at most $10 across all invocations: with the default
+`--max-cost-usd` 5, that is one `--against` run and one with/without run. When a run looks likely to pass the
+ceiling, stop it and report; raising the ceiling needs the operator's approval again. `run.py` exits 1 when any run
+has an `error`, is aborted, has no score, or is missing, and prints `<case> <arm> <n>: error=<error>` for each run,
+so read the errors before comparing scores.
 
 `nix flake check` runs four checks. `generate` runs every check in prompt-generator's
 [checks reference](https://nerima-lisp.github.io/prompt-generator/reference/checks/); the rules, phrase lists,
