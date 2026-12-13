@@ -17,6 +17,16 @@ output style; text shared by Codex, pi, and dsh goes once in `src/instructions/r
 Edit `src/`, run `nix flake check path:.`, and push to `main`. Without `path:`, Nix sees only files Git tracks
 and skips a new source until Git tracks it. `nix build path:.` writes the generated tree to `result/`.
 
+For a claimed behavior change, run `nix run path:.#eval-prompts -- --against <previous-revision>` and record
+the per-case results in the commit body. The static checks do not establish behavior. The eval covers skills,
+not `CLAUDE.md` or the output style. It uses Claude credentials and incurs charges; `--max-cost-usd` defaults
+to 5 per invocation, and a running case can exceed the ceiling. Use `--runs` to override the five runs per case,
+and `--model` and `--judge-model` to choose models. The output directory is printed and stays outside the repo.
+
+The diagnose, speedup, and regression cases require a working Claude Code Bash sandbox. On the machine where
+the sandbox rejects a symbolic link in the GnuPG credential store, those cases cannot run until the environment
+is fixed. The control case uses no Bash; select it with `--case control`.
+
 `nix flake check` runs two checks. `generate` runs every check in prompt-generator's
 [checks reference](https://nerima-lisp.github.io/prompt-generator/reference/checks/); the rules, phrase lists,
 and sentence limits are in `src/project.lisp`, and `src/instructions/main.lisp` sets its own byte and line limits.

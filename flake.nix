@@ -41,9 +41,16 @@
         '';
       });
 
-      # The sandbox of `nix flake check` has no network, so CI runs this beside it. Some publishers
-      # reject lychee's default user agent with 403.
       apps = forAllSystems (system: {
+        eval-prompts = {
+          type = "app";
+          program = toString (nixpkgs.legacyPackages.${system}.writeShellScript "eval-prompts" ''
+            exec ${nixpkgs.lib.getExe nixpkgs.legacyPackages.${system}.python3} ${self}/evals/run.py \
+              --tree ${self.packages.${system}.default}/claude-code --cases ${self}/evals "$@"
+          '');
+        };
+        # The sandbox of `nix flake check` has no network, so CI runs this beside it. Some publishers
+        # reject lychee's default user agent with 403.
         check-links = {
           type = "app";
           program = toString (
