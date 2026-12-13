@@ -7,7 +7,11 @@ description: Use when designing, running, or judging tests, properties, model ch
 
 Identify the contract, a credible regression, existing coverage, and the boundary that observes the behavior. Choose one primary test at that boundary; add another layer for a distinct risk. Classify suites by the real boundary crossed and give each file one discovery route. Prefer a case-table row to a duplicate test. Coverage numbers alone do not identify the regression caught.
 
-Before deleting a test, record the failure it detects, remaining evidence, callers, collateral removals, and validation command. Preserve the only protection for a public API, format, migration, security property, or observable ordering. Slowness or static inspection alone does not justify deletion.
+Before deleting a test, find why it was added from its history and commit body ([Chesterton's fence](https://catholiclibrary.org/library/view?docId=%2FContemporary-EN%2FXCT.165.html&chunk.id=00000011)), then record the failure it detects, remaining evidence, callers, collateral removals, and validation command. Preserve the only protection for a public API, format, migration, security property, or observable ordering. Slowness or static inspection alone does not justify deletion.
+
+## What counts as evidence
+
+A check is evidence for a claim only when it would have failed had the claim been false ([Severe testing](https://errorstatistics.com/2018/10/16/tour-guide-mementos-excursion-1-tour-i-of-how-to-get-beyond-the-statistics-wars/)). Count only such checks. A test that passes on both the unfixed and the fixed code, a test that never reaches the changed code, and an assertion that cannot fail are not evidence. A test run that cannot tell a regression from no regression leaves the claim open; report it as inconclusive, not as passing. For each acceptance criterion, state the observation that would show it unmet ([Falsifiability](https://plato.stanford.edu/entries/popper/)), and run its check on the base first to see it fail.
 
 ## Choosing the method
 

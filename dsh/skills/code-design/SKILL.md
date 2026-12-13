@@ -5,7 +5,7 @@ description: Use when comparing design alternatives or shaping domain state, typ
 
 ## Comparing design shapes
 
-Describe at least two viable shapes against the same requirements, ownership boundaries, failure cases, and evidence. Give each piece of mutable state one owner. Trace dependencies from actual calls and data flows, including external consumers, rather than directory names. Count observable behavior, not only the documented contract, as what consumers depend on ([Hyrum's Law](https://www.hyrumslaw.com/)). Name the tradeoffs, unknowns, and a discriminating experiment when evidence does not select a shape.
+Describe at least two viable shapes against the same requirements, ownership boundaries, failure cases, and evidence. Give each piece of mutable state one owner. Trace dependencies from actual calls and data flows, including external consumers, rather than directory names. Count observable behavior, not only the documented contract, as what consumers depend on ([Hyrum's Law](https://www.hyrumslaw.com/)). Name the tradeoffs, unknowns, and a discriminating experiment when evidence does not select a shape. When two shapes meet the requirements equally, choose the simpler one ([Occam's razor](https://plato.stanford.edu/entries/simplicity/)).
 
 ## Types and paths before logic
 
@@ -21,7 +21,15 @@ Represent domain states as data with explicit valid transitions. [Make illegal s
 
 ## Reader load
 
-Inline a wrapper called from one place when it adds no meaningful contract or independently useful name.
+Inline a wrapper called from one place when it adds no meaningful contract or independently useful name. Extract a repeated pattern at its third occurrence, not before ([Rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming))).
+
+## Removing code
+
+Before removing a guard, a check, or an apparently unused definition, learn its purpose from the history and the commit body, and record that purpose with the removal ([Chesterton's fence](https://catholiclibrary.org/library/view?docId=%2FContemporary-EN%2FXCT.165.html&chunk.id=00000011)). Remove it when the reason no longer holds or the state it guards cannot occur.
+
+## Failures
+
+Let a failure surface at once and in the open instead of hiding it behind a broad catch, a default, or a made-up result ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
 
 ## Separating shared state
 

@@ -32,6 +32,7 @@ or external contract, follow "Checking external claims".
 2. Reproduce in a scratch directory outside the repository, and state whether the failure reproduced and how.
    Call a cause established only when changing that cause alone flips the outcome ([Method of difference](https://www.gutenberg.org/cache/epub/27942/pg27942.txt));
    otherwise name the missing reproduction.
-3. Name every other site of the same mechanism. Recommend a fix and its risks without applying it.
+3. When several causes fit, list what each predicts, run the probe whose outcome separates them, and state which prediction could have failed ([Strong inference](https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf), [Falsifiability](https://plato.stanford.edu/entries/popper/)).
+4. Name every other site of the same mechanism. Recommend a fix and its risks without applying it.
 
 A delegated question that returned no usable result is a gap, not a negative finding.

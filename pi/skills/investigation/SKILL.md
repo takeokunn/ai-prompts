@@ -5,7 +5,7 @@ description: Use when explaining code or its history, diagnosing failures, traci
 
 ## Rigor tiers
 
-Scale the investigation to the consequence: answer a local lookup from its defining source; trace callers and relevant branches for a behavior claim; reproduce and challenge competing hypotheses for consequential failures. Name unexamined paths and the search that bounded the inquiry.
+Scale the investigation to the consequence: answer a local lookup from its defining source; trace callers and relevant branches for a behavior claim; reproduce and challenge competing hypotheses for consequential failures. Name unexamined paths and the search that bounded the inquiry. A finding states the observation that would show it false ([Falsifiability](https://plato.stanford.edu/entries/popper/)); a claim with no such observation is a guess, so label it assumed.
 
 ## Explaining how code works
 
@@ -17,17 +17,17 @@ Inspect relevant commits, discussions, and PRs. Attribute reasons to their autho
 
 ## Diagnosing a failure
 
-Reproduce the symptom with its input and environment unless that needs access you lack, a destructive step, or more time than the question is worth. List competing hypotheses with the evidence for and against each ([Analysis of Competing Hypotheses](https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf)), prefer evidence that can clear at least one, reject a hypothesis by disproof rather than by accumulating support, and state remaining uncertainty. Before running a probe, write each hypothesis's predicted result and choose a probe whose predictions differ. Identify the suspected layer and choose the narrowest signal that can confirm or clear it. Ask whether the observed state is valid before treating it as a defect; report when reproduction was unavailable.
+Reproduce the symptom with its input and environment unless that needs access you lack, a destructive step, or more time than the question is worth. List competing hypotheses with the evidence for and against each ([Analysis of Competing Hypotheses](https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf)), prefer evidence that can clear at least one, reject a hypothesis by disproof rather than by accumulating support, and state remaining uncertainty. Try the hypothesis with the fewest assumptions first ([Occam's razor](https://plato.stanford.edu/entries/simplicity/)). Before running a probe, write each hypothesis's predicted result and choose a probe whose predictions differ, so one observation eliminates at least one hypothesis ([Strong inference](https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf)). After the probe, report each prediction beside its observed result and name every mismatch; revise or reject a hypothesis whose prediction failed instead of reinterpreting the result to fit it. Identify the suspected layer and choose the narrowest signal that can confirm or clear it. Ask whether the observed state is valid before treating it as a defect; report when reproduction was unavailable.
 
 For a moving bisection boundary, repeat the identical probe before narrowing further. If results vary, check concurrent processes, shared caches, and temporary path collisions; disappearance alone does not establish a cause. A counter inside a guard measures gated executions, so inspect the guard, and when it can skip the events you are counting, instrument them before it.
 
 ## Fixing the root cause
 
-Re-run the original failing probe, then check affected behavior at the relevant boundaries.
+Ask why of each answer until you reach the first wrong decision, and fix it there ([5 Whys](https://www.lean.org/lexicon-terms/5-whys/)). A guard at the symptom is a fix only when the state it guards against is legitimate. Re-run the original failing probe, then check affected behavior at the relevant boundaries.
 
 ## Attacking the premise
 
-Try to refute the shared premise rather than confirm it, against source, runtime evidence, and plausible alternatives before choosing the next direction.
+Try to refute the shared premise rather than confirm it, against source, runtime evidence, and plausible alternatives before choosing the next direction. When two fixes built on one premise have failed, state that premise as a hypothesis and test it with a probe before a third fix.
 
 ## Runtime traces
 

@@ -1,6 +1,6 @@
 ---
 name: execution-workflow
-description: Use when coordinating independent work, isolating a workspace, running unattended loops, handling CI failures, or judging completion.
+description: Use when coordinating independent work, running long or unattended work, using jj workspaces, commits, rewrites and pushes, handling CI failures, or judging completion.
 ---
 
 ## Dispatch briefs
@@ -23,7 +23,7 @@ State the unit's observable result, dependencies, and check before editing. Befo
 
 ## Workspace isolation
 
-Use the jujutsu skill for workspace and revision operations. In Claude Code, omit automatic worktree isolation when assigning an existing checkout: it creates a different checkout. Inspect existing workspaces, ownership, base, and untracked changes before creating one. Use a verified base and an assigned destination, and establish the new workspace as the project root. Check inherited configuration and ignore rules. Distinguish ancestry from content when deciding whether work landed; squash merges may preserve content without ancestry.
+Use jj for workspace and revision operations, following "Workspaces with jj". In Claude Code, omit automatic worktree isolation when assigning an existing checkout: it creates a different checkout. Inspect existing workspaces, ownership, base, and untracked changes before creating one. Use a verified base and an assigned destination, and establish the new workspace as the project root. Check inherited configuration and ignore rules. Distinguish ancestry from content when deciding whether work landed; squash merges may preserve content without ancestry.
 
 Use the word for the property you mean; one directory can be several, as a jj workspace under `.worktrees/` is also a worktree:
 
@@ -32,6 +32,28 @@ Use the word for the property you mean; one directory can be several, as a jj wo
 - working copy: The files of one workspace on disk, which jj snapshots into that workspace's `@` revision.
 - project root: The directory the task is confined to: the repository or workspace the user named, the workspace an orchestrator assigns, or a workspace the task has you create and use as the root.
 
+## Workspaces with jj
+
+Confirm `.jj` exists at the project root: a directory under a bare repository can resolve to the bare workspace. A Git-based check in a non-colocated workspace sees the bare repository or no files, so list files with `jj file list --ignore-working-copy -r @`. `jj workspace add` copies the current workspace's sparse patterns; pass `--no-colocate --sparse-patterns full` and confirm the new workspace has the expected files. In shared repositories, check `jj log --ignore-working-copy -r 'divergent()'` for concurrent rewrites of the same change.
+
+## Unattended jj commands
+
+Commit selected paths with `jj commit -m <message> <paths>`. Give `jj split` paths and a message, and give `jj squash` `-m` or `-u`, so no editor opens. Read history with `jj log --ignore-working-copy --no-graph -r <revset> -T <template>` and diffs with `--git`. Before a first commit or rewrite, check `jj config get user.email` and `jj config get signing.key` (an empty key is valid when the repository does not require signing); Git's conditional configuration does not set jj's identity.
+
+## jj rewrites and recovery
+
+Choose a rebase scope explicitly: `jj rebase -r <rev> -o <dest>` moves one revision and reparents its descendants onto its former parent, `-s` includes descendants, and `-b` selects the branch relative to the destination. Wrap a revset that must name one commit as `exactly(<revset>, 1)`. Inspect hunks with `jj diff --git` before `jj absorb <paths>`, and the destinations with `jj op show -p` after it.
+
+After an interrupted or unexpected operation, read `jj op log --ignore-working-copy` and `jj evolog --ignore-working-copy -r <change>`, and compare old and current content before `jj restore --from <old> --into <change> <paths>`. Omitting paths restores the entire tree.
+
+## jj conflicts
+
+A rewrite can record conflicts and exit 0: after each rewrite, inspect `jj log --ignore-working-copy --no-graph -r 'conflicts()'`. For a whole-file resolution, `jj resolve -r <rev> --tool :ours <path>` selects side 1 and `:theirs` side 2; check which side is which first. Resolve working-copy markers in the file; the next jj command snapshots the result.
+
+## Pushing with jj
+
+The target of `trunk()` depends on configuration; inspect it before using it as a range boundary. A bookmark stays on its commit when `jj commit` or `jj new` creates a child; move it with `jj bookmark set` before pushing. jj runs no Git hooks, so run the project's checks yourself. Preview with `jj git push --remote <remote> --bookmark <bookmark> --dry-run`. jj 0.48 rejects conflicted commits; do not bypass the rejection.
+
 ## Concurrent sessions in one checkout
 
 Avoid whole-tree formatting while others edit, inspect lockfile side effects, and commit only owned explicit paths. If a file interleaves another session's edits, leave it out and report it. Integrate scoped changes against current content rather than mirroring a worktree over a shared checkout. Confirm an earlier writer has stopped before reassigning its paths.
@@ -39,6 +61,16 @@ Avoid whole-tree formatting while others edit, inspect lockfile side effects, an
 ## Unattended loops
 
 Before starting, define a checkable stop predicate, a no-regression condition, and an iteration limit. Make one change and one measurement per iteration. Discard only the loop's own candidate when it does not advance the predicate, and preserve the baseline and all other work. Never weaken the predicate to obtain a pass. A limit reached without the predicate is unfinished work.
+
+## Long runs
+
+A run prepared by the specification skill's "Plan folder" works from that folder and holds its requirements L1 to L9. If the folder lacks one, add the missing file before the next round and log the addition.
+
+1. In each round, read the folder, run the check of the first unfinished item, do the work, run the check again, and append the round's line. A stop of any kind then needs no recovery step beyond the next round's reading ([Crash-only software](https://www.usenix.org/legacy/events/hotos03/tech/full_papers/candea/candea.pdf)).
+2. Do not edit a check command or the completion script, even to fix a wrong one. Queue the report in `pending.md` and leave that item open ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
+3. After the run starts, change `preregistration.md` only by a dated new entry; an edited rule would let results choose their own threshold ([Preregistration](https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/)).
+4. A metric outside its control limits suspends adopting changes until the special cause is explained ([Control chart](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm)). A regression rerun that fails suspends new items until the failed one passes ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)).
+5. At each stage's end compare the outcome with the prediction written before the stage, then adopt or revert the stage ([PDSA cycle](https://deming.org/explore/pdsa/)). A stage that mixes kinds of change cannot name what moved the metric, so split it ([Method of difference](https://www.gutenberg.org/cache/epub/27942/pg27942.txt)).
 
 ## Pausing and resuming a session
 
@@ -50,7 +82,7 @@ Identify the exact commit and job; check whether a cancelled run was superseded.
 
 ## Cleaning up merged workspaces
 
-Follow "hard_rules" for cleanup. Establish ownership, merged content, and that the workspace is unused. Inspect tracked, untracked, and ignored files and confirm all work is preserved elsewhere before removal. Follow the repository's jujutsu procedure and applicable approval rules; an empty tracked diff alone does not prove deletion is safe.
+Follow "hard_rules" for cleanup. Establish ownership, merged content, and that the workspace is unused. Inspect tracked, untracked, and ignored files and confirm all work is preserved elsewhere before removal. Follow the repository's jj procedure and applicable approval rules; an empty tracked diff alone does not prove deletion is safe.
 
 ## Definition of done
 

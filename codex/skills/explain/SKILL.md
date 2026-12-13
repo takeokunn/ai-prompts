@@ -40,4 +40,4 @@ Use the following Japanese headings in order. Omit empty sections except `図解
 
 ## Check and reply
 
-Run `qa-mermaid-check <report>` and require exit 0 with at least one block. Fix NG blocks as "Diagrams" in technical-writing specifies. Apply ai-slop-detector and yomiyasu in separate passes to the finished report. Reply in Japanese with its absolute path, the points from `要点`, and any checks that did not pass; do not repeat the report.
+Run `qa-mermaid-check <report>` and require exit 0 with at least one block. Fix NG blocks as "Diagrams" in technical-writing specifies. Write the prose as "Writing Japanese" directs, run `prose-lint` on the report, then run its "Cold read" on the finished report. Reply in Japanese with its absolute path, the points from `要点`, and any checks that did not pass; do not repeat the report.
