@@ -41,7 +41,7 @@ request, state the acceptance criteria you derived from the diff before verifyin
         (item "Test set: it reports a pass count and a total only. Query it no more often than the cap, count each query, and when the cap is spent stop and report that the specification needs a new test set (" (principle "Reusable holdout") ")."))
     "After the last fix, run both sets again. Count the work complete only when every scenario passes and still passes on that rerun. When the specification names no scenarios file, say \"no holdout\" in the reply.")
   (section "Finish"
-    "Run the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " when prose
+    "Run `prose-lint` on prose you wrote, and run the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " when prose
 for other readers changed, then land the work.
 
 Reply with the changed paths, the checks run with their results (including new files), the review lenses checked,

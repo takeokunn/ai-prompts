@@ -110,8 +110,7 @@ recommend a division, apply it, and report that division.")))
 the plan was implemented and failed (" (principle "Premortem") "), list the most plausible causes, and check each
 load-bearing premise against source as the review skill's " (ref :skill "review" "Refutation") " describes. Fold each objection that survives the check into the specification. For each one the check did not settle, apply " (ref :skill "specification" "Resolve every unknown") ".")
       (item "Run the " (ref :skill "specification" "Fact-check") " above.")
-      (item "Run the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " on the specification, which
-counts as prose for other readers, and name it in the reply.")))
+      (item "The specification counts as prose for other readers: run `prose-lint` on it, run the technical-writing skill's " (ref :skill "technical-writing" "Cold read") " on it, and name both in the reply.")))
   (section "Specification file"
     "Write the specification, and every later revision, to
 `${XDG_STATE_HOME:-$HOME/.local/state}/specs/<repository name>/<YYYYMMDD>-<slug>.md`, outside every repository, and
