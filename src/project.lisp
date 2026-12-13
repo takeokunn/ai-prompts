@@ -140,15 +140,17 @@
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8
   :max-sentence-words 45
-  :similar-sentence-percent 35
-  :label-sets (("claim tags" ("verified" "inferred" "assumed"))
-               ("verification verdicts" ("refuted" "survived" "inconclusive"))
+  :similar-sentence-percent 60
+  :shared-phrase-words 8
+  :label-sets (("claim tags" ("verified" "inferred" "assumed") :avoid (("unconfirmed" "Say assumed or inferred.") ("speculative" "Say assumed or inferred.")))
+               ("verification verdicts" ("refuted" "survived" "inconclusive") :avoid (("disproved" "Say refuted.") ("falsified" "Say refuted.") ("upheld" "Say survived.")))
                ("external-claim classes" ("confirmed" "partially supported" "disputed" "unverifiable"))
                ("prose-claim classes"
                 ("confirmed" "over-claimed" "under-claimed" "wrong mechanism" "unresolved"))
                ("qa finding status" ("proven" "unproven" "refuted" "pre_existing"))
-               ("severity" ("critical" "important" "suggestion"))
+               ("severity" ("critical" "important" "suggestion") :avoid (("major" "Say critical or important.") ("high" "Say critical or important.") ("minor" "Say suggestion.") ("nit" "Say suggestion.") ("low" "Say suggestion.")))
                ("work locations" ("workspace" "worktree" "working copy" "project root")
+                :avoid (("working tree" "Say working copy.") ("checkout root" "Say project root."))
                 :definitions
                 (("workspace" "One checkout of the repository that jj tracks, with its own `@` revision; `jj workspace add` makes one.")
                  ("worktree" "A directory under a ghq clone's `.worktrees/`, or the separate checkout that Claude Code's worktree isolation creates.")

@@ -26,6 +26,23 @@
         "type": "github"
       }
     },
+    "cl-text-similarity-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797110981,
+        "narHash": "sha256-+UXMTx5RjVqyyqyFGz/vXgpEIZCOvoPM0eCqJ34eUyg=",
+        "owner": "nerima-lisp",
+        "repo": "cl-text-similarity-kit",
+        "rev": "11b9d10da2d40280d993e4b4b37211898b9718ed",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nerima-lisp",
+        "ref": "v0.1.0",
+        "repo": "cl-text-similarity-kit",
+        "type": "github"
+      }
+    },
     "cl-weave": {
       "flake": false,
       "locked": {
@@ -62,6 +79,7 @@
     "prompt-generator": {
       "inputs": {
         "cl-nix-forge": "cl-nix-forge",
+        "cl-text-similarity-kit": "cl-text-similarity-kit",
         "cl-weave": "cl-weave",
         "nixpkgs": [
           "nixpkgs"
@@ -69,17 +87,17 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797073392,
-        "narHash": "sha256-C910dbSAit9iar0NlREkPX6l1ndZbX5anjDQTAhZJIM=",
+        "lastModified": 1797133393,
+        "narHash": "sha256-Q/gtLprS8QhqdloV54DL//MrYWx4WtzEX0AS3p97CnQ=",
         "owner": "nerima-lisp",
         "repo": "prompt-generator",
-        "rev": "e7fcc01bce494c7b741142adf7203d05d6a5a967",
+        "rev": "f750604ba7fd65af7c6a12535344b1e647e41c37",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
         "repo": "prompt-generator",
-        "rev": "e7fcc01bce494c7b741142adf7203d05d6a5a967",
+        "rev": "f750604ba7fd65af7c6a12535344b1e647e41c37",
         "type": "github"
       }
     },
