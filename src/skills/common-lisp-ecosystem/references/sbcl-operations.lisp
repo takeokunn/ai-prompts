@@ -8,4 +8,4 @@ A timeout or unchanged CPU time does not by itself prove a deadlock. Inspect the
   (section "Threads and profiling"
     "Do not invoke a callback under a state mutex when that callback can reenter code that needs the same mutex. Update state under the lock, release it, and then invoke the callback; record callback failure afterward if the contract requires it.
 
-For statistical profiling, load the `sb-sprof` module before reading forms that use its package. For deterministic profiling use `sb-profile` as the main skill describes. Consult the performance-benchmarking skill before interpreting either result."))
+For statistical profiling, load the `sb-sprof` module before reading forms that use its package. For deterministic profiling use `sb-profile` as the main skill describes. Consult the experimentation skill before interpreting either result."))

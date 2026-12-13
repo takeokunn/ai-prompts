@@ -26,18 +26,22 @@
                   "The argument hint is the command's entry point and stays as it is."))
   :description-budget 4000
   :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura")))
-  :principles (("A/A test"
+  :principles (("5 Whys"
+                "https://www.lean.org/lexicon-terms/5-whys/")
+               ("A/A test"
                 "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf")
-               ("Amdahl's law"
-                "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf")
                ("Analysis of Competing Hypotheses"
                 "https://www.ialeia.org/docs/Psychology_of_Intelligence_Analysis.pdf")
+               ("Chesterton's fence"
+                "https://catholiclibrary.org/library/view?docId=%2FContemporary-EN%2FXCT.165.html&chunk.id=00000011")
                ("Conceptual integrity"
                 "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
                ("Common random numbers"
                 "https://econpapers.repec.org/article/inmormnsc/v_3a38_3ay_3a1992_3ai_3a6_3ap_3a884-908.htm")
                ("Complete mediation"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
+               ("Control chart"
+                "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm")
                ("Conventional Commits"
                 "https://www.conventionalcommits.org/en/v1.0.0/")
                ("CWE-22"
@@ -74,6 +78,10 @@
                 "https://diataxis.fr/")
                ("Fail-safe defaults"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
+               ("Falsifiability"
+                "https://plato.stanford.edu/entries/popper/")
+               ("Goodhart's law"
+                "https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf")
                ("Help users recognize, diagnose, and recover from errors"
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("Hoefler and Belli rule 1"
@@ -98,6 +106,10 @@
                 "https://mutationtesting.uni.lu/survey.pdf")
                ("Nielsen's response-time limits"
                 "https://www.nngroup.com/articles/response-times-3-important-limits/")
+               ("Non-inferiority trial"
+                "https://www.fda.gov/media/78504/download")
+               ("Occam's razor"
+                "https://plato.stanford.edu/entries/simplicity/")
                ("OpenVEX"
                 "https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md")
                ("OWASP LLM01 prompt injection"
@@ -108,24 +120,32 @@
                 "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/")
                ("Premortem"
                 "https://hbr.org/2007/09/performing-a-project-premortem")
+               ("Preregistration"
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/")
                ("Recognition rather than recall"
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("References one level deep"
                 "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
+               ("Reusable holdout"
+                "https://arxiv.org/abs/1506.02629")
                ("RFC 9110 §4.2.1"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.1")
                ("RFC 9110 §4.2.4"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-4.2.4")
+               ("Severe testing"
+                "https://errorstatistics.com/2018/10/16/tour-guide-mementos-excursion-1-tour-i-of-how-to-get-beyond-the-statistics-wars/")
                ("Small CLs"
                 "https://google.github.io/eng-practices/review/developer/small-cls.html")
+               ("Strong inference"
+                "https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf")
                ("Tesler's law"
                 "https://www.nomodes.com/larry-tesler-consulting/complexity-law")
                ("Test Desiderata"
                 "https://testdesiderata.com/")
+               ("Twyman's law"
+                "https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf")
                ("URL Standard valid host string"
                 "https://url.spec.whatwg.org/#valid-host-string")
-               ("USE method"
-                "https://www.brendangregg.com/usemethod.html")
                ("WCAG 2.2 SC 1.4.1"
                 "https://www.w3.org/TR/WCAG22/#use-of-color")
                ("WCAG 2.2 SC 1.4.3"
