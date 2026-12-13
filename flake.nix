@@ -39,6 +39,13 @@
           set -o pipefail
           ${generatorFor system} mutants ${self}/src | tee $out
         '';
+        # The unit tests of the eval runner. test_run.py also seeds defects into the decision rule of run.py
+        # and fails when the rule's tests let one through.
+        test_run = nixpkgs.legacyPackages.${system}.runCommand "ai-prompts-test-run" { } ''
+          set -o pipefail
+          ${nixpkgs.lib.getExe nixpkgs.legacyPackages.${system}.python3} -I -m unittest discover -v \
+            -s ${self}/evals -p 'test_run.py' 2>&1 | tee $out
+        '';
       });
 
       apps = forAllSystems (system: {

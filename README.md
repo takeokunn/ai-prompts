@@ -22,14 +22,22 @@ the per-case results in the commit body. The static checks do not establish beha
 not `CLAUDE.md` or the output style. It uses Claude credentials and incurs charges; `--max-cost-usd` defaults
 to 5 for the entire `eval-prompts` invocation, including both base runs and the head run with `--against`.
 A running case can exceed the ceiling. Use `--runs` to override the five runs per case,
-and `--model` and `--judge-model` to choose models. The output directory is printed and stays outside the repo.
+and `--model` and `--judge-model` (default `claude-opus-5-5`, not the writer's model) to choose models. The output
+directory is printed and stays outside the repo.
+
+With `--against`, the groups run base, head, base, one invocation per case. `run.py` prints a 95% bootstrap interval
+(fixed seed) of head minus the pooled base runs for each case, and for each `--group NAME=CASE,CASE` that pools
+the runs of several cases: `adopt` when the lower bound exceeds 0, `revert` when the upper bound is below 0, and
+`non-inferior` when `--delta` is given and the lower bound exceeds `-delta`; anything else is `inconclusive`. It
+first checks that the interval of base A minus base B contains 0, and reports `unmeasurable` and exits 1 when it
+does not. Each invocation grants `Bash`, `Write`, and `Edit` only to a case whose `allowed_tools` lists it.
 
 The diagnose, speedup, and regression cases have not been run in an environment with a working Claude Code Bash
 sandbox; their `max_turns` and `timeout_seconds` limits are uncalibrated. On the machine where the sandbox rejects
 a symbolic link in the GnuPG credential store, those cases cannot run until the environment is fixed. The control
-case uses no Bash; select it with `--case control`.
+case lists no Bash and gets none; select it with `--case control`.
 
-`nix flake check` runs two checks. `generate` runs every check in prompt-generator's
+`nix flake check` runs three checks. `generate` runs every check in prompt-generator's
 [checks reference](https://nerima-lisp.github.io/prompt-generator/reference/checks/); the rules, phrase lists,
 and sentence limits are in `src/project.lisp`, and `src/instructions/main.lisp` sets its own byte and line limits.
 Name another section with `(ref :skill "testing" "Choosing the method")`, not in quotes, so renaming it fails the
@@ -39,6 +47,9 @@ build.
 give a class of defect nowhere to go; the classes are in the
 [command line reference](https://github.com/nerima-lisp/prompt-generator/blob/main/docs/src/reference/cli.md#mutants).
 Fix the check or the source text the defect slipped through, not the `mutants` check.
+
+`test_run` runs `evals/test_run.py`, which also seeds one defect at a time into the decision rule of `evals/run.py`
+and fails when the tests let one through.
 
 The `nix flake check` sandbox has no network, so the `links` CI job checks the URLs in `claude-code/` with
 `nix run .#check-links`. A dead link fails that job but does not block publishing.
