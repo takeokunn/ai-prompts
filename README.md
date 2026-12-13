@@ -28,7 +28,9 @@ directory is printed and stays outside the repo.
 With `--against`, the groups run base, head, base, one invocation per case. `run.py` prints a 95% bootstrap interval
 (fixed seed) of head minus the pooled base runs for each case, and for each `--group NAME=CASE,CASE` that pools
 the runs of several cases: `adopt` when the lower bound exceeds 0, `revert` when the upper bound is below 0, and
-`non-inferior` when `--delta` is given and the lower bound exceeds `-delta`; anything else is `inconclusive`. It
+`non-inferior` when `--delta` is given and the lower bound exceeds `-delta`; anything else is `inconclusive`. With
+`--delta`, every point also carries a `non-inferior` field that is true whenever the lower bound exceeds `-delta`, so an
+`adopt` point is non-inferior too; a gate that asks for non-inferior reads that field. It
 first checks that the interval of base A minus base B contains 0, and reports `unmeasurable` and exits 1 when it
 does not. Each invocation grants `Bash`, `Write`, and `Edit` only to a case whose `allowed_tools` lists it.
 

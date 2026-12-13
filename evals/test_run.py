@@ -34,6 +34,16 @@ def check_decisions(run):
     too_strict = run.assess(mixed, mixed, mirrored, delta=0.05)
     assert too_strict['verdict'] == 'inconclusive', too_strict
 
+    assert 'non_inferior' not in clearly_positive and 'non_inferior' not in no_difference
+    adopted = run.assess(zeros, ones, zeros, delta=0.2)
+    assert adopted['verdict'] == 'adopt' and adopted['non_inferior'] is True, adopted
+    reverted = run.assess(ones, zeros, ones, delta=0.2)
+    assert reverted['verdict'] == 'revert' and reverted['non_inferior'] is False, reverted
+    assert tolerated['non_inferior'] is True and too_strict['non_inferior'] is False
+    assert run.assess(mixed, mixed, mirrored, delta=0.0001)['non_inferior'] is False
+    at_bound = run.assess(ones, zeros, ones, delta=1.0)
+    assert at_bound['non_inferior'] is False, at_bound
+
     biased = run.assess(ones, ones, zeros)
     assert biased['aa'] == 'biased' and 'verdict' not in biased, biased
     identical = run.assess(ones, ones, ones)
@@ -53,8 +63,11 @@ def check_decisions(run):
 MUTANTS = [
     ('if lower > 0:', 'if lower >= 0:'),
     ('if upper < 0:', 'if upper <= 0:'),
-    ('lower > -delta', 'lower >= -delta'),
+    ('delta is not None and lower > -delta', 'delta is not None and lower >= -delta'),
     ('delta is not None and lower', 'delta is None and lower'),
+    ("found['non_inferior'] = lower > -delta", "found['non_inferior'] = lower >= -delta"),
+    ("found['non_inferior'] = lower > -delta", "found['non_inferior'] = upper > -delta"),
+    ('    if delta is not None:\n        # An adopted', '    if delta is None:\n        # An adopted'),
     ('if not aa_lower <= 0 <= aa_upper:', 'if not aa_lower < 0 <= aa_upper:'),
     ('if not aa_lower <= 0 <= aa_upper:', 'if not aa_lower <= 0 < aa_upper:'),
 ]

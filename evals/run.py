@@ -84,8 +84,12 @@ def assess(first, head, second, delta=None):
     if not aa_lower <= 0 <= aa_upper:
         return {'aa': 'biased', 'aa_interval': (aa_lower, aa_upper)}
     lower, upper = bootstrap_interval(head, first + second)
-    return {'aa': 'ok', 'aa_interval': (aa_lower, aa_upper), 'interval': (lower, upper),
-            'difference': mean(head) - mean(first + second), 'verdict': verdict(lower, upper, delta)}
+    found = {'aa': 'ok', 'aa_interval': (aa_lower, aa_upper), 'interval': (lower, upper),
+             'difference': mean(head) - mean(first + second), 'verdict': verdict(lower, upper, delta)}
+    if delta is not None:
+        # An adopted point is also non-inferior; a gate that asks for non-inferior reads this field, not the verdict.
+        found['non_inferior'] = lower > -delta
+    return found
 
 
 def invocation_order(base, head):
@@ -174,20 +178,21 @@ def report(results, groups, delta):
     points.update({group: [[score for member in members for score in one[member]] for one in scores]
                    for group, members in groups.items()})
     found = {name: assess(*arms, delta) for name, arms in points.items()}
-    print('point\tbase A\thead\tbase B\tA/A interval\thead - base\tinterval\tverdict')
+    print('point\tbase A\thead\tbase B\tA/A interval\thead - base\tinterval\tverdict\tnon-inferior')
     for name, (first, head, second) in points.items():
         result = found[name]
         row = [name, f'{mean(first):.3f}', f'{mean(head):.3f}', f'{mean(second):.3f}', '[{:+.3f}, {:+.3f}]'.format(*result['aa_interval'])]
         if result['aa'] == 'biased':
-            row += ['-', '-', 'A/A biased']
+            row += ['-', '-', 'A/A biased', '-']
         else:
-            row += [f'{result["difference"]:+.3f}', '[{:+.3f}, {:+.3f}]'.format(*result['interval']), result['verdict']]
+            row += [f'{result["difference"]:+.3f}', '[{:+.3f}, {:+.3f}]'.format(*result['interval']), result['verdict'],
+                    str(result['non_inferior']).lower() if 'non_inferior' in result else '-']
         print('\t'.join(row))
     for name, result in found.items():
         if result['aa'] == 'biased':
             print(f'verdict {name}: unmeasurable A/A interval {result["aa_interval"][0]:+.3f}..{result["aa_interval"][1]:+.3f} excludes 0')
         else:
-            print(f'verdict {name}: {result["verdict"]} difference {result["difference"]:+.3f} interval {result["interval"][0]:+.3f}..{result["interval"][1]:+.3f} delta {delta} A/A ok')
+            print(f'verdict {name}: {result["verdict"]} difference {result["difference"]:+.3f} interval {result["interval"][0]:+.3f}..{result["interval"][1]:+.3f} delta {delta} non_inferior {str(result["non_inferior"]).lower() if "non_inferior" in result else "-"} A/A ok')
     return any(result['aa'] == 'biased' for result in found.values())
 
 
