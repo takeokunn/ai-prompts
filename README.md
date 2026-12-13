@@ -25,6 +25,12 @@ A running case can exceed the ceiling. Use `--runs` to override the five runs pe
 and `--model` and `--judge-model` (default `claude-opus-5-5`, not the writer's model) to choose models. The output
 directory is printed and stays outside the repo.
 
+To pass the credential without typing it in a command, create `${XDG_CONFIG_HOME:-$HOME/.config}/ai-prompts/eval.env`
+with mode 600 and one line that sets `CLAUDE_CODE_OAUTH_TOKEN`. Then run `evals/eval-prompts-env.sh` with the same
+arguments as `nix run path:.#eval-prompts --`. It reads the file with `set -a`, hands the variables to that command
+only, and prints neither the values nor the file's contents. It exits 1 when the file is missing, when its mode
+is looser than 600, or when the file is not `KEY=value` lines.
+
 With `--against`, the groups run base, head, base, one invocation per case. `run.py` prints a 95% bootstrap interval
 (fixed seed) of head minus the pooled base runs for each case, and for each `--group NAME=CASE,CASE` that pools
 the runs of several cases: `adopt` when the lower bound exceeds 0, `revert` when the upper bound is below 0, and
