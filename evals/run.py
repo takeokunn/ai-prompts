@@ -2,10 +2,17 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+
+
+def case_name(value):
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', value):
+        raise argparse.ArgumentTypeError('case must be an exact name without glob characters')
+    return value
 
 
 def arguments():
@@ -17,7 +24,7 @@ def arguments():
     parser.add_argument('--max-cost-usd', type=float, default=5)
     parser.add_argument('--model', default='claude-sonnet-5-5')
     parser.add_argument('--judge-model', default='claude-sonnet-5-5')
-    parser.add_argument('--case')
+    parser.add_argument('--case', type=case_name)
     return parser.parse_args()
 
 
@@ -68,7 +75,7 @@ def run(tree, cases, output, args, mode, budget):
         expected = ['with', 'without'] if mode == 'with-without' else ['with']
         for arm in expected:
             runs = arms.get(arm, [])
-            if len(runs) != (args.runs if args.runs is not None else 5):
+            if len(runs) != (args.runs if args.runs is not None else case['runsPerCase']):
                 print(f'{case["name"]}: missing runs in {arm}', file=sys.stderr)
                 invalid = True
             for index, item in enumerate(runs, 1):
