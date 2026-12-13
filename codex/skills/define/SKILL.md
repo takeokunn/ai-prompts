@@ -59,7 +59,7 @@ Resolve each unknown by its kind before writing, including unknowns a resolution
 - Runtime behavior: a probe in the scratch directory.
 - A reversible design branch: adopt the recommended option and record it with its tradeoff, so the user can
   overrule it before /execute.
-- A hard-to-reverse design branch, an action that "hard_rules" gates, or a fact only the user holds: ask,
+- For a design choice that is hard to undo, an action gated by "hard_rules", or a fact only the user holds: ask,
   with the runtime's question tool when it has one and the recommended option first.
 
 Rank questions by how much the answer changes the solution's shape, then how expensive a wrong answer is to undo,
@@ -90,8 +90,8 @@ Omit empty sections.
   file in two concurrent tasks), its dependencies, its verification command, its references, and its constraints.
   Order the units so each ends with its checks passing, and give each the proof it needs: a test in the form the
   testing skill's "Choosing the method" selects, a check on the real artifact, or a measurement for a performance
-  claim. When the work ships as pull requests, size each as the pull-request skill's "Size" says,
-  choose a recommended split, use it, and report it.
+  claim. For work delivered through pull requests, size each as the pull-request skill's "Size" says,
+  recommend a division, apply it, and report that division.
 
 A premise still assumed at handoff cannot support dependent tasks: list those tasks as blocked, apart from the ready
 ones.

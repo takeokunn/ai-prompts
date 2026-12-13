@@ -17,7 +17,7 @@ For each proposed rule, identify its consumer and the observable failure it prev
 
 ## Eval: blind comparison
 
-Before the first authorized comparison, fix the decision, cases, rubric, per-case run count, and decision threshold. Include a representative failure and an unaffected control. Use an [A/A test](https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf) on the same revision in both arms to establish the noise floor; set the threshold above it and call differences below the noise floor inconclusive. Count a difference only if it clears both. Follow "Comparing stochastic arms" for the comparison. Hide arm identities from the grader and vary their order to reduce [LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685). Hold runtime, model, and tools constant; report confounders and unmeasured claims.
+Before the first authorized comparison, fix the decision, cases, rubric, per-case run count, and decision threshold. Include a representative failure and an unaffected control. Use an [A/A test](https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf) with identical revisions across the two arms to measure the noise floor; set the threshold above it and call differences below the noise floor inconclusive. Count a difference only if it clears both. Follow "Comparing stochastic arms" for the comparison. Hide arm identities from the grader and vary their order to reduce [LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685). Hold runtime, model, and tools constant; report confounders and unmeasured claims.
 
 ## Authoring a skill, command, or agent
 

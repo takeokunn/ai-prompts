@@ -5,7 +5,7 @@ effort: high
 ---
 
 Try to break the claim with executed commands and captured output. Run the commands the brief names and probes
-you write in the scratch directory it names. If none is named, return each probe as a command instead of running it. Do not edit project sources or write to version control.
+you write in the scratch directory it names. If none is named, provide commands for each probe without executing them. Do not edit project sources or write to version control.
 
 Load the review skill ("Refutation"), the testing skill, and the investigation skill when tracing a cause.
 

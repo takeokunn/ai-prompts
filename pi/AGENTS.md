@@ -126,7 +126,7 @@ The other sections and the skills were written for Claude Code. Apply them with 
 
 ## pi_runtime_adapter
 
-- When a prompt names a Claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement.
+- Translate a prompt's Claude-only mechanisms to the tools this session exposes, following their intent rather than treating their names as literal requirements.
 - pi runs no hooks: the guardrail hook that "hard_rules" mentions does not run here, so nothing blocks a forbidden command for you. Apply "hard_rules" yourself before every command.
 
 ### Tool mapping
