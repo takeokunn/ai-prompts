@@ -44,6 +44,8 @@
                 "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm")
                ("Conventional Commits"
                 "https://www.conventionalcommits.org/en/v1.0.0/")
+               ("Crash-only software"
+                "https://www.usenix.org/legacy/events/hotos03/tech/full_papers/candea/candea.pdf")
                ("CWE-22"
                 "https://cwe.mitre.org/data/definitions/22.html")
                ("CWE-59"
@@ -86,10 +88,14 @@
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("Hoefler and Belli rule 1"
                 "https://htor.inf.ethz.ch/publications/img/hoefler-scientific-benchmarking.pdf")
+               ("Holdout scenarios"
+                "https://factory.strongdm.ai/")
                ("Hyrum's Law"
                 "https://www.hyrumslaw.com/")
                ("ICD 203 analytic standards"
                 "https://archive.dni.gov/files/documents/ICD/ICD-203.pdf")
+               ("Jidoka"
+                "https://global.toyota/en/company/vision-and-philosophy/production-system/")
                ("Lateral reading"
                 "https://stacks.stanford.edu/file/druid:yk133ht8603/Wineburg%20McGrew_Lateral%20Reading%20and%20the%20Nature%20of%20Expertise.pdf")
                ("LLM-as-a-judge biases"
@@ -118,10 +124,14 @@
                 "https://martinfowler.com/bliki/ParallelChange.html")
                ("Parse, don't validate"
                 "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/")
+               ("PDSA cycle"
+                "https://deming.org/explore/pdsa/")
                ("Premortem"
                 "https://hbr.org/2007/09/performing-a-project-premortem")
                ("Preregistration"
                 "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/")
+               ("Principle of least privilege"
+                "https://www.cs.virginia.edu/~evans/cs551/saltzer/")
                ("Recognition rather than recall"
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("References one level deep"
@@ -143,7 +153,7 @@
                ("Test Desiderata"
                 "https://testdesiderata.com/")
                ("Twyman's law"
-                "https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf")
+                "https://exp-platform.com/Documents/TwymansLaw.pdf")
                ("URL Standard valid host string"
                 "https://url.spec.whatwg.org/#valid-host-string")
                ("WCAG 2.2 SC 1.4.1"
@@ -205,11 +215,11 @@
             (:command "qa" "Each `findings` entry requires `id`, `track`, `file`, `line`, `severity`, `original_severity`, `status`, `disposition`, `category`, `summary`, `scenario`, `proof`, `refutation`")
             (:command "qa" "`proof` requires `tier`, `command`, `output`, `expected`")
             (:command "qa" "`refutation` requires `result`, `reason`")
-            (:command "define" "confirm it exits nonzero")
-            (:command "define" "for each invariant the simplest broken implementation")
-            (:command "define" "\"Choosing the method\" calls for model checking a design, write the TLA+ model in the scratch directory and run TLC")
-            (:command "define" "proof it needs: a test in the form the testing skill's \"Choosing the method\"")
-            (:command "execute" "Verify behavior in the form the testing skill's \"Choosing the method\"")
+            (:skill "specification" "confirm it exits nonzero")
+            (:skill "specification" "for each invariant the simplest broken implementation")
+            (:skill "specification" "\"Choosing the method\" calls for model checking a design, write the TLA+ model in the scratch directory and run TLC")
+            (:skill "specification" "proof it needs: a test in the form the testing skill's \"Choosing the method\"")
+            (:skill "implementation" "Verify behavior in the form the testing skill's \"Choosing the method\"")
             (:skill "testing" "named broken variant, the simplest implementation that violates only the rule under test (a dropped guard, an off-by-one bound, a skipped cleanup), and observe the property fail on each")
             (:skill "testing" "reached zero times is unchecked")
             (:skill "testing" "preconditions on the model's current state")
