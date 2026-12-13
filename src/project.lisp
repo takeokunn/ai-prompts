@@ -42,6 +42,8 @@
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Control chart"
                 "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm")
+               ("Curse of knowledge"
+                "https://developers.google.com/tech-writing/one/audience")
                ("Conventional Commits"
                 "https://www.conventionalcommits.org/en/v1.0.0/")
                ("Crash-only software"
@@ -86,6 +88,14 @@
                 "https://plato.stanford.edu/entries/popper/")
                ("Goodhart's law"
                 "https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf")
+               ("Maxim of Manner"
+                "https://plato.stanford.edu/entries/implicature/")
+               ("Maxim of Quality"
+                "https://plato.stanford.edu/entries/implicature/")
+               ("Maxim of Quantity"
+                "https://plato.stanford.edu/entries/implicature/")
+               ("Match your prompt style to the output you want"
+                "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices")
                ("Help users recognize, diagnose, and recover from errors"
                 "https://www.nngroup.com/articles/ten-usability-heuristics/")
                ("Hoefler and Belli rule 1"
@@ -116,8 +126,12 @@
                 "https://www.nngroup.com/articles/response-times-3-important-limits/")
                ("Non-inferiority trial"
                 "https://www.fda.gov/media/78504/download")
+               ("Omit needless words"
+                "https://www.gutenberg.org/cache/epub/37134/pg37134.txt")
                ("Occam's razor"
                 "https://plato.stanford.edu/entries/simplicity/")
+               ("Orwell's rules"
+                "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/")
                ("OpenVEX"
                 "https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md")
                ("OWASP LLM01 prompt injection"
@@ -128,6 +142,8 @@
                 "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/")
                ("PDSA cycle"
                 "https://deming.org/explore/pdsa/")
+               ("Put the most important information first"
+                "https://digital.gov/guides/plain-language/principles/organize")
                ("Premortem"
                 "https://hbr.org/2007/09/performing-a-project-premortem")
                ("Preregistration"
@@ -152,14 +168,24 @@
                 "https://google.github.io/eng-practices/review/developer/small-cls.html")
                ("Strong inference"
                 "https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf")
+               ("Tell Claude what to do instead of what not to do"
+                "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices")
                ("Tesler's law"
                 "https://www.nomodes.com/larry-tesler-consulting/complexity-law")
                ("Test Desiderata"
                 "https://testdesiderata.com/")
                ("Twyman's law"
                 "https://exp-platform.com/Documents/TwymansLaw.pdf")
+               ("Use definite, specific, concrete language"
+                "https://www.gutenberg.org/cache/epub/37134/pg37134.txt")
+               ("Use examples effectively"
+                "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices")
                ("URL Standard valid host string"
                 "https://url.spec.whatwg.org/#valid-host-string")
+               ("Write for your reader"
+                "https://digital.gov/guides/plain-language/principles/write-for-reader")
+               ("公用文作成の考え方"
+                "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf")
                ("WCAG 2.2 SC 1.4.1"
                 "https://www.w3.org/TR/WCAG22/#use-of-color")
                ("WCAG 2.2 SC 1.4.3"

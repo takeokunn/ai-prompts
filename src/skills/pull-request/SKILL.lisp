@@ -13,12 +13,24 @@
   (section "Title"
     "Follow repository rules and recent merged PR language. Otherwise use the " (principle "Conventional Commits") " form `<type>[optional scope]: <description>`, and describe the actual outcome with every claim supported by the diff.")
   (section "Body"
-    "Lead with the concrete problem and resulting behavior; explain a workaround's reason, relevant exclusions or rejected alternatives, and checks absent from CI. Keep the body under the 90th percentile length of the repository's recent merged bodies. Omit a walkthrough of the diff, CI results visible in checks, session history, and filler. User-explicit requests and repository requirements govern required content.")
+    "The reader sees the diff, the title, and CI, so write only what they cannot read there: the reason for the change, the behavior users will see, rejected alternatives and why, checks run outside CI, and remaining risks."
+    (ol
+      (item "Make the first sentence say who is affected and what changes for them (" (principle "Put the most important information first") ").")
+      (item "Test each sentence by asking whether the diff, the title, or CI already shows it, and omit it if so (" (principle "Maxim of Quantity") "). A walkthrough of the diff, session history, CI results, and a list of changed files fall under this test.")
+      "Keep the body no longer than the median length of the repository's last 20 merged bodies, found with `gh pr list --state merged -L 20 --json body`. User-explicit requests and repository requirements govern required content."
+      "Give the finished body and its diff to the cold read, and have the reader also list sentences the diff already shows."))
   (section "Screenshots"
-    "For visible UI changes attach actual before and after captures taken at the same widths and color schemes, as the ui-design skill's " (link (:reference "ui-design/rendering") "references/rendering.md") " describes, with context and concise descriptions. Inspect each image for sensitive information before uploading. Check the installed CLI help for attachment support. If an upload or edit fails, inspect what was actually published before retrying.")
+    "A reviewer of a screen change needs to see where the change sits and how it lines up with its surroundings, so capture and attach as follows."
+    (ol
+      "Capture the full viewport: the browser window maximized, at 1440×900 unless the task gives another size. Do not use an element crop or a scrolled full-page image. For a screen outside the browser, maximize the window and capture the whole screen."
+      "Take the before and after images at the same size, color scheme, and scroll position."
+      "Box the changed region in both images with a red `#FF0000` rectangle, 6 px thick and 8 px from the element, drawn by `pr-shot-box`. For a browser element, get the rectangle with `browser_evaluate` from `getBoundingClientRect()` and `devicePixelRatio`, and convert it to image pixels."
+      "Attach each image with `gh pr create --attach '<file>#<alt text>'`. The alt text says whether the image is before or after, and names what the box surrounds."
+      "Inspect each image for secrets and personal data before attaching it."
+      "If an upload or edit fails, inspect what was actually published before retrying."))
   (section "Revising an existing body"
     "Fetch the current body before editing, preserve human-written content and image references, then check the whole result against this skill. Confirm references survive the update.")
   (section "Shepherding through CI and review"
     "Observe CI and use execution-workflow, " (ref :skill "execution-workflow" "CI failure triage") ", to investigate failures. Classify review and bot findings using review, " (ref :skill "review" "Triage of review threads and bot findings") "; support dismissals with evidence and escalate sensitive findings. Rewriting a pull request's head branch is a force push to a shared branch; follow " (ref :instructions "main" "hard_rules") ".")
   (section "Before submitting"
-    "Confirm the base, head, range, authorization, repository format, title, body, image references, and evidence. Verify that claims and links are accurate, Markdown renders, and no secret or private detail is included. Apply ai-slop-detector's " (ref :skill "ai-slop-detector" "Cleaning a diff before review") " to the diff."))
+    "Confirm the base, head, range, authorization, repository format, title, body, image references, and evidence. Verify that claims and links are accurate, Markdown renders, and no secret or private detail is included."))

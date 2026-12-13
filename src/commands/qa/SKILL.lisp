@@ -50,7 +50,7 @@
   (section "Classify the change"
     "Group changed paths by repository indicators, not extensions. Record each class's deciding definition and unclassified groups."
     (table :columns ("Class" "Bring up" "Machine probe" "Human check")
-      (row "web" "Repository server script, local port" (cell "Playwright navigation and interaction; captures, console, and overflow per " (link (:reference "ui-design/rendering") "references/rendering.md")) "Enumerated URLs and actions")
+      (row "web" "Repository server script, local port" "Playwright navigation and interaction; captures, console, and overflow" "Enumerated URLs and actions")
       (row "service" "Server and reachable client" "curl or grpcurl with status and body assertions" "Copyable requests")
       (row "cli" "Binary or entry script" "Real argv; stdout, stderr, and exit versus base" "Filled-in shell transcript")
       (row "tui" "Binary with an isolated PTY" "Keystrokes and captured-frame comparison" "Terminal load and key sequence")
