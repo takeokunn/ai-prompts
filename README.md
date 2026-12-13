@@ -37,7 +37,7 @@ sandbox; their `max_turns` and `timeout_seconds` limits are uncalibrated. On the
 a symbolic link in the GnuPG credential store, those cases cannot run until the environment is fixed. The control
 case lists no Bash and gets none; select it with `--case control`.
 
-`nix flake check` runs three checks. `generate` runs every check in prompt-generator's
+`nix flake check` runs four checks. `generate` runs every check in prompt-generator's
 [checks reference](https://nerima-lisp.github.io/prompt-generator/reference/checks/); the rules, phrase lists,
 and sentence limits are in `src/project.lisp`, and `src/instructions/main.lisp` sets its own byte and line limits.
 Name another section with `(ref :skill "testing" "Choosing the method")`, not in quotes, so renaming it fails the
@@ -50,6 +50,13 @@ Fix the check or the source text the defect slipped through, not the `mutants` c
 
 `test_run` runs `evals/test_run.py`, which also seeds one defect at a time into the decision rule of `evals/run.py`
 and fails when the tests let one through.
+
+`main-compare` runs the unit tests of `evals/main-compare/run.py`, which measures `CLAUDE.md` and the output style
+that `eval-prompts` does not load. It takes `--against <revision>`, `--prompts <dir of name/{prompt,purpose,action}.md>`,
+`--runs`, and `--max-cost-usd`, and runs `claude -p` in a temporary home that holds only the generated `CLAUDE.md`
+and output style, in the order base, head, base. A judge with no instructions answers the three cold-read conditions
+for each output, and `run.py` reports the verdict per condition by the same rule as `eval-prompts`. Each run incurs
+charges.
 
 The `nix flake check` sandbox has no network, so the `links` CI job checks the URLs in `claude-code/` with
 `nix run .#check-links`. A dead link fails that job but does not block publishing.

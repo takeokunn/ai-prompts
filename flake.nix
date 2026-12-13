@@ -46,6 +46,12 @@
           ${nixpkgs.lib.getExe nixpkgs.legacyPackages.${system}.python3} -I -m unittest discover -v \
             -s ${self}/evals -p 'test_run.py' 2>&1 | tee $out
         '';
+        # The unit tests of the main-compare runner, which runs claude with a fake child instead of a paid one.
+        main-compare = nixpkgs.legacyPackages.${system}.runCommand "ai-prompts-main-compare" { } ''
+          set -o pipefail
+          ${nixpkgs.lib.getExe nixpkgs.legacyPackages.${system}.python3} -I -m unittest discover -v \
+            -s ${self}/evals/main-compare -p 'test_run.py' 2>&1 | tee $out
+        '';
       });
 
       apps = forAllSystems (system: {
