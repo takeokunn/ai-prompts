@@ -16,8 +16,21 @@ For an independent review use the review skill's brief. A fresh agent performing
 Use the word for the property you mean; one directory can be several, as a jj workspace under `.worktrees/` is also a worktree:" (glossary "work locations"))
   (section "Concurrent sessions in one checkout"
     "Avoid whole-tree formatting while others edit, inspect lockfile side effects, and commit only owned explicit paths. If a file interleaves another session's edits, leave it out and report it. Integrate scoped changes against current content rather than mirroring a worktree over a shared checkout. Confirm an earlier writer has stopped before reassigning its paths.")
+  (section "Preregistering an experiment"
+    "Before the first measurement, write the experiment's registration where the caller says to keep it. Leave it unedited once measuring starts; a changed registration starts a new experiment. It states:"
+    (ul "The hypothesis and the result it predicts."
+        "The metric and how it is measured."
+        (item "The success criterion: the threshold the metric must clear, above a noise floor measured as the performance-benchmarking skill's " (ref :skill "performance-benchmarking" "Before measuring") " says.")
+        "The one change under test, with everything else held fixed."
+        "The duration or sample size."
+        "The stop conditions that end the experiment early, such as a regression or a spent budget.")
+    "Record the outcome against the registration: the observed metric, whether the criterion was met, and how the result differs from the prediction.")
   (section "Unattended loops"
     "Before starting, define a checkable stop predicate, a no-regression condition, and an iteration limit. Make one change and one measurement per iteration. Discard only the loop's own candidate when it does not advance the predicate, and preserve the baseline and all other work. Never weaken the predicate to obtain a pass. A limit reached without the predicate is unfinished work.")
+  (section "Adopting a result"
+    "This is the experiment exception of " (ref :instructions "main" "hard_rules") ". In repositories under your own GitHub owners, adopt without asking an added or changed prompt or skill, or an added eval case, once an experiment the task assigned meets its registered success criterion. Judge the criterion on the registered metric over a held-out eval set that the registration names and the change was not tuned on; eval cases adopted under this exception never join that set. Commit each adoption alone with its registration named in the body, and revert it when the metric later falls below the criterion.
+
+The exception excludes this section, " (ref :skill "execution-workflow" "Preregistering an experiment") ", the main instructions with the rule that points here, existing eval cases, graders, rubrics, judge prompts, thresholds, and Reinloom formations. Changing any of them or the scope of this exception needs approval each time, as does a change you cannot place on either side. It lifts no other approval, and the user can withdraw it at any time.")
   (section "Pausing and resuming a session"
     "At pause, record the objective, changed paths, decisions and authority, checks with results, unresolved work, and the exact first action on resume. On resume, reread task-named decision and permission files and inspect live state; rederive important claims from artifacts rather than relying on a prior summary.")
   (section "CI failure triage"

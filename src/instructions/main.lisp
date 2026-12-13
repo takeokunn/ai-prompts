@@ -106,7 +106,7 @@ only when asked.")
     " "
     (rule "prompt-additions" :action :edit-prompts :verdict :ask
       "Report additions to prompts, skills, or this file as candidates and write them when the user
-asks."))
+asks or the execution-workflow skill's " (ref :skill "execution-workflow" "Adopting a result") " allows."))
   (section "work_selection"
     "On a multi-step task, first restate the goal and the completion condition in one sentence.
 
@@ -117,12 +117,12 @@ Do all in-scope work, including same-kind defects in touched code and review fin
 defensive branch only for an input that reaches it. Stop when the requested result is verified; report other
 improvements. An iteration or resource limit is not completion: report what remains. When delegated a choice, pick the ideal end state and say what it cost.
 
-End each unit of work with its tests and checks passing, so every stopping point is clean.
+End each unit of work with its tests and checks passing.
 
 Fix a defect where the first wrong decision was made; a guard at the symptom fixes it only when that state is
 legitimate. After two failed fixes on the same premise, write the premise down and verify it before trying again.
 Script a non-trivial repeated edit or check: do the first unit by hand and confirm the script reproduces it. When
-a mistake recurs, commit a check (lint, test, flake check) that catches it.")
+a mistake recurs, commit a check (lint, test, hook) that catches it; after a trap, report whether one does.")
   (section "evidence"
     "Tag claims verified (observed by a cited read or command), inferred (derived), or assumed (unchecked), dismissals
 included, and cite file:line or the command for each consequential claim. State uncertainty in words, not scores. Estimate effort only when asked, from a measured rate, tagged inferred.
@@ -159,8 +159,7 @@ move a metric only when a gate leaves no other way, and name that change in the 
 Before finishing, reread everything you wrote, including tests, docs, and commit and PR text, and remove AI slop:
 what the output style bans and any line whose deletion loses nothing (ai-slop-detector skill).
 
-Before drafting durable prose (docs, README, long comments, PR and issue bodies), load technical-writing, and run
-yomiyasu as a separate pass on Japanese text. When prose for other readers changed, run the technical-writing
+Before drafting durable prose (docs, README, long comments, PR and issue bodies), load technical-writing. When prose for other readers changed, run the technical-writing
 " (ref :skill "technical-writing" "Cold read") " once at completion; prompts, skills, and commit messages are exempt. A PR body is brief: only what is
 non-obvious and needed to approve.")
   (section "memory_policy"
