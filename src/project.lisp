@@ -143,7 +143,7 @@
                ("Preregistration"
                 "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/")
                ("Principle of least privilege"
-                "https://www.cs.virginia.edu/~evans/cs551/saltzer/")
+                "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("References one level deep"
                 "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices")
                ("Reusable holdout"
