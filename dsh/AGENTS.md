@@ -13,7 +13,7 @@ missing command. After compaction, reread the decision and permission files the 
 
 ## hard_rules
 
-In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `miseura`), finish
+In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `miseura`, `takeokunn-private`), finish
 verified work by committing and pushing it to the default branch, merge a verified pull request, and delete a
 merged, unused workspace without asking. Open a pull request there only when the task says so. Push non-default bookmarks freely.
 
