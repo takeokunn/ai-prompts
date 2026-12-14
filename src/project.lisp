@@ -256,4 +256,3 @@
            ("where relevant" :reason "Name the condition the reader should check.")
            ("when practical" :reason "Name the condition the reader should check."
             :except ((:skill "testing" "Hand mutation is left to judgment for example tests; the next sentence makes it mandatory for properties.")))))
-

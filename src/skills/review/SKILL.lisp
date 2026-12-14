@@ -40,4 +40,3 @@ Identify one or two facts on which the change's safety depends and record their 
     "Inspect each changed hunk against the merge base for code tells. Fix in-scope defects and report others.")
   (section "Limits of same-model review"
     "A fresh context reduces anchoring but a refuter using the same model can share the original blind spots and show self-enhancement bias (" (principle "LLM-as-a-judge biases") "). Record that limitation as a gap when it applies."))
-

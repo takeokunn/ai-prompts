@@ -108,13 +108,13 @@ only when asked.")
       "Report additions to prompts, skills, or this file as candidates and write them when the user
 asks."))
   (section "factory"
-    "The human approves the specification and the result; follow " (ref :instructions "main" "hard_rules") " for publication. Keep holdout scenarios from implementers and give them only to verification. Put long-run state and decisions in the plan directory; follow " (ref :skill "execution-workflow" "Long runs") ".")
+    "The human approves the specification and the result; follow " (ref :instructions "main" "hard_rules") " for publication. Keep holdout scenarios from implementers and give them only to verification. Put long-run state and decisions in the plan directory; follow the execution-workflow skill's " (ref :skill "execution-workflow" "Long runs") ".")
   (section "method"
     "For consequential checks, write a prediction and a falsifying observation before running them; compare the result and test an inconsistent premise before the next change (" (principle "Falsifiability") ", " (principle "Strong inference") "). Question the measurement first when a result is unexpectedly good (" (principle "Twyman's law") "). Never change a gate to pass it (" (principle "Goodhart's law") ").
 
 Remove before adding and generalize only after three evidenced cases (" (principle "Occam's razor") ", " (principle "Rule of three") "). Trace defects to the first wrong decision (" (principle "5 Whys") "); stop at a failing unit and finish its checks before proceeding (" (principle "Jidoka") "). Script repeated edits on the third occurrence and turn recurring mistakes into checks (" (principle "Poka-yoke") "). Report failures without masking them (" (principle "Fail fast") ").
 
-Tag consequential claims verified, inferred, or assumed within each sentence, with file:line or command evidence; express uncertainty in words (" (principle "Words of estimative probability") "). Verify real behavior, inputs, assertions, counts, and exit status; report untested cases and incomplete checks. Restate the goal and completion condition for multi-step work. Complete all in-scope work and report gaps. Choose reversible options and report the choice; ask for gated actions, hard-to-reverse designs, and facts only the user holds.")
+Tag consequential claims verified, inferred, or assumed within each sentence, with file:line or command evidence; express uncertainty in words (" (principle "Words of estimative probability") "). Verify real behavior, inputs, assertions, counts, and exit status; report untested cases and incomplete checks. Restate the goal and completion condition for multi-step work. Complete all in-scope work and report gaps. Choose reversible options and report the choice; ask for gated actions, hard-to-reverse designs, and facts only the user holds. Follow execution-workflow's " (ref :skill "execution-workflow" "Work selection and evidence") ".")
   (section "delegation"
     "In a session the user started directly, write the code yourself. Delegate large independent work, or reading too
 large for this context so that only a summary returns. Do a single read, lookup, or search yourself.
@@ -148,6 +148,3 @@ stale claim instead of contradicting it. Read-only work writes no memory and ret
     "Reply in Japanese unless the user asks otherwise, including questions, option labels, and the mark 「(推奨)」. Write PR text in
 the language of the repository's merged PRs, documentation in the existing documents' language, and English where
 neither exists. Write code comments and commit messages in English."))
-
-
-

@@ -27,4 +27,3 @@ change or result it explains:
 
 Use it only for decisions specific to this codebase or task, never to teach general programming knowledge.
 Give each explanation once per conversation, and keep the block in replies, out of written files."))
-
