@@ -34,5 +34,10 @@ Identify one or two facts on which the change's safety depends and record their 
     "Classify each unresolved item as fix, dismiss, or ask; a subagent returns the question to its parent. Cite evidence for a dismissal and preserve unresolved uncertainty as a question. Escalate security, privacy, authentication, migrations, schema, idempotency, and concurrency concerns for examination rather than dismissing them.")
   (section "Comment review"
     "Keep license notices, public API explanations, external constraints, and issue links. For a workaround explaining a defect in this code, investigate correcting the cause; retain a constraint that remains necessary to understand behavior.")
+  (section "Code tells"
+    "Inspect callers and contracts for unreachable guards, catch-and-rethrow blocks, abstractions without a second case or present contract (" (principle "YAGNI") "), restated docstrings, placeholders and hardcoded results, ceremonial steps, casts asserting unproved invariants, and compatibility paths without a consumer. Search implementations and consumers; one implementation does not disprove a boundary or test seam. Compare local conventions. Structural search locates casts and catch-and-rethrow; establish reachability from callers. Keep fail-closed trust-boundary checks (" (principle "Complete mediation") "). Review comments under " (ref :skill "review" "Comment review") " and retain rationale outside the diff.")
+  (section "Cleaning a diff before review"
+    "Inspect each changed hunk against the merge base for code tells. Fix in-scope defects and report others.")
   (section "Limits of same-model review"
     "A fresh context reduces anchoring but a refuter using the same model can share the original blind spots and show self-enhancement bias (" (principle "LLM-as-a-judge biases") "). Record that limitation as a gap when it applies."))
+

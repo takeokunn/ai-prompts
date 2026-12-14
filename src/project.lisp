@@ -122,6 +122,8 @@
                 "https://www.fda.gov/media/78504/download")
                ("Omit needless words"
                 "https://www.gutenberg.org/cache/epub/37134/pg37134.txt")
+               ("Poka-yoke" "https://www.lean.org/lexicon-terms/poka-yoke/")
+               ("Words of estimative probability" "https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf")
                ("Occam's razor"
                 "https://plato.stanford.edu/entries/simplicity/")
                ("Orwell's rules"
@@ -254,3 +256,4 @@
            ("where relevant" :reason "Name the condition the reader should check.")
            ("when practical" :reason "Name the condition the reader should check."
             :except ((:skill "testing" "Hand mutation is left to judgment for example tests; the next sentence makes it mandatory for properties.")))))
+
