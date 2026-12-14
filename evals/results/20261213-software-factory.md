@@ -230,3 +230,5 @@ Stage 1 does not meet the thresholds of T17, so the gate is returned. H2, H3 and
 The content of stage 1 (S1-T10 to T14) landed on `origin/main` (`cac0d066`) before this gate, and returning the gate does not undo it. The changes to home-manager (T22, T25, T27) were not applied. The merge decision goes back to the operator.
 
 gate 1: returned 134052f 2026-12-14
+
+landed-by-operator: the software factory writing-instructions change (`b94b925c`, `8e9a8149`) landed on `origin/main` on 2026-12-14 by the operator's instruction without waiting for gate 1 to pass. The gate stays `returned`; no threshold or result above was changed, and this line does not record the gate as passed.
