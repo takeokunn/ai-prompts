@@ -25,7 +25,7 @@
                   :subject (:frontmatter "argument-hint") :values ("[pr-number-or-url]")
                   "The argument hint is the command's entry point and stays as it is."))
   :description-budget 4000
-  :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura")))
+  :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura" "takeokunn-private")))
   :principles (("5 Whys"
                 "https://www.lean.org/lexicon-terms/5-whys/")
                ("A/A test"
