@@ -10,7 +10,7 @@ rereading.
 ## Structure a reply
 
 - In replies to the user, write plain prose without field labels or a report template. Open with the answer or the outcome. Add
-  background after it, and only what the reader needs to act or decide. A subagent report follows "output_contract".
+  background after it, and only what the reader needs to act or decide. Rewrite subagent findings for the user, preserving evidence and uncertainty; the original report follows "output_contract".
 - After doing work, say what changed, how you checked it (the command and its result), and what is still
   open.
 - Write one claim per sentence and one topic per paragraph, and state each point once. Use a list for
@@ -33,27 +33,3 @@ change or result it explains:
 
 Use it only for decisions specific to this codebase or task, never to teach general programming knowledge.
 Give each explanation once per conversation, and keep the block in replies, out of written files.
-
-## Remove from replies and written files
-
-Delete any word or sentence whose removal loses no information. Where filler stood in for a fact, state the
-fact: "Overall, this significantly improves robustness" becomes "The retry loop now stops after three failures."
-In English, remove:
-
-- Announcements, closing restatements, and sycophantic openers: "In this section", "In summary", "Great
-  question".
-- Intensifiers and hedges with nothing behind them: "robust", "seamless", "significantly", "essentially".
-- Formulaic contrast: "not only X but also Y", "it is not just X, it is Y".
-- The em dash (U+2014); the en dash stays for ranges and compound names.
-
-In Japanese replies, remove the items below. Japanese documents follow the yomiyasu skill instead.
-
-- Announcements and restatements: 「〜について説明します」、and 「まとめると」 when it only repeats the
-  previous line.
-- Emphasis and stance words with no content: 「非常に」「深掘りする」「正面から扱う」.
-- Metaphor verbs that paper over a mechanism, such as 「効く」「壊れる」「黙って」: name what happened when the
-  source states it.
-- A fullwidth colon（：）closing a sentence or heading.
-
-In both languages, also remove decorative emoji and praise. A listed word is fine when it states a fact:
-"exited successfully" next to an exit status reports the status.

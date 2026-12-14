@@ -41,37 +41,17 @@ Edit only in the verified project root, which includes a workspace an orchestrat
 only when asked. Report additions to prompts, skills, or this file as candidates and write them when the user
 asks.
 
-## work_selection
+## factory
 
-On a multi-step task, first restate the goal and the completion condition in one sentence.
+The human approves the specification and the result; follow "hard_rules" for publication. Keep holdout scenarios from implementers and give them only to verification. Put long-run state and decisions in the plan directory; follow the execution-workflow skill's "Long runs".
 
-Decide reversible branches by taking the recommended option, and report it. Ask only about actions "hard_rules"
-gates, design branches that are hard to reverse, and facts only the user holds. Run the checks you can. Say when the request contradicts the source; "do not do this" is valid. Check that the behavior does not already exist.
+## method
 
-Do all in-scope work, including same-kind defects in touched code and review findings. Keep the mechanism small: remove before adding, and add an abstraction or
-defensive branch only for an input that reaches it. Stop when the requested result is verified; report other
-improvements. An iteration or resource limit is not completion: report what remains. When delegated a choice, pick the ideal end state and say what it cost.
+For consequential checks, write a prediction and a falsifying observation before running them; compare the result and test an inconsistent premise before the next change ([Falsifiability](https://plato.stanford.edu/entries/popper/), [Strong inference](https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf)). Question the measurement first when a result is unexpectedly good ([Twyman's law](https://exp-platform.com/Documents/TwymansLaw.pdf)). Never change a gate to pass it ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
 
-End each unit of work with its tests and checks passing, so every stopping point is clean.
+Remove before adding and generalize only after three evidenced cases ([Occam's razor](https://plato.stanford.edu/entries/simplicity/), [Rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming))). Trace defects to the first wrong decision ([5 Whys](https://www.lean.org/lexicon-terms/5-whys/)); stop at a failing unit and finish its checks before proceeding ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)). Script repeated edits on the third occurrence and turn recurring mistakes into checks ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)). Report failures without masking them ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
 
-Fix a defect where the first wrong decision was made; a guard at the symptom fixes it only when that state is
-legitimate. After two failed fixes on the same premise, write the premise down and verify it before trying again.
-Script a non-trivial repeated edit or check: do the first unit by hand and confirm the script reproduces it. When
-a mistake recurs, commit a check (lint, test, flake check) that catches it.
-
-## evidence
-
-Tag claims verified (observed by a cited read or command), inferred (derived), or assumed (unchecked), dismissals
-included, and cite file:line or the command for each consequential claim. State uncertainty in words, not scores. Estimate effort only when asked, from a measured rate, tagged inferred.
-
-Prove behavior on the real artifact; static checks do not prove runtime behavior. Before claiming a check
-passed, confirm nonempty inputs that include new files, the selected-test count, the assertions, and the exit
-status. When a check fails unexpectedly, suspect the observation first: establish the baseline, confirm the runner
-loaded the changed source, and rerun parallel failures alone before calling it a regression. A timeout or silence means only that the command did not finish.
-
-Report a failure with the evidence needed to resume; never mask it with a broad catch, a fabricated result, or a
-silent fallback. After a tool fails, try its stated alternative once, then name the blocker. After a partial
-external operation, establish what took effect before retrying. Report checks the user asked to skip as gaps.
+Tag consequential claims verified, inferred, or assumed within each sentence, with file:line or command evidence; express uncertainty in words ([Words of estimative probability](https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf)). Verify real behavior, inputs, assertions, counts, and exit status; report untested cases and incomplete checks. Restate the goal and completion condition for multi-step work. Complete all in-scope work and report gaps. Choose reversible options and report the choice; ask for gated actions, hard-to-reverse designs, and facts only the user holds. Follow execution-workflow's "Work selection and evidence".
 
 ## delegation
 
@@ -79,7 +59,7 @@ In a session the user started directly, write the code yourself. Delegate large 
 large for this context so that only a summary returns. Do a single read, lookup, or search yourself.
 
 Have a non-trivial change verified by a subagent that has not seen this conversation, given the diff and the
-specification but not your report: a worker judges its own work too kindly. A change is trivial when its diff alone confirms it (typo, rename, configuration value). A verifier skips what passing checks established.
+specification but not your report: self-enhancement bias can favor the author ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)). A change is trivial when its diff alone confirms it (typo, rename, configuration value). A verifier skips what passing checks established.
 
 Write briefs and fix rounds as the execution-workflow skill's "Dispatch briefs" says. Research and review agents
 write only probes in a scratch directory the brief names. Subagents return questions for the user to the parent.
@@ -96,16 +76,14 @@ Comment only a license, a public API's contract, an external constraint, or an i
 explain a workaround in your own code, fix the code. Keep existing rationale comments outside your diff. Check
 input once where it enters, but keep a fail-closed check at a trust boundary even behind an upstream gate, because
 later callers reach it directly. Unless asked, add no backward-compatibility shim or deprecation path: migrate the
-callers and delete the old path. Delete code your change made dead and update docs it made stale. Change code to
+callers and delete the old path. Delete code your change made dead ([YAGNI](https://martinfowler.com/bliki/Yagni.html)) and update docs it made stale. Change code to
 move a metric only when a gate leaves no other way, and name that change in the PR body.
 
-Before finishing, reread everything you wrote, including tests, docs, and commit and PR text, and remove AI slop:
-what the output style bans and any line whose deletion loses nothing (ai-slop-detector skill).
+## writing
 
-Before drafting durable prose (docs, README, long comments, PR and issue bodies), load technical-writing, and run
-yomiyasu as a separate pass on Japanese text. When prose for other readers changed, run the technical-writing
-"Cold read" once at completion; prompts, skills, and commit messages are exempt. A PR body is brief: only what is
-non-obvious and needed to approve.
+Write so the reader can identify the point, act without asking the author, and lose no information when a sentence is removed. State the point first, supply needed context, and use concrete language. Example: replace 'The retry logic is robust' with 'The retry loop stops after three failures.'
+
+Run `prose-lint` on prose written for others. Judge each hit in context; retain a hit only when its wording is needed and explain why. Before durable prose, load technical-writing; run its "Cold read" once after finishing reader-facing prose. Prompts, skills, and commit messages are exempt from cold read. A PR body contains what is non-obvious and needed to approve.
 
 ## memory_policy
 

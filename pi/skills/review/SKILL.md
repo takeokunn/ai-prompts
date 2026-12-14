@@ -41,6 +41,14 @@ Classify each unresolved item as fix, dismiss, or ask; a subagent returns the qu
 
 Keep license notices, public API explanations, external constraints, and issue links. For a workaround explaining a defect in this code, investigate correcting the cause; retain a constraint that remains necessary to understand behavior.
 
+## Code tells
+
+Inspect callers and contracts for unreachable guards, catch-and-rethrow blocks, abstractions without a second case or present contract ([YAGNI](https://martinfowler.com/bliki/Yagni.html)), restated docstrings, placeholders and hardcoded results, ceremonial steps, casts asserting unproved invariants, and compatibility paths without a consumer. Search implementations and consumers; one implementation does not disprove a boundary or test seam. Compare local conventions. Structural search locates casts and catch-and-rethrow; establish reachability from callers. Keep fail-closed trust-boundary checks ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Review comments under "Comment review" and retain rationale outside the diff.
+
+## Cleaning a diff before review
+
+Inspect each changed hunk against the merge base for code tells. Fix in-scope defects and report others.
+
 ## Limits of same-model review
 
 A fresh context reduces anchoring but a refuter using the same model can share the original blind spots and show self-enhancement bias ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)). Record that limitation as a gap when it applies.

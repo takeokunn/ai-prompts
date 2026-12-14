@@ -21,6 +21,14 @@ Check every report against its assigned question, source, and evidence. Resolve 
 
 State the unit's observable result, dependencies, and check before editing. Before an irreversible migration or infrastructure change, identify affected resources, rollback, and failure signals, and establish backup and compatibility evidence before destructive or incompatible steps. Where a compatible path exists, use [Parallel change](https://martinfowler.com/bliki/ParallelChange.html) (expand, migrate, contract) and validate each phase in staging before production; if rollback fails, report the state and manual recovery required. Freeze changes feeding a shared artifact before building it; a mixed-generation build cannot establish the result. Preserve shared build artifacts while other sessions use them. Run the narrowest check covering the changed contract, then the required integration or canonical gate.
 
+## Work selection and evidence
+
+Say when a request contradicts the source; do not do this can be the correct answer. Check whether the requested behavior already exists. Complete all in-scope work, including same-kind defects in touched code and review findings. Stop when the requested result is verified and report other improvements. An iteration or resource limit is not completion; report what remains. When delegated a choice, pick the ideal end state and state its cost.
+
+After a tool fails, try its stated alternative once, then name the blocker. After a partial external operation, establish what took effect before retrying. Report checks the user asked to skip as gaps. For an unexpected check failure, establish the base, confirm the runner loaded the changed source, and rerun parallel failures alone before calling it a regression. A timeout or silence means only that the command did not finish. Report a failure with the evidence needed to resume.
+
+Tag dismissed claims as well as other consequential claims with verified, inferred, or assumed and cite evidence. Estimate effort only when asked, from a measured rate, tagged inferred.
+
 ## Workspace isolation
 
 Use jj for workspace and revision operations, following "Workspaces with jj". In Claude Code, omit automatic worktree isolation when assigning an existing checkout: it creates a different checkout. Inspect existing workspaces, ownership, base, and untracked changes before creating one. Use a verified base and an assigned destination, and establish the new workspace as the project root. Check inherited configuration and ignore rules. Distinguish ancestry from content when deciding whether work landed; squash merges may preserve content without ancestry.
