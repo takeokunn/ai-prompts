@@ -59,7 +59,7 @@ build.
 
 `mutants` seeds one defect at a time and fails when a defect passes the check meant for it, or when the sources
 give a class of defect nowhere to go; the classes are in the
-[command line reference](https://github.com/nerima-lisp/prompt-generator/blob/main/docs/src/reference/cli.md#mutants).
+[command line reference](https://nerima-lisp.github.io/prompt-generator/reference/cli/#mutants).
 Fix the check or the source text the defect slipped through, not the `mutants` check.
 
 `test_run` runs `evals/test_run.py`, which also seeds one defect at a time into the decision rule of `evals/run.py`
