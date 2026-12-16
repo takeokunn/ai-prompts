@@ -33,8 +33,10 @@ When the request is a factual question or a diagnosis, answer it as /ask does. W
    boundary, and any technical blocker or the checks that found none.
 5. When the specification adds or changes a screen, settle its place, how users reach it, and the data states it
    shows (empty, loading, error, full) first. When it needs a visual design and the Open Design MCP tools are
-   available, produce the design there following the open-design skill and cite the project and artifact. Without those
-   tools, describe the layout and name the missing design as a gap.
+   available, produce and refine the design following the open-design skill. Record the project ID and artifact file
+   paths, and copy the accepted bundle and measured screenshot into `design/` inside the plan folder when a plan folder
+   is prepared. When the user supplies an existing Open Design project, record its ID and paths and save its bundle and
+   screenshot the same way. Without those tools, describe the layout and name the missing design as a gap.
 
 ## Decide the design
 
@@ -106,6 +108,11 @@ Omit empty sections.
 - Non-functional requirements, when they apply: a measurable target, such as a latency percentile and threshold.
 - Technical specification: each decision with its rationale, impact scope, and rejected alternatives, plus data,
   schema, or API contract changes.
+- Visual design contract, when an Open Design artifact exists: give the project ID, artifact file paths, and
+  saved `design/` paths as the binding visual source ([Design by Contract](https://se.inf.ethz.ch/~meyer/publications/computer/contract.pdf)). Keep layout, hierarchy,
+  tokens, components, states, and copy aligned with that artifact, and list every planned substitution for live data,
+  routes, or framework bindings. Add a visual-fidelity acceptance criterion whose falsification is any undocumented
+  layout, style, component, state, or copy difference against the saved screenshot and source.
 - Constraints.
 - Decisions: each answer the user gave, each recommended option adopted with its tradeoff, and each conditional decision.
 - Test requirements: map every requirement to an observable acceptance check, failure behavior included, in the
@@ -115,7 +122,8 @@ Omit empty sections.
   file in two concurrent tasks), its dependencies, its verification command, its references, and its constraints.
   Order the units so each ends with its checks passing, and give each the proof it needs: a test in the form the
   testing skill's "Choosing the method" selects, a check on the real artifact, or a measurement for a performance
-  claim. For work delivered through pull requests, size each as the pull-request skill's "Size" says,
+  claim. Each UI task governed by an Open Design contract cites the `design/` bundle and screenshot under its references
+  and requires rendered comparison against them. For work delivered through pull requests, size each as the pull-request skill's "Size" says,
   recommend a division, apply it, and report that division.
 
 ## Fact-check
@@ -167,7 +175,9 @@ Prepare the folder:
    Nix store. Find `<git-common-dir>` with `git -C <repo> rev-parse --path-format=absolute --git-common-dir`.
    Never overwrite an existing folder; choose another slug. When the template is absent, say so in the reply and still state L1 to L9 in the specification.
 2. Fill `README.md` with the purpose, working directory, completion definition, decisions and tradeoffs,
-   constraints, and specification path. The run cannot ask, so every decision is made before launch.
+   constraints, and specification path. When the specification includes a visual design contract, also record the Open
+   Design project ID, `design/` paths, and planned substitutions in `README.md`. The run cannot ask, so every decision
+   is made before launch.
 3. Fill `items.md` from the task breakdown using the template's format. Each item needs a check command that exits
    0 only when it is done; split or reword tasks until they have one. Put user-only steps such as approvals,
    credentials, and signing in `preflight.md`. Prefix item IDs by stage for a run per stage.
@@ -175,4 +185,4 @@ Prepare the folder:
 5. Run the plan folder's `done.sh <working directory>` and confirm it exits nonzero, so the run does not start
    already complete. An exit 0 means every item is already marked done with a passing check; unmark the item or
    fix its check.
-6. Fill the paths in `brief.md`, keep the scenarios file's path out of any kickoff for an implementer, and include the plan folder's absolute path in the reply.
+6. Fill the paths in `brief.md` (including `design/` when present), keep the scenarios file's path out of any kickoff for an implementer, and include the plan folder's absolute path in the reply.
