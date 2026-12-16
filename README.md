@@ -2,15 +2,15 @@
 
 [prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources, in
 [its source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/), for the instructions,
-skills, commands, agents, and output style of Claude Code, Codex, pi, and dsh. `main` holds only the sources; CI
+skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. `main` holds only the sources; CI
 pushes the generated Markdown to the `generated` branch, which
 [nixos-configuration](https://github.com/takeokunn/nixos-configuration) reads as the flake input `ai-prompts`.
 
 `src/project.lisp` declares one target per agent, each written to its own directory (`claude-code/`, `codex/`,
-`pi/`, `dsh/`). dsh's `skills/` is not installed: dsh reads `claude-code/skills/`. `facts.json` holds values from
+`pi/`, `dsh/`, `antigravity/`). dsh's `skills/` is not installed: dsh reads `claude-code/skills/`. `facts.json` holds values from
 `src/project.lisp` that nixos-configuration also reads. A source's `:targets` limits which agents get it. Each
 `AGENTS.md` joins `src/instructions/main.lisp`, the instruction sources for that target in path order, and the
-output style; text shared by Codex, pi, and dsh goes once in `src/instructions/runtime-all.lisp`.
+output style; text shared by Codex, pi, dsh, and Antigravity goes once in `src/instructions/runtime-all.lisp`.
 
 ## Changing a prompt
 

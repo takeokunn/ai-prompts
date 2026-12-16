@@ -1,5 +1,5 @@
 (command "explain"
-  :targets ("claude-code" "codex" "pi")
+  :targets ("claude-code" "codex" "pi" "antigravity")
   :argument-hint "[revset-pr-or-spec]"
   :description "Write a Japanese report that helps the user catch up on agent work, a revision, a PR, or a plan. Use only when explicitly invoked."
   :claude-code (("disable-model-invocation" :true))
