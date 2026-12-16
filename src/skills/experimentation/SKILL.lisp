@@ -18,7 +18,7 @@ Run the groups in the order base, head, base so drift reaches both, and reproduc
   (section "Choosing the metric"
     "Choose the metric that answers the decision: wall-clock time for user latency, throughput for volume, and allocation, subprocess, or operation counts for deterministic contracts. When timing is too noisy, report a stable count as the outcome and timing as an indicator. Record tradeoffs rather than converting a lower allocation count into a latency claim. Validate a caller-supplied wait budget as finite and positive.
 
-Before proposing an optimization, profile the representative workload and name the limiting resource and hot path. A profile shows where time or allocation goes under that workload and nowhere else.")
+Before proposing an optimization, profile the representative workload and name the limiting resource and hot path. Bound the claimed gain by the fraction of total time the hot path takes (" (principle "Amdahl's law") "). For a steady system, check that reported concurrency equals throughput times latency before trusting any of the three (" (principle "Little's law") "). A profile shows where time or allocation goes under that workload and nowhere else.")
   (section "Deciding"
     "Take the difference in the registered improving direction: head minus base when higher is better, base minus head when lower is better. Then take its 95% bootstrap interval against the pooled base groups. A lower bound above 0 is adopt, an upper bound below 0 is revert, and anything else is inconclusive.
 

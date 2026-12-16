@@ -183,6 +183,24 @@
                 "https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf")
                ("Delta debugging"
                 "https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf")
+               ("Design by Contract"
+                "https://se.inf.ethz.ch/~meyer/publications/computer/contract.pdf")
+               ("Liskov substitution principle"
+                "https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf")
+               ("Information hiding"
+                "https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf")
+               ("Happens-before"
+                "https://lamport.azurewebsites.net/pubs/time-clocks.pdf")
+               ("End-to-end argument"
+                "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf")
+               ("Linearizability"
+                "https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf")
+               ("Big O notation"
+                "https://xlinux.nist.gov/dads/HTML/bigOnotation.html")
+               ("Amdahl's law"
+                "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf")
+               ("Little's law"
+                "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf")
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8
