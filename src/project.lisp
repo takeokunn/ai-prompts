@@ -179,6 +179,10 @@
                 "https://digital.gov/guides/plain-language/principles/write-for-reader")
                ("公用文作成の考え方"
                 "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf")
+               ("Hoare logic"
+                "https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf")
+               ("Delta debugging"
+                "https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf")
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8
