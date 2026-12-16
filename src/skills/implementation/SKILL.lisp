@@ -5,6 +5,10 @@
       (item "When /define wrote a specification file for this task (the path its " (ref :skill "specification" "Specification file") " names), read that file and treat its decisions as settled: follow its task breakdown, and leave a task it lists as blocked undone until the
 user resolves the blocker.")
       (item "Read no other file in the specification's directory, and do not list or search it. The specification may name a scenarios file (`*.scenarios.md`): its scenarios are held out from you (" (principle "Holdout scenarios") "), and only the verification agent and the user read them. A file that starts with a `CANARY-` line is such a file; stop reading it and report that you opened it, without quoting it.")
+      "When the specification or plan folder cites an Open Design artifact, inspect its source files (HTML, CSS, tokens,
+assets) and reference screenshot before writing UI code. Read the saved `design/` bundle first; when absent, pull it
+via the open-design skill (`get_artifact` or `open-design export`). If the cited artifact cannot be retrieved, stop
+and report the blocker instead of building the UI from prose."
       "Run `jj status` first when you will need to tell your changes apart from existing ones at the end."
       (item "When the work will ship as a pull request, size the planned diff as the pull-request skill's " (ref :skill "pull-request" "Size") "
 says; select a split to recommend, implement that split, and report it.")))
@@ -19,7 +23,12 @@ skill, " (ref :skill "testing" "Failing test first") "). Before a refactor, pin 
       (item "When the task commits, put structural changes (refactors) and behavior changes in separate commits: reverting a
 structural commit must leave behavior unchanged. Create and split commits with jj, passing explicit paths. The
 pull-request skill's " (ref :skill "pull-request" "Commits") " governs how a whole pull request is split.")
-      "When the change alters a UI, decide what the specification left open, render the result, and look at it before calling the work done."))
+      "When a UI change has an Open Design contract, match its layout, hierarchy, colors, typography, spacing, borders,
+components, states, and copy; depart only for substitutions the specification lists or a target-stack constraint you
+verify and report. Decide only details left open by both the specification and that artifact. Render every changed
+screen and specified data state, compare screenshots beside the reference image, check computed styles against the
+artifact source, and fix every undocumented difference before finishing. When no Open Design artifact is cited, decide
+what the specification left open, render the result, and inspect it before calling the work done."))
   (section "Verify"
     (ol
       (item "Before each check or probe whose result decides the next step, write the result you predict and the result that would refute the prediction (" (principle "Falsifiability") "). Afterwards put the observation beside it. When they differ, verify the premise before taking the next step.")
@@ -29,7 +38,9 @@ pull-request skill's " (ref :skill "pull-request" "Commits") " governs how a who
 in-memory adapter, or substitute backend, and report the search and the remaining gap."
       (item "Brief the verifier that " (ref :instructions "main" "delegation") " calls for as the review skill's " (ref :skill "review" "Reviewer brief") " describes, with the
 lenses from " (ref :skill "review" "Lenses") " that the change touches (security for a security or data change). Reviewers on different
-lenses may run together. Fix each finding they return, or have an independent checker refute it as the
+lenses may run together. For a UI governed by an Open Design contract, supply the reference artifact, reference
+screenshot, and rendered implementation screenshots in the verifier brief so undocumented visual or style differences
+are flagged. Fix each finding they return, or have an independent checker refute it as the
 review skill's " (ref :skill "review" "Refutation") " describes, and rerun the checks after each fix.")
       (item "Count an acceptance criterion as met only when you observed it on the built or running artifact, as the
 investigation skill's " (ref :skill "investigation" "Checking a completion claim against the artifact") " describes; report a criterion that only a

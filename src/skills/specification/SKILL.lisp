@@ -25,8 +25,10 @@ searched without finding it. Feasibility is that list, not a score."
 boundary, and any technical blocker or the checks that found none."
       "When the specification adds or changes a screen, settle its place, how users reach it, and the data states it
 shows (empty, loading, error, full) first. When it needs a visual design and the Open Design MCP tools are
-available, produce the design there following the open-design skill and cite the project and artifact. Without those
-tools, describe the layout and name the missing design as a gap."))
+available, produce and refine the design following the open-design skill. Record the project ID and artifact file
+paths, and copy the accepted bundle and measured screenshot into `design/` inside the plan folder when a plan folder
+is prepared. When the user supplies an existing Open Design project, record its ID and paths and save its bundle and
+screenshot the same way. Without those tools, describe the layout and name the missing design as a gap."))
   (section "Decide the design"
     (ol
       (item "Where real alternatives exist, compare at least two design shapes as the code-design skill's " (ref :skill "code-design" "Comparing design shapes") " describes, giving each piece of state one owner. The alternatives include changing nothing and
@@ -84,6 +86,11 @@ reject, so the user can judge correctness from the specification without reading
       "Non-functional requirements, when they apply: a measurable target, such as a latency percentile and threshold."
       "Technical specification: each decision with its rationale, impact scope, and rejected alternatives, plus data,
 schema, or API contract changes."
+      (item "Visual design contract, when an Open Design artifact exists: give the project ID, artifact file paths, and
+saved `design/` paths as the binding visual source (" (principle "Design by Contract") "). Keep layout, hierarchy,
+tokens, components, states, and copy aligned with that artifact, and list every planned substitution for live data,
+routes, or framework bindings. Add a visual-fidelity acceptance criterion whose falsification is any undocumented
+layout, style, component, state, or copy difference against the saved screenshot and source.")
       "Constraints."
       "Decisions: each answer the user gave, each recommended option adopted with its tradeoff, and each conditional decision."
       (item "Test requirements: map every requirement to an observable acceptance check, failure behavior included, in the
@@ -93,7 +100,8 @@ form the testing skill's " (ref :skill "testing" "Choosing the method") " select
 file in two concurrent tasks), its dependencies, its verification command, its references, and its constraints.
 Order the units so each ends with its checks passing, and give each the proof it needs: a test in the form the
 testing skill's " (ref :skill "testing" "Choosing the method") " selects, a check on the real artifact, or a measurement for a performance
-claim. For work delivered through pull requests, size each as the pull-request skill's " (ref :skill "pull-request" "Size") " says,
+claim. Each UI task governed by an Open Design contract cites the `design/` bundle and screenshot under its references
+and requires rendered comparison against them. For work delivered through pull requests, size each as the pull-request skill's " (ref :skill "pull-request" "Size") " says,
 recommend a division, apply it, and report that division.")))
   (section "Fact-check"
     "Check every factual claim in the specification and the plan folder, whatever supports the plan, and do not skip the check for a small request. Claims include file and line citations, counts and sizes, command results, external sources, URLs and quotations, versions and revisions, and absence claims (\"nothing does X\"). The writer's own checking does not replace this step (" (principle "ICD 203 analytic standards") ")."
@@ -136,7 +144,9 @@ record, except that the plan folder supersedes it for the run it prepares. Name 
 Nix store. Find `<git-common-dir>` with `git -C <repo> rev-parse --path-format=absolute --git-common-dir`.
 Never overwrite an existing folder; choose another slug. When the template is absent, say so in the reply and still state L1 to L9 in the specification."
       "Fill `README.md` with the purpose, working directory, completion definition, decisions and tradeoffs,
-constraints, and specification path. The run cannot ask, so every decision is made before launch."
+constraints, and specification path. When the specification includes a visual design contract, also record the Open
+Design project ID, `design/` paths, and planned substitutions in `README.md`. The run cannot ask, so every decision
+is made before launch."
       "Fill `items.md` from the task breakdown using the template's format. Each item needs a check command that exits
 0 only when it is done; split or reword tasks until they have one. Put user-only steps such as approvals,
 credentials, and signing in `preflight.md`. Prefix item IDs by stage for a run per stage."
@@ -144,4 +154,4 @@ credentials, and signing in `preflight.md`. Prefix item IDs by stage for a run p
       "Run the plan folder's `done.sh <working directory>` and confirm it exits nonzero, so the run does not start
 already complete. An exit 0 means every item is already marked done with a passing check; unmark the item or
 fix its check."
-      "Fill the paths in `brief.md`, keep the scenarios file's path out of any kickoff for an implementer, and include the plan folder's absolute path in the reply.")))
+      "Fill the paths in `brief.md` (including `design/` when present), keep the scenarios file's path out of any kickoff for an implementer, and include the plan folder's absolute path in the reply.")))
