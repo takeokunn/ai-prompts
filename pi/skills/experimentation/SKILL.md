@@ -32,7 +32,7 @@ Run the groups in the order base, head, base so drift reaches both, and reproduc
 
 Choose the metric that answers the decision: wall-clock time for user latency, throughput for volume, and allocation, subprocess, or operation counts for deterministic contracts. When timing is too noisy, report a stable count as the outcome and timing as an indicator. Record tradeoffs rather than converting a lower allocation count into a latency claim. Validate a caller-supplied wait budget as finite and positive.
 
-Before proposing an optimization, profile the representative workload and name the limiting resource and hot path. A profile shows where time or allocation goes under that workload and nowhere else.
+Before proposing an optimization, profile the representative workload and name the limiting resource and hot path. Bound the claimed gain by the fraction of total time the hot path takes ([Amdahl's law](https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf)). For a steady system, check that reported concurrency equals throughput times latency before trusting any of the three ([Little's law](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)). A profile shows where time or allocation goes under that workload and nowhere else.
 
 ## Deciding
 

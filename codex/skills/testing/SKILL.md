@@ -39,7 +39,7 @@ Assert results and externally visible effects rather than internal call order or
 
 Cover normal and error paths, boundary values, invariants, and realistic adversarial inputs. Identify the wrong outcome each assertion rejects. For classification families use stable case IDs in failure messages and record skips with reasons. Where an invariant applies across a domain, use property-based inputs from the tools "Choosing the method" allows, with a bounded generator, and judge the property by "Property strength". Where no expected output can be computed independently of the subject, state a [Metamorphic relation](https://www.cse.ust.hk/~scc/publ/CS98-01-metamorphictesting.pdf), how the output must change when the input is transformed, and check it as a property. Check omission, null, and supplied values when the contract distinguishes them. Assert unrelated records remain unchanged.
 
-Test operation-count guarantees across input sizes rather than relying on noisy elapsed-time assertions. When a change affects generated declarative output such as configuration or build results, build every affected output and confirm that removed items are absent from it.
+Test operation-count guarantees across input sizes rather than relying on noisy elapsed-time assertions, and assert the growth order the contract promises at three or more sizes ([Big O notation](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)). When a change affects generated declarative output such as configuration or build results, build every affected output and confirm that removed items are absent from it.
 
 ## Property strength
 
@@ -53,7 +53,7 @@ Use a production-declared seam when substituting behavior, and prove the double 
 
 ## Asynchrony
 
-Issue a stimulus once and poll authoritative state with a bounded wait. Retry the stimulus only when it is idempotent, deduplicated, or proven unapplied; a timeout alone does not prove it unapplied. Treat a ready flag as a barrier only if its contract includes the required durable effect. Settle dependent updates separately, and fix flaky settlement by strengthening the barrier rather than weakening assertions or extending tolerance.
+Issue a stimulus once and poll authoritative state with a bounded wait. Retry the stimulus only when it is idempotent, deduplicated, or proven unapplied; a timeout alone does not prove it unapplied. Treat a ready flag as a barrier only if its contract includes the required durable effect. Settle dependent updates separately, and fix flaky settlement by strengthening the barrier rather than weakening assertions or extending tolerance. For an object that concurrent callers share, record the history of calls and returns and check that some sequential order of it, consistent with real-time order, satisfies the sequential reference model ([Linearizability](https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf)).
 
 ## Whether a green suite proves anything
 
