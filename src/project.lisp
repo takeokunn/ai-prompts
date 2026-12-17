@@ -256,7 +256,7 @@
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Loop variant"
                 "https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf")
-               ("Maintaining robust protocols"
+               ("RFC 9413"
                 "https://www.rfc-editor.org/rfc/rfc9413")
                ("Optimistic concurrency control"
                 "https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf")
