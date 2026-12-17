@@ -9,7 +9,7 @@ Restate intended behavior from request, commits, and history (examining conflict
 
 ## Lenses
 
-Load only touched lens references: [correctness](references/correctness.md), [security](references/security.md), [performance](references/performance.md), [tests](references/tests.md), [docs](references/docs.md), [infrastructure](references/infra.md), and [design](references/design.md); isolate lenses and report applied and excluded scope ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)).
+Load only touched lens references: [correctness](references/correctness.md), [security](references/security.md), [performance](references/performance.md), [tests](references/tests.md), [docs](references/docs.md), [infrastructure](references/infra.md), [design](references/design.md), and [ui](references/ui.md); isolate lenses and report applied and excluded scope ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)).
 
 ## Proof tiers
 

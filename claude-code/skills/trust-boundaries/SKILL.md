@@ -9,11 +9,11 @@ Decline capabilities no wrapper can secure. Recognize the full input grammar and
 
 ## Authority: accept evidence, never effects
 
-Make caller-chosen raw effects unrepresentable: derive permissions, limits, and scope from server-owned state rather than caller-supplied targets ([Confused deputy](https://cwe.mitre.org/data/definitions/441.html)). Reject unknown fields, variants, absent, malformed, replayed, wrong-scope, and oversized inputs explicitly ([Maintaining robust protocols](https://www.rfc-editor.org/rfc/rfc9413)), snapshotting typed refusals first.
+Make caller-chosen raw effects unrepresentable: derive permissions, limits, and scope from server-owned state rather than caller-supplied targets ([Confused deputy](https://cwe.mitre.org/data/definitions/441.html)). Reject unknown fields, variants, absent, malformed, replayed, wrong-scope, and oversized inputs explicitly ([RFC 9413](https://www.rfc-editor.org/rfc/rfc9413)), snapshotting typed refusals first.
 
 ## Validation ordering
 
-Reject raw controls, bad escapes, non-ASCII digits, non-finite numbers, and disallowed forms before normalization or decoding, then validate decoded values and output bytes. Reject duplicate keys consistently ([Maintaining robust protocols](https://www.rfc-editor.org/rfc/rfc9413)), verify identity/scope/expiry before consuming single-use credentials, and migrate tightened persisted schemas.
+Reject raw controls, bad escapes, non-ASCII digits, non-finite numbers, and disallowed forms before normalization or decoding, then validate decoded values and output bytes. Reject duplicate keys consistently ([RFC 9413](https://www.rfc-editor.org/rfc/rfc9413)), verify identity/scope/expiry before consuming single-use credentials, and migrate tightened persisted schemas.
 
 ## Resource budgets
 

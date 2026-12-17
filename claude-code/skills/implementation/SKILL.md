@@ -6,7 +6,7 @@ description: "Procedure behind /execute: implement a task, verify it with scenar
 ## Prepare
 
 1. Read any specification from "Specification file" as settled, following its tasks and leaving blocked items undone.
-2. Never read, list, or search other files in the specification's directory: `*.scenarios.md` and `CANARY-` files belong strictly to verification and the user ([Holdout scenarios](https://factory.strongdm.ai/)); stop and report without quoting if opened.
+2. Read no other file in the specification's directory (never list or search it): `*.scenarios.md` and `CANARY-` files belong strictly to verification and the user ([Holdout scenarios](https://factory.strongdm.ai/)); stop and report without quoting if opened.
 3. When an Open Design artifact is cited, inspect its saved `design/` bundle (HTML, CSS, tokens, assets) and screenshot first, falling back to open-design (`get_artifact` or `open-design export`); if unreachable, stop and report the blocker instead of building the UI from prose.
 4. Run `jj status` when existing working-copy edits must be separated.
 5. For pull-request delivery, size and split planned diffs per pull-request's "Size".
@@ -17,14 +17,14 @@ description: "Procedure behind /execute: implement a task, verify it with scenar
 2. Search declarations, comments, and doubles before removing symbols, and trace registration before adding family members ("Tracing registration before concluding absence").
 3. Verify behavior in the form the testing skill's "Choosing the method" selects, including required model checks or proofs. Reproduce cheap defects red-first ("Failing test first") and pin refactors beforehand ("Pinning behavior before a refactor", [Characterization test](https://en.wikipedia.org/wiki/Characterization_test)) unless the user forbids tests. Update public docs.
 4. Separate transition-equivalent structural commits ([Bisimulation](https://en.wikipedia.org/wiki/Bisimulation), [Preparatory refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html)) from behavior-changing commits via explicit-path jj commits, splitting PRs per pull-request's "Commits".
-5. Under an Open Design contract, match layout, hierarchy, colors, type, spacing, borders, components, states, and copy (departing only for spec-listed substitutions or verified stack constraints), then render every state, compare screenshots beside the reference image, check computed styles, and eliminate undocumented diffs. Without Open Design, settle open details, render, and inspect.
+5. When changing a UI, load ui-design. Encode UI states as disjoint sum types ([Make illegal states unrepresentable](https://blog.janestreet.com/effective-ml-revisited/)) and link stateful UI reducers to any TLA+ specification via a [Refinement mapping](https://lamport.azurewebsites.net/pubs/refinement.pdf). Under an Open Design contract, match its layout, hierarchy, colors, typography, spacing, borders, components, states, and copy; depart only for substitutions the specification lists or a target-stack constraint you verify and report, deciding only details left open by both. Without an Open Design artifact, follow the specification and ui-design's "Visual hierarchy and accessibility". In both cases, render every changed screen, width, theme, and state as ui-design's "Rendered verification" requires, compare screenshots beside the reference image (when present), check computed styles and keyboard focus, and fix every undocumented difference or floor violation before finishing.
 
 ## Verify
 
 1. Record predicted and refuting outcomes before deciding probes ([Falsifiability](https://plato.stanford.edu/entries/popper/)), verifying broken premises when observations diverge.
 2. Run task checks then the canonical gate ("Verifiable units"), stopping immediately to fix failing units ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)).
 3. Search helpers and config for fixtures or in-memory adapters ([Adapter pattern](https://en.wikipedia.org/wiki/Adapter_pattern)) when local execution is blocked, reporting remaining gaps.
-4. Dispatch fresh lens verifiers per "delegation" and review's "Reviewer brief" / "Lenses" (passing reference and rendered screenshots for Open Design UIs). Fix findings or refute them independently ("Refutation"), rerunning gates after fixes.
+4. Dispatch fresh lens verifiers per "delegation" and review's "Reviewer brief" / "Lenses" (security for security or data changes; the ui lens for any UI change). Pass rendered captures across viewports, color schemes, and states to the ui lens (plus Open Design reference artifacts and screenshots when cited), and fix findings or refute them independently ("Refutation"), rerunning gates after fixes.
 5. Count criteria met only when observed on built/running artifacts ("Checking a completion claim against the artifact"); derive criteria from the diff first when no spec exists.
 
 ## Run the scenarios
