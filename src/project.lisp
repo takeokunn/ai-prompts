@@ -251,7 +251,7 @@
                ("Idempotence"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2")
                ("Language-theoretic security"
-                "https://langsec.org/papers/langsec-tr.pdf")
+                "https://digitalcommons.dartmouth.edu/cs_tr/335/")
                ("Least common mechanism"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Loop variant"
