@@ -275,7 +275,43 @@
                ("Test double"
                 "https://martinfowler.com/bliki/TestDouble.html")
                ("YAGNI"
-                "https://martinfowler.com/bliki/Yagni.html"))
+                "https://martinfowler.com/bliki/Yagni.html")
+               ("Fitts's law"
+                "https://www.nngroup.com/articles/fitts-law/")
+               ("Help users recognize, diagnose, and recover from errors"
+                "https://www.nngroup.com/articles/ten-usability-heuristics/")
+               ("Hick's law"
+                "https://en.wikipedia.org/wiki/Hick%27s_law")
+               ("Law of proximity"
+                "https://www.nngroup.com/articles/gestalt-proximity/")
+               ("List-detail layout"
+                "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail")
+               ("Nielsen's response-time limits"
+                "https://www.nngroup.com/articles/response-times-3-important-limits/")
+               ("Progressive disclosure"
+                "https://www.nngroup.com/articles/progressive-disclosure/")
+               ("Recognition rather than recall"
+                "https://www.nngroup.com/articles/ten-usability-heuristics/")
+               ("Tesler's law"
+                "https://www.nomodes.com/larry-tesler-consulting/complexity-law")
+               ("User control and freedom"
+                "https://www.nngroup.com/articles/ten-usability-heuristics/")
+               ("Von Restorff effect"
+                "https://en.wikipedia.org/wiki/Von_Restorff_effect")
+               ("WCAG 2.2 SC 1.4.1"
+                "https://www.w3.org/TR/WCAG22/#use-of-color")
+               ("WCAG 2.2 SC 1.4.3"
+                "https://www.w3.org/TR/WCAG22/#contrast-minimum")
+               ("WCAG 2.2 SC 1.4.10"
+                "https://www.w3.org/TR/WCAG22/#reflow")
+               ("WCAG 2.2 SC 1.4.11"
+                "https://www.w3.org/TR/WCAG22/#non-text-contrast")
+               ("WCAG 2.2 SC 2.1.1"
+                "https://www.w3.org/TR/WCAG22/#keyboard")
+               ("WCAG 2.2 SC 2.4.7"
+                "https://www.w3.org/TR/WCAG22/#focus-visible")
+               ("WCAG 2.2 SC 2.5.8"
+                "https://www.w3.org/TR/WCAG22/#target-size-minimum"))
   :unique-sentence-words 8
   :max-sentence-words 45
   :similar-sentence-percent 60
@@ -342,7 +378,18 @@
             (:skill "testing" "state the contract in Lean 4")
             (:skill "testing" "Add no test library, model, or proof tool")
             (:reference "review/tests" "\"Property strength\". Flag a property that section calls an example test, a missing broken variant, a broken variant that also breaks rules other than the one under test, and a named state with no reach count")
-            (:reference "review/tests" "Flag a verification form the testing skill's \"Choosing the method\" does not select"))
+            (:reference "review/tests" "Flag a verification form the testing skill's \"Choosing the method\" does not select")
+            (:skill "ui-design" "compare two or three structurally distinct candidates")
+            (:skill "ui-design" "tighter internal spacing than external spacing")
+            (:skill "ui-design" "inspect desktop (1440×900) and narrow (390×844) viewports")
+            (:reference "review/ui" "Withhold author rationale and prior review findings")
+            (:reference "review/ui" "pointer targets under 24 by 24 CSS pixels")
+            (:skill "specification" "load the ui-design skill first")
+            (:skill "implementation" "the ui lens for any UI change")
+            (:command "qa" "| ui | A web, TUI, or GUI surface changes |")
+            (:skill "ui-design" "disjoint sum types rather than independent boolean flags")
+            (:skill "ui-design" "model-check its state machine in TLA+ with TLC")
+            (:skill "ui-design" "verify the layout and contrast inequalities with `z3`"))
   :forbid ("ALLOW_RAW_FILE_OP" "Ask the user about every design branch" "or record the gap as an assumption"
            "becomes a recorded assumption" "smallest diff" "syntax is unverified" "git patch-id"
            "git range-diff" "—"

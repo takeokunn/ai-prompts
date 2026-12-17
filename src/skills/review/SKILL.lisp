@@ -9,8 +9,9 @@
     (link (:reference "review/performance") "performance") ", "
     (link (:reference "review/tests") "tests") ", "
     (link (:reference "review/docs") "docs") ", "
-    (link (:reference "review/infra") "infrastructure") ", and "
-    (link (:reference "review/design") "design")
+    (link (:reference "review/infra") "infrastructure") ", "
+    (link (:reference "review/design") "design") ", and "
+    (link (:reference "review/ui") "ui")
     "; isolate lenses and report applied and excluded scope (" (principle "Separation of concerns") ").")
   (section "Proof tiers"
     "1: assertion; 2: `file:line`; 3: reachable failure trace (" (principle "Weakest precondition") "); 4: executed code/test proof; 5: live app reproduction. Critical/important correctness, security, and data findings require tier >=4 (command, actual, expected; read-only reviewers return commands), downgrading report status at most to warning as `Unproven` when lacking proof. Design, consistency, and docs need tier >=2. Prove 1-2 key safety premises (" (principle "Severe testing") ") and record non-defects as `Cleared`.")
