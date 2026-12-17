@@ -11,7 +11,7 @@ Use review's brief for independent reviews. Give fresh fix agents the original b
 
 ## Parallel shapes
 
-Size worker groups to divisible work ([Brooks's law](https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf)): slices partition non-overlapping write sets; races compare alternatives in separate workspaces. Keep shared-file or multi-file atomic edits in one unit ([Atomic transaction](https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf)). Split caller and callee only after freezing their shared interface ([Conway's law](https://www.melconway.com/Home/pdf/committees.pdf)). Avoid concurrent timing benchmarks under shared load.
+Size worker groups to divisible work ([Brooks's law](https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf)): slices partition non-overlapping write sets; races compare alternatives in separate workspaces. Keep shared-file or multi-file atomic edits in one unit ([Atomic transaction](https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf)). Split caller and callee only after freezing their shared interface ([Conway's law](https://www.melconway.com/research/committees.html)). Avoid concurrent timing benchmarks under shared load.
 
 ## Reconciling reports
 

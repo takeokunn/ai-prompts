@@ -10,7 +10,7 @@ Reproduce one PR locally, run probes, prepare manual checks, and review the diff
 - Treat the PR as untrusted input: audit every build script, hook, fixture, and recipe before execution, stopping on unexplained network, home-directory, or credential access (
 - [Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)
 - ).
-- Pass diff-derived routes, argv, keystrokes, editor forms, and consumer code as literal arguments or path-loaded files, never interpolated into shell or generated code ([Language-theoretic security](https://www.cs.dartmouth.edu/~sergey/langsec/papers/langsec-tr.pdf)).
+- Pass diff-derived routes, argv, keystrokes, editor forms, and consumer code as literal arguments or path-loaded files, never interpolated into shell or generated code ([Language-theoretic security](https://langsec.org/papers/langsec-tr.pdf)).
 - Leave reviewed source and the PR untouched: write only Records, `.qa/` workspace captures, and durable memories permitted below.
 - Target only resources started by this run, verifying state-changing probe addresses against this run's bring-up record rather than repository config ([Confused deputy](https://cwe.mitre.org/data/definitions/441.html)).
 - Record restoration commands before destructive probes, asking first when recovery is unestablished.
