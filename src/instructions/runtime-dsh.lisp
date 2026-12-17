@@ -1,7 +1,7 @@
 (instructions "runtime-dsh"
   :targets ("dsh")
   (section "dsh_runtime_adapter"
-    (ul (item "The zsh note in " (ref :instructions "main" "environment_facts") " covers Claude Code and Codex only: dsh's `bash` tool runs `bash -c`.")
-        (item "The hook override in " (ref :instructions "main" "hard_rules") " (`ALLOW_DESTRUCTIVE_GIT=1`) has no dsh counterpart. A PreToolUse guard still blocks destructive git and jj commands and secret paths for `bash`, `read`, `write` and `edit`; its message arrives as the tool error. Follow " (ref :instructions "main" "hard_rules") " when it blocks a command.")
-        "The `bash` tool call must include its `description` argument; a call without it fails."
-        "A named Claude Code agent role (exploration, review, verification, general-purpose) becomes a `subagent` call whose prompt states the role and its scope, or a check performed yourself. Claude Code's tool names map to dsh's: Agent tool to `subagent` or `subagent_fork`, AskUserQuestion to `ask_user_question`, WebSearch and WebFetch to `web_search` and `web_fetch`, Read, Write and Edit to `read`, `write` and `edit`.")))
+    (ul
+      (item "The zsh rule in " (ref :instructions "main" "environment_facts") " covers Claude Code and Codex only: dsh's `bash` tool runs `bash -c`, and every `bash` call requires its `description` argument (" (principle "Design by Contract") ").")
+      (item "dsh has no `ALLOW_DESTRUCTIVE_GIT=1` override: a `PreToolUse` guard blocks destructive `git`/`jj` commands and secret paths on `bash`, `read`, `write`, and `edit` (" (principle "Complete mediation") "); follow " (ref :instructions "main" "hard_rules") " when blocked.")
+      (item "Dispatch named roles via `subagent` or `subagent_fork` with bounded scope (" (principle "Principle of least privilege") "), mapping `AskUserQuestion` to `ask_user_question`, `WebSearch`/`WebFetch` to `web_search`/`web_fetch`, and `Read`/`Write`/`Edit` to `read`/`write`/`edit`."))))

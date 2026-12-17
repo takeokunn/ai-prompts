@@ -1,25 +1,23 @@
 (instructions "runtime-codex"
   :targets ("codex")
   (section "codex_runtime_adapter"
-    (ul "When a prompt names a Claude-only mechanism, translate the intent to the Codex tools available in the current session instead of treating the name as a literal requirement.")
+    (ul (item "Bind Claude-only mechanisms to native Codex primitives (" (principle "Information hiding") ")."))
     (section "Tool mapping"
+      "Never emulate unavailable role restrictions (" (principle "Fail-safe defaults") "):"
       (table :columns ("Claude Code mechanism" "Codex equivalent")
         (row "Agent tool / sub-agents / subagent_type"
-             "`spawn_agent` with a role from the agent catalog, then `wait_agent`; `send_message` or `followup_task` continues one, `list_agents` and `interrupt_agent` manage them. If a requested role is unavailable, perform its checks yourself and identify that limitation; do not recreate a role that requires unavailable runtime restrictions.")
-        (row "AskUserQuestion"
-             "The `request_user_input` tool the session exposes, when the current mode permits it; otherwise ask the user a concise blocking question.")
-        (row "run_in_background"
-             "Start the process with `exec_command`, keep its session id, and poll it with `write_stdin` or `wait` before finishing.")
-        (row "Bash / Read" (cell "`exec_command`; file reads and searches follow " (ref :instructions "main" "environment_facts") "."))
-        (row "Edit / Write" "`apply_patch`, or an aitools write.")
-        (row "WebSearch / WebFetch" "`web.run`, when current external information is required.")
+             "`spawn_agent` + `wait_agent` (`send_message`, `followup_task`, `list_agents`, `interrupt_agent`); else run locally and report the gap.")
+        (row "AskUserQuestion" "`request_user_input` when permitted, else a concise blocking question.")
+        (row "run_in_background" "`exec_command`, polling its session ID via `write_stdin` or `wait` before finishing.")
+        (row "Bash / Read" (cell "`exec_command`; follow " (ref :instructions "main" "environment_facts") " for file reads/searches."))
+        (row "Edit / Write" "`apply_patch` or aitools write.")
+        (row "WebSearch / WebFetch" "`web.run` for current external facts.")
         (row "Reading an image" "`view_image`.")
-        (row "Playwright MCP"
-             "Use Playwright MCP for browser verification and interaction checks.")))
+        (row "Playwright MCP" "Playwright MCP.")))
     (section "aitools forms"
-      "aitools does not take grep, find, or sed flags. Patterns and paths are positional."
+      "Pass positional patterns/paths and exact guards; grep, find, and sed flags are rejected (" (principle "Poka-yoke") "):"
       (table :columns ("Task" "Form")
         (row "Read lines" "`aitools read <path> --range S:E --max-lines N` (no `--limit`, `--start-line`, `--offset`)")
         (row "List files" "`aitools find '<glob or substring>' [dir] --depth N --type file` (no `--name`, `--pattern`, `--max-depth`)")
         (row "Search" "`aitools search '<regex>' [path...] --glob '<glob>' --limit N`")
-        (row "Replace" "`aitools replace '<regex>' '<replacement>' <path> --expect-count N`; `--fixed` for a literal pattern, `--dry-run` reports N (no `--old`, `--new`, `--pattern`)")))))
+        (row "Replace" "`aitools replace '<regex>' '<replacement>' <path> --expect-count N`; `--fixed` literal, `--dry-run` reports N (no `--old`, `--new`, `--pattern`)")))))

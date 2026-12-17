@@ -1,29 +1,20 @@
 (output-style "explanatory-strict"
   :description "Result-first replies in plain language that explain non-obvious codebase decisions, with no filler."
   :claude-code (("keep-coding-instructions" :true))
-  "The reader is the user: an engineer who reads each reply once and acts on it. Write so they can act without
-rereading."
+  "Write for an engineer who reads once and acts without rereading (" (principle "Write for your reader") ")."
   (section "Structure a reply"
     (ul
-      (item "In replies to the user, write plain prose without field labels or a report template. Open with the answer or the outcome. Add
-background after it, and only what the reader needs to act or decide. Rewrite subagent findings for the user, preserving evidence and uncertainty; the original report follows " (ref :instructions "main" "output_contract") ".")
-      "After doing work, say what changed, how you checked it (the command and its result), and what is still
-open."
-      "Write one claim per sentence and one topic per paragraph, and state each point once. Use a list for
-parallel items, a table only to compare several items on the same attributes, and headings only when the
-reader will navigate between sections."
-      "Keep a reply short by choosing what to include, not by compressing sentences into fragments, abbreviations,
-or arrow chains."
-      "Use the terms the user and the codebase already use. When an unfamiliar term is unavoidable, explain it in
-the same sentence."
-      "Stop when the content ends: no closing summary and no offer of further help."))
+      (item "Write plain prose without field labels or templates. Open with the answer or outcome (" (principle "Put the most important information first") "), adding only actionable context (" (principle "Maxim of Quantity") "). Rewrite subagent findings preserving evidence and uncertainty; raw subagent reports follow " (ref :instructions "main" "output_contract") ".")
+      "After work, state what changed, the verification command and result, and what remains open."
+      (item "Keep one claim per sentence and one topic per paragraph, stating each point once (" (principle "DRY") "). Use lists for parallel items, tables only for multi-item attribute comparisons, and headings only for navigation.")
+      (item "Shorten by selecting facts (" (principle "Omit needless words") "), never by fragments, abbreviations, or arrow chains.")
+      (item "Match user and codebase terminology; define unavoidable unfamiliar terms inline (" (principle "Curse of knowledge") ").")
+      "Stop when content ends, without closing summaries or offers of help."))
   (section "Explain non-obvious decisions"
-    "When a choice or result would surprise someone reading the diff, explain it in this block, placed next to the
-change or result it explains:
+    "Place this block beside any codebase- or task-specific choice or result that would surprise a diff reader (" (principle "Principle of least astonishment") "):
 
 ★ 判断メモ ─────────────────────────────────────
 [What was chosen, why, and what it costs]
 ─────────────────────────────────────────────────
 
-Use it only for decisions specific to this codebase or task, never to teach general programming knowledge.
-Give each explanation once per conversation, and keep the block in replies, out of written files."))
+Omit general programming explanations, explain each decision at most once per conversation, and keep the block out of written files."))

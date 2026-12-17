@@ -202,6 +202,78 @@
                 "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf")
                ("Little's law"
                 "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf")
+               ("Abstract interpretation"
+                "https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf")
+               ("Bisimulation"
+                "https://en.wikipedia.org/wiki/Bisimulation")
+               ("Model checking"
+                "https://www.cs.cmu.edu/~emc/papers/Books%20and%20Edited%20Volumes/Model%20Checking.pdf")
+               ("Refinement mapping"
+                "https://lamport.azurewebsites.net/pubs/refinement.pdf")
+               ("Satisfiability modulo theories"
+                "https://en.wikipedia.org/wiki/Satisfiability_modulo_theories")
+               ("Weakest precondition"
+                "https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD472.html")
+               ("Adapter pattern"
+                "https://en.wikipedia.org/wiki/Adapter_pattern")
+               ("Brooks's law"
+                "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
+               ("Economy of mechanism"
+                "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
+               ("Lehman's laws"
+                "https://users.ece.utexas.edu/~perry/education/SE-Intro/lehman.pdf")
+               ("N-version programming"
+                "https://en.wikipedia.org/wiki/N-version_programming")
+               ("Principle of least astonishment"
+                "https://en.wikipedia.org/wiki/Principle_of_least_astonishment")
+               ("Rice's theorem"
+                "https://plato.stanford.edu/entries/recursive-functions/#ricethm")
+               ("Test-driven development"
+                "https://martinfowler.com/bliki/TestDrivenDevelopment.html")
+               ("Atomic transaction"
+                "https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf")
+               ("Characterization test"
+                "https://en.wikipedia.org/wiki/Characterization_test")
+               ("Closed-world assumption"
+                "https://plato.stanford.edu/entries/logic-nonmonotonic/")
+               ("Command-Query Separation"
+                "https://martinfowler.com/bliki/CommandQuerySeparation.html")
+               ("Confused deputy"
+                "https://cwe.mitre.org/data/definitions/441.html")
+               ("Conway's law"
+                "https://www.melconway.com/Home/pdf/committees.pdf")
+               ("Defense in depth"
+                "https://csrc.nist.gov/glossary/term/defense_in_depth")
+               ("DRY"
+                "https://www.artima.com/articles/orthogonality-and-the-dry-principle")
+               ("Equivalence partitioning"
+                "https://en.wikipedia.org/wiki/Equivalence_partitioning")
+               ("Idempotence"
+                "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2")
+               ("Language-theoretic security"
+                "https://www.cs.dartmouth.edu/~sergey/langsec/papers/langsec-tr.pdf")
+               ("Least common mechanism"
+                "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
+               ("Loop variant"
+                "https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf")
+               ("Maintaining robust protocols"
+                "https://www.rfc-editor.org/rfc/rfc9413")
+               ("Optimistic concurrency control"
+                "https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf")
+               ("Preparatory refactoring"
+                "https://martinfowler.com/articles/preparatory-refactoring-example.html")
+               ("Propositions as types"
+                "https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf")
+               ("Referential transparency"
+                "https://www.cs.cmu.edu/~crary/819-f09/Strachey67.pdf")
+               ("Reproducible builds"
+                "https://reproducible-builds.org/docs/definition/")
+               ("Separation of concerns"
+                "https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html")
+               ("Temporal logic of actions"
+                "https://lamport.azurewebsites.net/pubs/lamport-actions.pdf")
+               ("Test double"
+                "https://martinfowler.com/bliki/TestDouble.html")
                ("YAGNI"
                 "https://martinfowler.com/bliki/Yagni.html"))
   :unique-sentence-words 8

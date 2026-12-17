@@ -1,26 +1,26 @@
 (skill "technical-writing"
   :description "Use when writing or auditing docs, READMEs, articles, reports, or PR and issue bodies in English or Japanese, and for a cold read of finished prose."
   (section "Choosing the document type"
-    "Choose the " (principle "Diátaxis") " form for the reader: a tutorial teaches by doing, a how-to solves a task, a reference describes an interface, and an explanation develops understanding. A README directs readers to purpose, setup, usage, and further documentation. Adapt the depth and sections to the audience.")
+    "Select the " (principle "Diátaxis") " form matching the reader (tutorial, how-to, reference, explanation; READMEs route to purpose, setup, usage, and docs).")
   (section "Before writing"
-    "Write three sentences before drafting: who reads the document (" (principle "Write for your reader") "), what that reader does afterwards, and the one point the document makes. Open the document with that point and place reasons and detail after it (" (principle "Put the most important information first") "). If the reader or the action cannot be stated, ask the user instead of writing for everyone.")
+    "State beforehand who reads (" (principle "Write for your reader") "), their next action, and the single main point (asking if unclear); lead with that point (" (principle "Put the most important information first") ").")
   (section "Principles for English and Japanese"
     (ul
-      (item "Do not rely on context the reader lacks, such as the conversation, the session, or labels invented during the work (" (principle "Curse of knowledge") "). Explain a symbol or abbreviation where it first appears, write a file as its path, and name the thing instead of writing \"the earlier one\".")
-      (item "Write every fact the reader needs to act and nothing else (" (principle "Maxim of Quantity") "). Padding such as previews and repetition, and clipping such as fragments and omitted premises, both depart from this standard, so correcting one must not produce the other.")
-      (item "State as settled only what was checked, and say what was not checked (" (principle "Maxim of Quality") "). A claim with its evidence needs no intensifier.")
-      (item "Avoid ambiguity and obscurity, and keep to the order the reader needs (" (principle "Maxim of Manner") "). A sentence with two readings sends the reader back to the writer.")
-      (item "Cut a word or sentence when the reader loses nothing by its absence, and let every remaining word do work (" (principle "Omit needless words") "). The source asks for no short sentences, only for words that tell, so do not cut a sentence into fragments.")
-      (item "Replace an evaluation with a measured value, an event, or the name of a mechanism (" (principle "Use definite, specific, concrete language") "). Verify facts from outside the repository with the investigation skill, " (ref :skill "investigation" "Checking external claims") ".")
-      (item "Avoid familiar figures of speech, long words, the passive voice, and jargon, but break any of these rules before writing something awkward (" (principle "Orwell's rules") "). When two principles disagree, the sentence a reader finds natural wins."))
-    "Verify runnable examples, and mark illustrative fragments as such.")
+      (item "Assume zero session context: define abbreviations on first use, write full file paths, and name referents explicitly (" (principle "Curse of knowledge") ").")
+      (item "Include every actionable fact and nothing else, avoiding both padding and premise-dropping fragments (" (principle "Maxim of Quantity") ").")
+      (item "Separate verified facts from unchecked gaps without intensifiers (" (principle "Maxim of Quality") ").")
+      (item "Order facts for the reader without ambiguity (" (principle "Maxim of Manner") ").")
+      (item "Cut words and sentences whose removal loses nothing without clipping into fragments (" (principle "Omit needless words") ").")
+      (item "Replace evaluations with measurements, events, or mechanisms (" (principle "Use definite, specific, concrete language") "), verifying external claims via investigation's " (ref :skill "investigation" "Checking external claims") ".")
+      (item "Prefer plain words and active voice, breaking stylistic rules before writing awkward prose (" (principle "Orwell's rules") ")."))
+    "Verify runnable examples and label illustrative snippets.")
   (section "Writing English"
-    "Use the active voice, a plain word where a plain word exists, and no em dash; an en dash marks a range or a compound name. These are the user's preference except where the principle above states them."
+    "Use active voice, plain words (" (principle "Orwell's rules") "), en dashes for ranges/compounds, and no em dashes (user preference where not covered above)."
     (ul
-      (item "Evaluation: \"The retry logic is now significantly more robust.\" Corrected: \"The retry loop stops after three failures and reports the last error.\"")
-      (item "Missing context: \"As discussed, the T-11 fix is applied.\" Corrected: \"`src/cache.lisp` now keys entries by commit hash, because the old key returned stale entries after a branch switch.\"")))
+      "Evaluation: \"The retry logic is now significantly more robust.\" Corrected: \"The retry loop stops after three failures and reports the last error.\""
+      "Missing context: \"As discussed, the T-11 fix is applied.\" Corrected: \"`src/cache.lisp` now keys entries by commit hash, preventing stale reads after branch switches.\""))
   (section "Writing Japanese"
-    "Follow " (principle "公用文作成の考え方") ", item by item. Keep one style, plain or polite, throughout a document, and use each symbol for one purpose. Do not end a sentence or heading with a fullwidth colon; this is the user's preference and the guidance does not state it. Apply the yomiyasu skill only when the user names it."
+    "Follow " (principle "公用文作成の考え方") " in a single style (plain or polite), omitting trailing fullwidth colons on headings/sentences (user preference) and running yomiyasu only when named:"
     (ul
       "一文は短くし、一文に論点を一つだけ入れる。英語の構文を写して関係節をつなげない。"
       "主語を省いたまま述語を遠くに置かない。係る語と受ける語は近くに置く。"
@@ -30,35 +30,19 @@
       "「X ではなく Y だ」の型や、締めの一文を入れない。")
     "Evaluation: 「キャッシュまわりの処理を大幅に堅牢化しました。」 Corrected: 「キャッシュのキーを commit のハッシュにした。古いキーでは、ブランチを切り替えた後に古いエントリが返っていた。」")
   (section "Deciding length"
-    "Length follows the reader's action. Ask of each sentence whether the reader can already get it from something they will see, such as the title, the diff, a heading, or CI, and drop it when so. Add a sentence only when the reader cannot act without it or would have to ask the writer. A short text that omits a premise and a long text that repeats one both fail this test.")
+    "Drop every sentence the reader already sees in title, diff, heading, or CI (" (principle "DRY") "), adding sentences only when required to act without asking.")
   (section "Terminology"
-    "Use one term per concept and one concept per term, and replace a wrong term with the name of the thing itself, not with a more abstract word. Names the user gave or the project defines stand as given. When unsure whether a term is right, check maintained human-written documents in the field, such as official translations and widely used open source documentation; AI-generated text and other documents in the same repository do not show that a term is right. Quote a UI string exactly as the screen shows it, and tell the user about an error in it instead of correcting the quote. When the user flags a word or phrase, search the whole document for the same pattern and judge each instance in its sentence; do not apply a replacement table.")
+    "Keep a strict bijection between terms and concepts (" (principle "Principle of least astonishment") "), preserving user/project terms, checking maintained human domain sources rather than AI text, quoting UI strings verbatim (reporting UI typos separately), and judging flagged patterns in context rather than bulk replace.")
   (section "Articles and long form"
-    "Choose the audience, question, and conclusion before drafting. Organize around reader decisions and connect evidence to claims. Keep each part of a series usable on its own and link its dependencies.")
+    "Fix audience, question, and conclusion upfront (" (principle "Put the most important information first") "), structure around reader decisions, and keep series parts self-contained.")
   (section "Diagrams"
-    "Mark changes with `rect rgba(255, 210, 90, 0.25)` in sequence diagrams and `classDef changed` in flowcharts, with one legend. Write line breaks as `<br/>` and keep `;` and `#` out of messages. Follow each diagram with one to three sentences on what it omits or may mislead. Check the report with `qa-mermaid-check <report>`, correct all NG blocks, and state the count of blocks checked.")
+    "Highlight edits via `rect rgba(255, 210, 90, 0.25)` (sequence) or `classDef changed` (flowchart) with one legend, `<br/>` breaks, and no `;` or `#` in messages. Note omissions in 1-3 sentences (" (principle "Maxim of Quality") "), pass `qa-mermaid-check <report>`, and report checked block counts.")
   (section "Checking docs against the code"
-    "Trace each implementation claim to a reachable entry point and verify the named mechanism. Search for features described as unimplemented too. Classify claims as " (labels "prose-claim classes") ", and cite evidence. Pair retired names with similar names that remain current. When reversing a documented constraint, explain at the change site why the earlier rationale no longer applies if readers need that context.")
+    "Trace claims (including `unimplemented` ones; " (principle "Closed-world assumption") ") to reachable entrypoints, classify as " (labels "prose-claim classes") " with evidence, pair retired and current names, and explain reversed constraints inline.")
   (section "Cold read"
-    "Run once at task completion when reader-facing prose was written or revised, including docs and PR bodies.
-A reader without the writer's context can test the text against three conditions."
-    (ul
-      "The purpose and the reader's action match what the writer intended."
-      "No place requires asking the writer, such as a private ID, an unexplained abbreviation, a reference by file name alone, or a phrase like \"the earlier one\"."
-      "No sentence can be deleted without loss.")
+    "Test finished reader-facing prose once without author context (" (principle "Curse of knowledge") ") against three conditions: (1) purpose and reader action match intent; (2) nothing requires asking the author; (3) no sentence is removable without loss."
     (ol
-      "Collect each artifact; put a non-file artifact in a separate scratch file. For docs and code comments give
-the reviewer the working copy. For a PR body give the body and its diff. Supply the real audience's context,
-without the conversation or author rationale."
-      "Ask a fresh context-free reviewer to state each artifact's purpose and reader action, list every place that would require asking the writer, and
-identify sentences whose deletion loses nothing for that audience. The artifact passes when the stated purpose and action match the writer's intent and both lists are empty. Require file and line citations, and
-prohibit file, version-control, and external writes and secrets in the report. If an independent reviewer is
-unavailable, perform a separate reader pass and report that limitation."
-      "Apply the report once. Keep a proposed cut only if it would remove a reader decision, prerequisite, or
-warning, and name that loss. Anchor each confusion to a fact the reader can see. Add prose only for a
-reported confusion or information unavailable elsewhere. Rewrite from the survivors if most is cut."
-      "For a procedure, tutorial, or setup guide supplied or trusted by the user, also have a fresh reader follow
-the steps in scratch space and report failures and missing prerequisites. Inspect commands first; report
-remote execution, credential or elevated access, version-control writes, and writes outside scratch as not
-run. A load-bearing document may have a second reader in the same pass for a different audience or evidence
-base. Judge each cut by information lost, not reviewer count.")))
+      "Pass artifacts (plus working copy for docs or diff for PRs) and audience context to a fresh read-only reviewer without conversation rationale (or run a separate reader pass and note the limitation)."
+      "Have the reviewer state purpose/action and cite `file:line` questions and lossless cuts; pass requires matching purpose/action and both lists empty."
+      "Apply the report once: reject a proposed cut only when cutting that sentence would drop a reader decision, prerequisite, or warning, and anchor confusions to visible facts."
+      "For trusted procedures/tutorials, have a fresh reader execute safe scratch steps, reporting skipped privileged/VCS/external commands.")))

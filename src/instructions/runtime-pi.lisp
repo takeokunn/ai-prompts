@@ -1,17 +1,13 @@
 (instructions "runtime-pi"
   :targets ("pi")
   (section "pi_runtime_adapter"
-    (ul "Translate a prompt's Claude-only mechanisms to the tools this session exposes, following their intent rather than treating their names as literal requirements."
-        (item "pi runs no hooks: the guardrail hook that " (ref :instructions "main" "hard_rules") " mentions does not run here, so nothing blocks a forbidden command for you. Apply " (ref :instructions "main" "hard_rules") " yourself before every command."))
+    (ul (item "pi runs without guard hooks or subagent isolation (" (principle "Economy of mechanism") ")."))
     (section "Tool mapping"
+      "Report unrun independent or external checks explicitly (" (principle "Maxim of Quality") "):"
       (table :columns ("Claude Code mechanism" "pi equivalent")
-        (row "Agent tool / sub-agents / subagent_type"
-             "None. Do the work yourself and state which independent review or verification did not run.")
-        (row "AskUserQuestion" "Ask the user a concise blocking question in the reply and stop.")
-        (row "Skill tool"
-             "`read` the skill's SKILL.md from the skills list in the system prompt; the user forces one with `/skill:<name>`.")
-        (row "Bash / run_in_background"
-             "`bash`. Start a long process detached, record its pid and log path, and check them before finishing.")
-        (row "Read / Edit / Write" "`read`, `edit`, `write`, or an aitools command through `bash`.")
-        (row "WebSearch / WebFetch, Playwright MCP, gbrain MCP"
-             "Unavailable. Say which lookup or check could not run; return memory candidates instead of writing memory.")))))
+        (row "Agent tool / sub-agents / subagent_type" "None; run locally and report unrun independent reviews.")
+        (row "AskUserQuestion" "Ask a concise blocking question in the reply and stop.")
+        (row "Skill tool" "`read` SKILL.md from the system prompt list (`/skill:<name>` forces one).")
+        (row "Bash / run_in_background" "`bash`; detach long jobs, record PID/log, and check before finishing.")
+        (row "Read / Edit / Write" "`read`, `edit`, `write`, or aitools via `bash`.")
+        (row "WebSearch / WebFetch, Playwright MCP, gbrain MCP" "Unavailable; report gaps and return memory candidates.")))))

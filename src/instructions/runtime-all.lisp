@@ -1,4 +1,4 @@
 (instructions "runtime-all"
   :targets ("codex" "pi" "dsh" "antigravity")
   (section "runtime_adapter"
-    "The other sections and the skills were written for Claude Code. Apply them with this runtime's tools, as the next section maps them. If the user's instructions conflict with a skill's instructions, follow the user's instructions."))
+    "Map Claude Code mechanisms through the next section's runtime equivalents by intent (" (principle "Adapter pattern") "), enforcing " (ref :instructions "main" "hard_rules") " yourself whenever a runtime lacks guard hooks (" (principle "Complete mediation") "). User instructions override conflicting skill rules."))
