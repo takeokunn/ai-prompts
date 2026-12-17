@@ -241,7 +241,7 @@
                ("Confused deputy"
                 "https://cwe.mitre.org/data/definitions/441.html")
                ("Conway's law"
-                "https://www.melconway.com/Home/pdf/committees.pdf")
+                "https://www.melconway.com/research/committees.html")
                ("Defense in depth"
                 "https://csrc.nist.gov/glossary/term/defense_in_depth")
                ("DRY"
@@ -251,7 +251,7 @@
                ("Idempotence"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2")
                ("Language-theoretic security"
-                "https://www.cs.dartmouth.edu/~sergey/langsec/papers/langsec-tr.pdf")
+                "https://langsec.org/papers/langsec-tr.pdf")
                ("Least common mechanism"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Loop variant"
