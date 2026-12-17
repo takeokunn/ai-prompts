@@ -1,16 +1,8 @@
 # ai-prompts
 
-[prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources, in
-[its source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/), for the instructions,
-skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. `main` holds only the sources; CI
-pushes the generated Markdown to the `generated` branch, which
-[nixos-configuration](https://github.com/takeokunn/nixos-configuration) reads as the flake input `ai-prompts`.
+[prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources for the instructions, skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. See the [source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/). CI publishes generated Markdown to the `generated` branch, which [nixos-configuration](https://github.com/takeokunn/nixos-configuration) reads as the `ai-prompts` flake input.
 
-`src/project.lisp` declares one target per agent, each written to its own directory (`claude-code/`, `codex/`,
-`pi/`, `dsh/`, `antigravity/`). dsh's `skills/` is not installed: dsh reads `claude-code/skills/`. `facts.json` holds values from
-`src/project.lisp` that nixos-configuration also reads. A source's `:targets` limits which agents get it. Each
-`AGENTS.md` joins `src/instructions/main.lisp`, the instruction sources for that target in path order, and the
-output style; text shared by Codex, pi, dsh, and Antigravity goes once in `src/instructions/runtime-all.lisp`.
+`src/project.lisp` defines each agent target and the values in `facts.json`. Each target has its own directory; dsh reads `claude-code/skills/`. A source’s `:targets` selects its agents. Each `AGENTS.md` combines `src/instructions/main.lisp`, target instruction sources in path order, and the output style. `src/instructions/runtime-all.lisp` holds instructions shared by Codex, pi, dsh, and Antigravity.
 
 ## Changing a prompt
 
@@ -32,14 +24,7 @@ only, and prints neither the values nor the file's contents. It exits 1 when the
 is looser than 600, or when the file is not `KEY=value` lines. `evals/eval-prompts-env.sh --run COMMAND...` loads the
 same file and runs COMMAND instead, for a paid command other than `eval-prompts`.
 
-With `--against`, the groups run base, head, base, one invocation per case. `run.py` prints a 95% bootstrap interval
-(fixed seed) of head minus the pooled base runs for each case, and for each `--group NAME=CASE,CASE` that pools
-the runs of several cases: `adopt` when the lower bound exceeds 0, `revert` when the upper bound is below 0, and
-`non-inferior` when `--delta` is given and the lower bound exceeds `-delta`; anything else is `inconclusive`. With
-`--delta`, every point also carries a `non-inferior` field that is true whenever the lower bound exceeds `-delta`, so an
-`adopt` point is non-inferior too; a gate that asks for non-inferior reads that field. It
-first checks that the interval of base A minus base B contains 0, and reports `unmeasurable` and exits 1 when it
-does not. Each invocation grants `Bash`, `Write`, and `Edit` only to a case whose `allowed_tools` lists it.
+With `--against`, the eval runs base, head, base and reports fixed-seed 95% bootstrap intervals of head minus pooled base for each case and `--group NAME=CASE,CASE`. It reports `adopt` when the lower bound exceeds 0, `revert` when the upper bound is below 0, and `non-inferior` when `--delta` is set and the lower bound exceeds `-delta`; otherwise the result is `inconclusive`. The `non-inferior` field is also true for an `adopt` result when its bound exceeds `-delta`. If the base A minus base B interval excludes 0, the eval reports `unmeasurable` and exits 1. Bash, Write, and Edit are granted only when a case lists them in `allowed_tools`.
 
 The diagnose, speedup, and regression cases use Bash and do not run on the maintainer's machine now: the eval's Bash
 sandbox rejects a symbolic link in the GnuPG credential store. Their `max_turns` and `timeout_seconds` limits are
@@ -51,35 +36,17 @@ ceiling, stop it and report; raising the ceiling needs the operator's approval a
 has an `error`, is aborted, has no score, or is missing, and prints `<case> <arm> <n>: error=<error>` for each run,
 so read the errors before comparing scores.
 
-`nix flake check` runs four checks. `generate` runs every check in prompt-generator's
-[checks reference](https://nerima-lisp.github.io/prompt-generator/reference/checks/); the rules, phrase lists,
-and sentence limits are in `src/project.lisp`, and `src/instructions/main.lisp` sets its own byte and line limits.
-Name another section with `(ref :skill "testing" "Choosing the method")`, not in quotes, so renaming it fails the
-build.
+`nix flake check` runs four checks:
 
-`mutants` seeds one defect at a time and fails when a defect passes the check meant for it, or when the sources
-give a class of defect nowhere to go; the classes are in the
-[command line reference](https://nerima-lisp.github.io/prompt-generator/reference/cli/#mutants).
-Fix the check or the source text the defect slipped through, not the `mutants` check.
+- `generate` runs prompt-generator’s [checks](https://nerima-lisp.github.io/prompt-generator/reference/checks/). Rules are in `src/project.lisp`; `src/instructions/main.lisp` sets byte and line limits. Reference sections with `(ref :skill "testing" "Choosing the method")` so renames fail the build.
+- `mutants` seeds defects and fails when checks miss one or a defect class has nowhere to go. See the [mutants reference](https://nerima-lisp.github.io/prompt-generator/reference/cli/#mutants); fix the source or the check that missed the defect.
+- `test_run` tests `evals/run.py`, including mutations of its decision rule.
+- `main-compare` runs unit tests of `evals/main-compare/run.py` without a paid run.
 
-`test_run` runs `evals/test_run.py`, which also seeds one defect at a time into the decision rule of `evals/run.py`
-and fails when the tests let one through.
+The paid `main-compare` runner measures `CLAUDE.md` and the output style in base, head, base order. It accepts `--against <revision>`, `--prompts <dir of name/{prompt,purpose,action}.md>`, `--runs`, and `--max-cost-usd`. It runs `claude -p` in a temporary home containing only the generated instructions and output style. An uninstructed judge assesses three cold-read conditions; the runner uses the same decision rule as `eval-prompts`.
 
-`main-compare` runs the unit tests of `evals/main-compare/run.py`, which measures `CLAUDE.md` and the output style
-that `eval-prompts` does not load. It takes `--against <revision>`, `--prompts <dir of name/{prompt,purpose,action}.md>`,
-`--runs`, and `--max-cost-usd`, and runs `claude -p` in a temporary home that holds only the generated `CLAUDE.md`
-and output style, in the order base, head, base. A judge with no instructions answers the three cold-read conditions
-for each output, and `run.py` reports the verdict per condition by the same rule as `eval-prompts`. Each run incurs
-charges.
-
-The `nix flake check` sandbox has no network, so the `links` CI job checks the URLs in `claude-code/` with
-`nix run .#check-links`. A dead link fails that job but does not block publishing.
-
-nixos-configuration also checks that the GitHub owners in each instruction file match the owners its guards trust,
-and that the skills it installs from `claude-code/skills/` match each target's copy.
+The flake sandbox has no network, so CI checks `claude-code/` URLs with `nix run .#check-links`. Link failures do not block publishing. nixos-configuration checks trusted GitHub owners and installed skills against each target’s copy.
 
 ## Deploying a change
 
-CI publishes `generated` after the checks pass on `main`. nixos-configuration's daily `update` workflow
-(02:00 JST) updates the flake inputs and commits the lockfile only when its `nix flake check` passes. A machine
-gets the change at its next switch.
+CI publishes `generated` after the main checks pass. The daily nixos-configuration `update` workflow (02:00 JST) commits updated inputs only if its `nix flake check` passes. Machines receive changes at the next switch.
