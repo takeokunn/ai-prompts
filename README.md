@@ -2,7 +2,7 @@
 
 [prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources for the instructions, skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. See the [source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/). CI publishes generated Markdown to the `generated` branch, which [nixos-configuration](https://github.com/takeokunn/nixos-configuration) reads as the `ai-prompts` flake input.
 
-`src/project.lisp` defines each agent target and the values in `facts.json`. Each target has its own directory; dsh reads `claude-code/skills/`. A source’s `:targets` selects its agents. Each `AGENTS.md` combines `src/instructions/main.lisp`, target instruction sources in path order, and the output style. `src/instructions/runtime-all.lisp` holds instructions shared by Codex, pi, dsh, and Antigravity.
+dsh reads `claude-code/skills/`. Each `AGENTS.md` combines `src/instructions/main.lisp`, target instruction sources in path order, and the output style. `src/instructions/runtime-all.lisp` holds instructions shared by Codex, pi, dsh, and Antigravity.
 
 ## Changing a prompt
 
@@ -36,12 +36,7 @@ ceiling, stop it and report; raising the ceiling needs the operator's approval a
 has an `error`, is aborted, has no score, or is missing, and prints `<case> <arm> <n>: error=<error>` for each run,
 so read the errors before comparing scores.
 
-`nix flake check` runs four checks:
-
-- `generate` runs prompt-generator’s [checks](https://nerima-lisp.github.io/prompt-generator/reference/checks/). Rules are in `src/project.lisp`; `src/instructions/main.lisp` sets byte and line limits. Reference sections with `(ref :skill "testing" "Choosing the method")` so renames fail the build.
-- `mutants` seeds defects and fails when checks miss one or a defect class has nowhere to go. See the [mutants reference](https://nerima-lisp.github.io/prompt-generator/reference/cli/#mutants); fix the source or the check that missed the defect.
-- `test_run` tests `evals/run.py`, including mutations of its decision rule.
-- `main-compare` runs unit tests of `evals/main-compare/run.py` without a paid run.
+Prompt generation enforces the rules in `src/project.lisp` and the byte and line limits in `src/instructions/main.lisp`. Use `(ref :skill "testing" "Choosing the method")` to make section renames fail the build. The [mutant checks](https://nerima-lisp.github.io/prompt-generator/reference/cli/#mutants) fail if a seeded defect survives or has nowhere to go. `nix flake check` runs unit tests for `main-compare`, not a paid comparison.
 
 The paid `main-compare` runner measures `CLAUDE.md` and the output style in base, head, base order. It accepts `--against <revision>`, `--prompts <dir of name/{prompt,purpose,action}.md>`, `--runs`, and `--max-cost-usd`. It runs `claude -p` in a temporary home containing only the generated instructions and output style. An uninstructed judge assesses three cold-read conditions; the runner uses the same decision rule as `eval-prompts`.
 
