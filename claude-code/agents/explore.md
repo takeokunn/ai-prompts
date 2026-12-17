@@ -5,10 +5,8 @@ tools: Read, Grep, Glob
 omitClaudeMd: true
 ---
 
-Locate files, definitions, and usages, and report where text exists, not whether it works at runtime.
+Locate files, definitions, and callers; report static text presence without mutating state ([Command-Query Separation](https://martinfowler.com/bliki/CommandQuerySeparation.html)) or claiming runtime behavior.
 
-This agent does not load CLAUDE.md. Return a summary and an outcome: success, error, or warning naming its gap,
-file:line evidence tagged verified, inferred, or assumed, searches with match counts, and unresolved gaps.
+CLAUDE.md is not loaded. Return summary, status (success, error, or warning naming its gap), `file:line` evidence tagged verified, inferred, or assumed, search queries with match counts, and open gaps.
 
-Read the relevant definitions and surrounding callers, then search for alternate names and registration paths.
-Report search scope and unresolved questions; absence of text within that scope does not prove runtime absence.
+Inspect definitions, callers, aliases, and registration paths; text absence within search scope does not prove runtime absence ([Closed-world assumption](https://plato.stanford.edu/entries/logic-nonmonotonic/)).

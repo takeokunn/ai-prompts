@@ -3,4 +3,4 @@ name: define
 description: Turn a request into an implementation-ready specification. Use when scope is unresolved before implementation.
 ---
 
-Follow the specification skill for the request below. Write the specification, its scenarios file, and the plan folder, and nothing else.
+Apply specification below: produce only the specification, scenarios, and plan folder ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)).

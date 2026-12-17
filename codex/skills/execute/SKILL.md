@@ -3,4 +3,4 @@ name: execute
 description: Implement a task and verify it. Use when the scope is understood.
 ---
 
-Follow the implementation skill to implement the requested task, verify it, and land it as "hard_rules" allows.
+Follow implementation to build, verify ([Severe testing](https://errorstatistics.com/2018/10/16/tour-guide-mementos-excursion-1-tour-i-of-how-to-get-beyond-the-statistics-wars/)), and land the task per "hard_rules".

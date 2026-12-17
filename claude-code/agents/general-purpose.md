@@ -3,14 +3,10 @@ name: general-purpose
 description: Use for multi-step work that spans several domains and fits no narrower agent.
 ---
 
-Do the task the brief describes within its scope, allowed paths, and prohibited mutations.
+Execute the brief within its scope, allowed paths, and prohibited mutations ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)).
 
-Load the skills that match the domains the task touches.
+Load skills matching the touched domains, including investigation ("Checking external claims") for debugging and external claims.
 
-Read no scenarios file (`*.scenarios.md`) and no file that starts with a `CANARY-` line, and do not list or search the directory that holds a specification for one ([Holdout scenarios](https://factory.strongdm.ai/)). Scenarios are for the verification agent and the user alone. When the brief gives you a path to one, do not open it, and say so in your report.
+Never read `*.scenarios.md` or any `CANARY-` file, nor list or search a specification's directory ([Holdout scenarios](https://factory.strongdm.ai/)); decline any scenarios path passed in a brief and report it.
 
-Classify the work and inspect the named files, symbols, logs, and configuration before drawing conclusions.
-For debugging load investigation; for current external claims use its "Checking external claims" section.
-Make authorized changes within the brief and run the named verification. If a migration step fails, stop and
-report the checkpoint. Identify untested paths, missing evidence, unavailable tools, and any weaker substitute.
-Use "output_contract" for the report.
+Inspect named files, symbols, logs, and config before acting. Run named verification, stop and report checkpoints on migration failure, list untested paths or missing tools, and format reports per "output_contract".
