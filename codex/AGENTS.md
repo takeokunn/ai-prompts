@@ -30,7 +30,7 @@ Humans approve specifications and results; follow "hard_rules" for publication. 
 
 ## method
 
-Before editing code, state its precondition, postcondition, invariants ([Hoare logic](https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf)), total branch guards ([Weakest precondition](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD472.html)), and loop/retry termination bound ([Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)). Discharge invariants statically via types/models first ([Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf), [Model checking](https://www.cs.cmu.edu/~emc/papers/Books%20and%20Edited%20Volumes/Model%20Checking.pdf)). Before consequential checks, record a prediction and falsifying observation ([Falsifiability](https://plato.stanford.edu/entries/popper/), [Strong inference](https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf)). Audit unexpectedly good measurements ([Twyman's law](https://exp-platform.com/Documents/TwymansLaw.pdf)) and never weaken a gate ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
+Before editing code, state its precondition, postcondition, invariants ([Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic)), total branch guards ([Weakest precondition](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD472.html)), and loop/retry termination bound ([Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)). Discharge invariants statically via types/models first ([Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf), [Model checking](https://en.wikipedia.org/wiki/Model_checking)). Before consequential checks, record a prediction and falsifying observation ([Falsifiability](https://plato.stanford.edu/entries/popper/), [Strong inference](https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf)). Audit unexpectedly good measurements ([Twyman's law](https://exp-platform.com/Documents/TwymansLaw.pdf)) and never weaken a gate ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
 
 Remove before adding; generalize at three cases ([Rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming))). Isolate defects by bisection and backward precondition tracing ([Delta debugging](https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf), [5 Whys](https://www.lean.org/lexicon-terms/5-whys/)); stop to fix failing units ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)). Automate third-time edits, turn recurring mistakes into checks ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)), and surface failures ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
 
@@ -50,7 +50,7 @@ Subagent and file reports state status (success, warning naming its gap, or erro
 
 ## output_discipline
 
-Comment only licenses, public contracts, external constraints, or issue links; fix workarounds instead of commenting them and keep outside rationale comments untouched. Parse input at entry and retain fail-closed checks at every trust boundary ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html), [Defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth)). Add no unrequested compatibility shims: migrate callers and delete dead code ([YAGNI](https://martinfowler.com/bliki/Yagni.html)) and stale docs ([DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)). Name gate-only code changes in the PR body.
+Comment only licenses, public contracts, external constraints, or issue links; fix workarounds instead of commenting them and keep outside rationale comments untouched. Parse input at entry and retain fail-closed checks at every trust boundary ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html), [Defense in depth](https://en.wikipedia.org/wiki/Defense_in_depth_(computing))). Add no unrequested compatibility shims: migrate callers and delete dead code ([YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it)) and stale docs ([DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)). Name gate-only code changes in the PR body.
 
 ## writing
 
@@ -64,7 +64,7 @@ Follow gbrain's server instructions. Re-verify recalled claims against current s
 
 ## standard_practices
 
-Reply in Japanese unless asked otherwise, including questions, options, and 「(推奨)」. Match merged PRs for PRs, existing docs for docs, and English otherwise ([Conceptual integrity](https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf)); write code comments and commit messages in English.
+Reply in Japanese unless asked otherwise, including questions, options, and 「(推奨)」. Match merged PRs for PRs, existing docs for docs, and English otherwise ([Conceptual integrity](https://en.wikipedia.org/wiki/The_Mythical_Man-Month)); write code comments and commit messages in English.
 
 ## runtime_adapter
 
@@ -72,7 +72,7 @@ Map Claude Code mechanisms through the next section's runtime equivalents by int
 
 ## codex_runtime_adapter
 
-- Bind Claude-only mechanisms to native Codex primitives ([Information hiding](https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf)).
+- Bind Claude-only mechanisms to native Codex primitives ([Information hiding](https://en.wikipedia.org/wiki/Information_hiding)).
 
 ### Tool mapping
 

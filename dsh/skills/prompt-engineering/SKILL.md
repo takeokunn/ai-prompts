@@ -5,7 +5,7 @@ description: Use when authoring or revising project instructions, skills, comman
 
 ## Correct: repeated mistakes into checks
 
-Discharge recurring mistakes at the strongest formal layer: sound types/schemas ([Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf)), lint, tests, then docs ([Defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth)). Prove the check fails on a historical defect and passes on the fix.
+Discharge recurring mistakes at the strongest formal layer: sound types/schemas ([Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf)), lint, tests, then docs ([Defense in depth](https://en.wikipedia.org/wiki/Defense_in_depth_(computing))). Prove the check fails on a historical defect and passes on the fix.
 
 ## Reflect: session lessons into candidates
 

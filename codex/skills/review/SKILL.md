@@ -41,7 +41,7 @@ Follow "output_discipline" ([DRY](https://www.artima.com/articles/orthogonality-
 
 ## Code tells
 
-Flag unreachable guards, catch-and-rethrow, single-case abstractions ([YAGNI](https://martinfowler.com/bliki/Yagni.html)), signature-restating docstrings, placeholders, unproved casts, and dead shims after tracing callers and test seams. Preserve fail-closed boundary checks ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)) and untouched rationale comments ("Comment review").
+Flag unreachable guards, catch-and-rethrow, single-case abstractions ([YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it)), signature-restating docstrings, placeholders, unproved casts, and dead shims after tracing callers and test seams. Preserve fail-closed boundary checks ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)) and untouched rationale comments ("Comment review").
 
 ## Cleaning a diff before review
 

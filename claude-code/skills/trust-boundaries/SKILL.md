@@ -5,7 +5,7 @@ description: "Use when untrusted input crosses a privilege boundary: parsing req
 
 ## Checking once at the boundary
 
-Decline capabilities no wrapper can secure. Recognize the full input grammar and narrow static types where untrusted data enters ([Language-theoretic security](https://digitalcommons.dartmouth.edu/cs_tr/335/), [Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf)) per "output_discipline", admitting only producer-domain allowlists ([Fail-safe defaults](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html); denylists are [CWE-184](https://cwe.mitre.org/data/definitions/184.html)).
+Decline capabilities no wrapper can secure. Recognize the full input grammar and narrow static types where untrusted data enters ([Language-theoretic security](https://en.wikipedia.org/wiki/Language-theoretic_security), [Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf)) per "output_discipline", admitting only producer-domain allowlists ([Fail-safe defaults](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html); denylists are [CWE-184](https://cwe.mitre.org/data/definitions/184.html)).
 
 ## Authority: accept evidence, never effects
 
@@ -25,7 +25,7 @@ Treat path metadata as early rejection only ([CWE-367](https://cwe.mitre.org/dat
 
 ## Never let external data select code
 
-Reject bad arity, trailing bytes, unknown names, and cycles or deep nesting ([CWE-674](https://cwe.mitre.org/data/definitions/674.html), [Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)) before dispatch. Parse with evaluation disabled ([CWE-95](https://cwe.mitre.org/data/definitions/95.html), [Language-theoretic security](https://digitalcommons.dartmouth.edu/cs_tr/335/)), resolve symbolic IDs via fixed allowlists ([CWE-470](https://cwe.mitre.org/data/definitions/470.html)), and revalidate deserialized state ([CWE-502](https://cwe.mitre.org/data/definitions/502.html)).
+Reject bad arity, trailing bytes, unknown names, and cycles or deep nesting ([CWE-674](https://cwe.mitre.org/data/definitions/674.html), [Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)) before dispatch. Parse with evaluation disabled ([CWE-95](https://cwe.mitre.org/data/definitions/95.html), [Language-theoretic security](https://en.wikipedia.org/wiki/Language-theoretic_security)), resolve symbolic IDs via fixed allowlists ([CWE-470](https://cwe.mitre.org/data/definitions/470.html)), and revalidate deserialized state ([CWE-502](https://cwe.mitre.org/data/definitions/502.html)).
 
 ## Output and logging
 

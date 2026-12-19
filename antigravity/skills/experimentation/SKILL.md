@@ -28,7 +28,7 @@ Match metric to decision: wall time for latency, throughput for volume, and dete
 
 ## Deciding
 
-Compute the 95% bootstrap interval of the improving difference against pooled base runs: lower bound > 0 adopts, upper bound < 0 reverts, else inconclusive (treated as unknown). Claim no-regression via a [Non-inferiority trial](https://www.fda.gov/media/78504/download) (lower bound > registered `-delta`; add samples when <= `-delta` without revert). Pool cases sharing a hypothesis, validate aggregate manifests, and require owner sign-off on blocking tradeoffs.
+Compute the 95% bootstrap interval of the improving difference against pooled base runs: lower bound > 0 adopts, upper bound < 0 reverts, else inconclusive (treated as unknown). Claim no-regression via a [Non-inferiority trial](https://en.wikipedia.org/wiki/Non-inferiority_trial) (lower bound > registered `-delta`; add samples when <= `-delta` without revert). Pool cases sharing a hypothesis, validate aggregate manifests, and require owner sign-off on blocking tradeoffs.
 
 ## Checking a surprising result
 

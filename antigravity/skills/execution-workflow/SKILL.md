@@ -5,13 +5,13 @@ description: Use when coordinating independent work, running long or unattended 
 
 ## Dispatch briefs
 
-Check existing work first and isolate independent units. Specify objective, owned paths, prohibited file/VCS/external writes, secret rules, deliverable, verification command, decision/permission files with precedence, stop conditions, and post-compaction rereading ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Assign each concurrent writer a unique scratch path ([Least common mechanism](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)) and base revision, revalidating against drifted destinations ([Optimistic concurrency control](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf)). Evaluate every report; enforce scope with runtime restrictions rather than prompts alone ([Defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth)).
+Check existing work first and isolate independent units. Specify objective, owned paths, prohibited file/VCS/external writes, secret rules, deliverable, verification command, decision/permission files with precedence, stop conditions, and post-compaction rereading ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Assign each concurrent writer a unique scratch path ([Least common mechanism](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)) and base revision, revalidating against drifted destinations ([Optimistic concurrency control](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf)). Evaluate every report; enforce scope with runtime restrictions rather than prompts alone ([Defense in depth](https://en.wikipedia.org/wiki/Defense_in_depth_(computing))).
 
 Use review's brief for independent reviews. Give fresh fix agents the original brief and findings; resume an agent only when its in-memory state is required.
 
 ## Parallel shapes
 
-Size worker groups to divisible work ([Brooks's law](https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf)): slices partition non-overlapping write sets; races compare alternatives in separate workspaces. Keep shared-file or multi-file atomic edits in one unit ([Atomic transaction](https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf)). Split caller and callee only after freezing their shared interface ([Conway's law](https://www.melconway.com/research/committees.html)). Avoid concurrent timing benchmarks under shared load.
+Size worker groups to divisible work ([Brooks's law](https://en.wikipedia.org/wiki/Brooks%27s_law)): slices partition non-overlapping write sets; races compare alternatives in separate workspaces. Keep shared-file or multi-file atomic edits in one unit ([Atomic transaction](https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf)). Split caller and callee only after freezing their shared interface ([Conway's law](https://en.wikipedia.org/wiki/Conway%27s_law)). Avoid concurrent timing benchmarks under shared load.
 
 ## Reconciling reports
 
@@ -64,7 +64,7 @@ Skip whole-tree formatting during concurrent edits, audit lockfile changes, comm
 
 ## Unattended loops
 
-Fix an inductive no-regression invariant, checkable stop predicate, and strictly decreasing iteration bound before starting ([Hoare logic](https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf), [Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)). Apply one change and measurement per iteration, discarding only non-advancing loop candidates without weakening the predicate.
+Fix an inductive no-regression invariant, checkable stop predicate, and strictly decreasing iteration bound before starting ([Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic), [Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)). Apply one change and measurement per iteration, discarding only non-advancing loop candidates without weakening the predicate.
 
 ## Long runs
 
