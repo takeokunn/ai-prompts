@@ -26,7 +26,7 @@
                   :subject (:frontmatter "argument-hint") :values ("[pr-number-or-url]")
                   "The argument hint is the command's entry point and stays as it is."))
   :description-budget 4000
-  :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura" "takeokunn-private")))
+  :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "neriba-works" "miseura" "takeokunn-private")))
   :guarded-facts ("trusted-github-owners")
   :principles (("XY problem" "https://xyproblem.info/")
                ("Jobs to be done" "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done")
