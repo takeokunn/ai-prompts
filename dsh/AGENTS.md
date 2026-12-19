@@ -10,7 +10,7 @@ Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` onc
 
 ## hard_rules
 
-In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `miseura`, `takeokunn-private`), finish verified work by committing and pushing it to the default branch, merge a verified pull request, and delete a merged, unused workspace without asking. Open a pull request there only when the task says so. Push non-default bookmarks freely.
+In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `neriba-works`, `miseura`, `takeokunn-private`), finish verified work by committing and pushing it to the default branch, merge a verified pull request, and delete a merged, unused workspace without asking. Open a pull request there only when the task says so. Push non-default bookmarks freely.
 
 In repositories under other owners, get approval each time before posting a pull request, issue, or comment and before pushing to the default branch; name the repository, base, head, change, and verification. Push non-default bookmarks freely. Open each pull request there as a draft. Leave `gh pr ready` to the user. Ask before merging there. Ask before deleting your work there.
 
