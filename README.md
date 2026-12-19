@@ -2,7 +2,7 @@
 
 [prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources for the instructions, skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. See the [source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/). CI publishes generated Markdown to the `generated` branch, which [nixos-configuration](https://github.com/takeokunn/nixos-configuration) reads as the `ai-prompts` flake input.
 
-dsh reads `claude-code/skills/`. Each `AGENTS.md` combines `src/instructions/main.lisp`, target instruction sources in path order, and the output style. `src/instructions/runtime-all.lisp` holds instructions shared by Codex, pi, dsh, and Antigravity.
+The five commands are generated as skills for Codex, pi, dsh, and Antigravity. Commands that Claude Code prevents the model from invoking automatically use `agents/openai.yaml` for Codex and `disable-model-invocation` for pi, dsh, and Antigravity to enforce the same policy. Each `AGENTS.md` combines `src/instructions/main.lisp`, target instruction sources in path order, and the output style. `src/instructions/runtime-all.lisp` holds instructions shared by Codex, pi, dsh, and Antigravity.
 
 ## Changing a prompt
 
