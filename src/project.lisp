@@ -2,8 +2,8 @@
   :targets ((:claude-code "claude-code")
             (:codex "codex" :output-style "explanatory-strict")
             (:pi "pi" :output-style "explanatory-strict")
-            (:agents-md "dsh" :output-style "explanatory-strict")
-            (:agents-md "antigravity" :output-style "explanatory-strict"))
+            (:pi "dsh" :output-style "explanatory-strict")
+            (:pi "antigravity" :output-style "explanatory-strict"))
   :constraints ((constraint "commands" :kinds (:command) :verdict :require
                   :subject (:documents "ask" "define" "execute" "explain" "qa")
                   "Users invoke these five commands by name; adding, removing, or renaming one changes how they start work.")

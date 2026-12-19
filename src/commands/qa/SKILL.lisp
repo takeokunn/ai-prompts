@@ -1,5 +1,5 @@
 (command "qa"
-  :targets ("claude-code" "codex" "pi" "antigravity")
+  :targets ("claude-code" "codex" "pi" "dsh" "antigravity")
   :argument-hint "[pr-number-or-url]"
   :description "Reproduce a pull request locally and collect merge-decision evidence. Use when asked to QA a PR; applies no fixes."
   :claude-code (("disable-model-invocation" :true))

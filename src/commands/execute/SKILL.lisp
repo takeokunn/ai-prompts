@@ -1,5 +1,5 @@
 (command "execute"
-  :targets ("claude-code" "codex" "pi" "antigravity")
+  :targets ("claude-code" "codex" "pi" "dsh" "antigravity")
   :argument-hint "[task-description]"
   :description "Implement a task and verify it. Use when the scope is understood."
   :claude-code (("disable-model-invocation" :true))

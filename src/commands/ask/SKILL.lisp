@@ -1,5 +1,5 @@
 (command "ask"
-  :targets ("claude-code" "codex" "pi" "antigravity")
+  :targets ("claude-code" "codex" "pi" "dsh" "antigravity")
   :argument-hint "[question]"
   :description "Answer a question about the repository or diagnose a reported failure from evidence. Use when the user asks how or why something works or wants a root cause; read-only."
   "Answer from evidence without modifying files, VCS, or memory (" (principle "Command-Query Separation") "); return memory candidates instead."
