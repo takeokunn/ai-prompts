@@ -28,7 +28,12 @@
   :description-budget 4000
   :facts (("trusted-github-owners" ("takeokunn" "nerima-lisp" "nerima-games" "miseura" "takeokunn-private")))
   :guarded-facts ("trusted-github-owners")
-  :principles (("5 Whys"
+  :principles (("XY problem" "https://xyproblem.info/")
+               ("Jobs to be done" "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done")
+               ("Goal-oriented requirements engineering" "https://doi.org/10.1109/ISRE.2001.948567")
+               ("Kano model" "https://doi.org/10.20684/quality.14.2_147")
+               ("Goal Question Metric" "https://www.cs.umd.edu/~mvz/handouts/gqm.pdf")
+               ("5 Whys"
                 "https://www.lean.org/lexicon-terms/5-whys/")
                ("A/A test"
                 "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf")
@@ -342,7 +347,13 @@
                (:approval :granted :missing)
                (:defect :demonstrated :undemonstrated))
   :exhaustive (:push (:post (:owner :other)) :release :deploy :merge :delete :jj-write)
-  :require ((:instructions "main" "In repositories under your own GitHub owners (`takeokunn`")
+  :require ((:skill "specification" "literal request")
+            (:skill "specification" "goal chain")
+            (:skill "specification" "must-be qualities")
+            (:skill "specification" "success signal")
+            (:skill "specification" "traces to a goal")
+            (:skill "specification" "changes neither scope nor means")
+            (:instructions "main" "In repositories under your own GitHub owners (`takeokunn`")
             (:instructions "main" "Open each pull request there as a draft")
             (:command "qa" "critical and important correctness, security, and data findings, tier 4")
             (:command "qa" "Unproven")
@@ -403,3 +414,4 @@
            ("where relevant" :reason "Name the condition the reader should check.")
            ("when practical" :reason "Name the condition the reader should check."
             :except ((:skill "testing" "Hand mutation is left to judgment for example tests; the next sentence makes it mandatory for properties.")))))
+
