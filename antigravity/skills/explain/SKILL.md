@@ -1,6 +1,7 @@
 ---
 name: explain
 description: Write a Japanese report that helps the user catch up on agent work, a revision, a PR, or a plan. Use only when explicitly invoked.
+disable-model-invocation: true
 ---
 
 Write one Japanese Markdown catch-up report covering background, concepts, diagrams, and changes.

@@ -1,6 +1,7 @@
 ---
 name: qa
 description: Reproduce a pull request locally and collect merge-decision evidence. Use when asked to QA a PR; applies no fixes.
+disable-model-invocation: true
 ---
 
 Reproduce one PR locally, run probes, prepare manual checks, and review the diff in parallel to supply merge-decision evidence without applying fixes ([Command-Query Separation](https://martinfowler.com/bliki/CommandQuerySeparation.html)).
