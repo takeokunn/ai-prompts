@@ -1,6 +1,6 @@
 ---
 name: specification
-description: "Procedure behind /define: write a specification, its scenarios file, and a plan folder. Use when /define runs or the user asks for a specification before implementation."
+description: Discover the true goal and produce a specification, scenarios, and plan folder. Use for /define or a request to specify work before implementation.
 ---
 
 ## Stay within the plan
@@ -12,10 +12,17 @@ Produce an implementation-ready specification and nothing else ([Principle of le
 
 Answer factual or diagnostic requests via `/ask`; direct already-specified work to `/execute`.
 
-## Separate the problem
+## Find the true goal
 
-1. Separate the underlying problem from the proposed solution, recording proposals as desired behavior and seeking simpler mechanisms ([Occam's razor](https://plato.stanford.edu/entries/simplicity/)).
-2. Resolve scope signals: `all` (explicit scope and exclusions), `just`/`simple` (downstream callers, migrations, APIs, tests), regressions (introducing commit and sibling sites), new capabilities (dependencies, cost, existing primitives), and desired behavior (owner, threshold, constraints).
+1. Record the literal request verbatim; treat its proposed solution as a candidate means, not the goal ([XY problem](https://xyproblem.info/)).
+2. Build a goal chain by asking why each level is wanted and recording each why/how link ([5 Whys](https://www.lean.org/lexicon-terms/5-whys/), [Goal-oriented requirements engineering](https://doi.org/10.1109/ISRE.2001.948567)). Climb one to five links; stop at the highest goal this change can show a success signal for, and record the next goal as context outside scope.
+3. State the top goal as progress a named beneficiary wants in their situation ([Jobs to be done](https://hbr.org/2016/09/know-your-customers-jobs-to-be-done)).
+4. List non-goals and must-be qualities: unstated expectations whose violation would cause rejection, such as existing behavior, cost, safety, or compatibility ([Kano model](https://doi.org/10.20684/quality.14.2_147)).
+5. Attach a question and a success signal to each goal to show whether it was met ([Goal Question Metric](https://www.cs.umd.edu/~mvz/handouts/gqm.pdf)).
+6. Compare the requested means with simpler or different means reaching the same goal ([Occam's razor](https://plato.stanford.edu/entries/simplicity/)).
+7. If the inferred goal changes scope or means, ask the user with the recommended option first. If nobody can answer, keep the requested means in functional-requirement scope, tag the goal `inferred`, and record alternative means as a conditional decision.
+8. If it changes neither scope nor means, keep the requested means, tag the goal `inferred`, and record rejected means.
+9. Resolve scope signals: `all` (explicit scope and exclusions), `just`/`simple` (downstream callers, migrations, APIs, tests), regressions (introducing commit and sibling sites), new capabilities (dependencies, cost, existing primitives), and desired behavior (owner, threshold, constraints).
 
 ## Investigate
 
@@ -29,7 +36,7 @@ Answer factual or diagnostic requests via `/ask`; direct already-specified work 
 1. Compare at least two viable shapes (including no-op or existing primitives) per code-design's "Comparing design shapes".
 2. Settle empirical branches (performance, unfamiliar APIs, UX feel) with two or three scratch prototypes; for UX feel, follow ui-design's "Structural exploration", render across desktop and narrow viewports, and compare captures side by side.
 3. When the testing skill's "Choosing the method" calls for model checking a design, write the TLA+ model in the scratch directory and run TLC ([Temporal logic of actions](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), [Model checking](https://www.cs.cmu.edu/~emc/papers/Books%20and%20Edited%20Volumes/Model%20Checking.pdf)) before writing the specification. Include stateful UI mutation, undo, and focus flows in TLC, and check multi-rule or UI layout and token-contrast constraints with `z3` for counterexamples ([Satisfiability modulo theories](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories)). Save the model beside the spec, record TLC invariants, bounds, state counts, and counterexamples, and add a task committing model and check.
-4. Cut unrequested additions lacking concrete user loss ([YAGNI](https://martinfowler.com/bliki/Yagni.html)) and generalize only at three cases.
+4. Treat requirements serving a recorded goal or must-be quality as requested; cut other unrequested additions lacking concrete user loss ([YAGNI](https://martinfowler.com/bliki/Yagni.html)) and generalize only at three cases.
 5. Specify observable behavior, contracts, and constraints; leave internal names and algorithms to implementers.
 
 ## Resolve every unknown
@@ -39,7 +46,7 @@ Eliminate all open questions before writing ([Preregistration](https://pmc.ncbi.
 - Repo facts: verify at `file:line`.
 - External claims: "Checking external claims".
 - Runtime behavior: scratch probe.
-- Reversible design choices: adopt recommended option and record tradeoffs.
+- Reversible design choices, including an inferred goal that changes neither scope nor means: adopt the recommended option and record tradeoffs.
 - Irreversible designs, user-only facts, or "hard_rules"-gated actions: ask now with the recommended option first, executing approved probes immediately.
 - User-declined choices or unrunnable probes: encode "Conditional decisions".
 
@@ -62,7 +69,8 @@ Keep user-side acceptance scenarios out of the specification and hidden from imp
 Omit empty sections:
 
 - Summary (one-sentence request, problem, outcome, rationale) and Current state (verified capabilities/limits).
-- Functional requirements (`FR-001`, mandatory/optional with reason, `Criterion:`/`Falsification:`; for stateful/concurrent/recovery rules, specify states, invariants, allowed transitions, concrete [Refinement mapping](https://lamport.azurewebsites.net/pubs/refinement.pdf), and for each invariant the simplest broken implementation it must reject) and measurable Non-functional requirements.
+- Goal: literal request, goal chain, beneficiary, must-be qualities, non-goals, each goal's success signal, and means compared with the requested one; tag each inferred goal `inferred`.
+- Each functional requirement traces to a goal or must-be quality; cut those tracing to neither. Functional requirements (`FR-001`, mandatory/optional with reason, `Criterion:`/`Falsification:`; for stateful/concurrent/recovery rules, specify states, invariants, allowed transitions, concrete [Refinement mapping](https://lamport.azurewebsites.net/pubs/refinement.pdf), and for each invariant the simplest broken implementation it must reject) and measurable Non-functional requirements.
 - Technical specification (decisions, rationale, scope, rejected alternatives, contract changes), Constraints, and Decisions (user answers, reversible defaults, conditional decisions).
 - Visual design contract (when Open Design exists): project ID, artifact paths, and `<plan>/design/` paths as the binding visual source ([Design by Contract](https://se.inf.ethz.ch/~meyer/publications/computer/contract.pdf)), planned substitutions, and a visual-fidelity acceptance criterion whose falsification is any undocumented layout, style, component, state, or copy diff.
 - Test requirements (observable checks per requirement in the form "Choosing the method" selects) and "Fact-check" table.
@@ -78,9 +86,10 @@ Independently verify every factual claim (`file:line`, counts, commands, URLs, q
 
 ## Check before returning
 
-1. Confirm verified premises (or explicit task blockers), considered simpler alternatives, observable criteria, zero `open`/`unresolved`/`TBD` items, and complete conditional decisions.
-2. Run a fresh-context [Premortem](https://hbr.org/2007/09/performing-a-project-premortem) refuting load-bearing premises against source ("Refutation"), folding surviving objections into the specification.
-3. Complete "Fact-check", then run `prose-lint` and technical-writing's "Cold read" on the specification, naming both in your reply.
+1. Confirm every functional requirement traces to a goal or must-be quality and every success signal is covered by an acceptance criterion.
+2. Confirm verified premises (or explicit task blockers), considered simpler alternatives, observable criteria, zero `open`/`unresolved`/`TBD` items, and complete conditional decisions.
+3. Run a fresh-context [Premortem](https://hbr.org/2007/09/performing-a-project-premortem) refuting load-bearing premises against source ("Refutation"), folding surviving objections into the specification.
+4. Complete "Fact-check", then run `prose-lint` and technical-writing's "Cold read" on the specification, naming both in your reply.
 
 ## Specification file
 

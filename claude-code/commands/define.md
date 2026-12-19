@@ -1,6 +1,6 @@
 ---
 argument-hint: [message]
-description: Turn a request into an implementation-ready specification. Use when scope is unresolved before implementation.
+description: Find the true goal behind a request and turn it into an implementation-ready specification. Use when scope is unresolved.
 ---
 
 Apply specification below: produce only the specification, scenarios, and plan folder ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)).
