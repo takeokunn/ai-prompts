@@ -32,7 +32,7 @@
                ("Jobs to be done" "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done")
                ("Goal-oriented requirements engineering" "https://doi.org/10.1109/ISRE.2001.948567")
                ("Kano model" "https://doi.org/10.20684/quality.14.2_147")
-               ("Goal Question Metric" "https://www.cs.umd.edu/~mvz/handouts/gqm.pdf")
+               ("Goal Question Metric" "https://en.wikipedia.org/wiki/GQM")
                ("5 Whys"
                 "https://www.lean.org/lexicon-terms/5-whys/")
                ("A/A test"
@@ -42,7 +42,7 @@
                ("Chesterton's fence"
                 "https://catholiclibrary.org/library/view?docId=%2FContemporary-EN%2FXCT.165.html&chunk.id=00000011")
                ("Conceptual integrity"
-                "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
+                "https://en.wikipedia.org/wiki/The_Mythical_Man-Month")
                ("Common random numbers"
                 "https://econpapers.repec.org/article/inmormnsc/v_3a38_3ay_3a1992_3ai_3a6_3ap_3a884-908.htm")
                ("Complete mediation"
@@ -124,9 +124,9 @@
                ("Method of difference"
                 "https://www.gutenberg.org/cache/epub/27942/pg27942.txt")
                ("Mutation analysis"
-                "https://mutationtesting.uni.lu/survey.pdf")
+                "https://en.wikipedia.org/wiki/Mutation_testing")
                ("Non-inferiority trial"
-                "https://www.fda.gov/media/78504/download")
+                "https://en.wikipedia.org/wiki/Non-inferiority_trial")
                ("Omit needless words"
                 "https://www.gutenberg.org/cache/epub/37134/pg37134.txt")
                ("Poka-yoke" "https://www.lean.org/lexicon-terms/poka-yoke/")
@@ -186,15 +186,15 @@
                ("公用文作成の考え方"
                 "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf")
                ("Hoare logic"
-                "https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf")
+                "https://en.wikipedia.org/wiki/Hoare_logic")
                ("Delta debugging"
                 "https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf")
                ("Design by Contract"
                 "https://se.inf.ethz.ch/~meyer/publications/computer/contract.pdf")
                ("Liskov substitution principle"
-                "https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf")
+                "https://en.wikipedia.org/wiki/Liskov_substitution_principle")
                ("Information hiding"
-                "https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf")
+                "https://en.wikipedia.org/wiki/Information_hiding")
                ("Happens-before"
                 "https://lamport.azurewebsites.net/pubs/time-clocks.pdf")
                ("End-to-end argument"
@@ -212,7 +212,7 @@
                ("Bisimulation"
                 "https://en.wikipedia.org/wiki/Bisimulation")
                ("Model checking"
-                "https://www.cs.cmu.edu/~emc/papers/Books%20and%20Edited%20Volumes/Model%20Checking.pdf")
+                "https://en.wikipedia.org/wiki/Model_checking")
                ("Refinement mapping"
                 "https://lamport.azurewebsites.net/pubs/refinement.pdf")
                ("Satisfiability modulo theories"
@@ -222,7 +222,7 @@
                ("Adapter pattern"
                 "https://en.wikipedia.org/wiki/Adapter_pattern")
                ("Brooks's law"
-                "https://warwick.ac.uk/fac/sci/dcs/research/em/teaching/overview/summarymythmanmonth.pdf")
+                "https://en.wikipedia.org/wiki/Brooks%27s_law")
                ("Economy of mechanism"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Lehman's laws"
@@ -246,9 +246,9 @@
                ("Confused deputy"
                 "https://cwe.mitre.org/data/definitions/441.html")
                ("Conway's law"
-                "https://www.melconway.com/research/committees.html")
+                "https://en.wikipedia.org/wiki/Conway%27s_law")
                ("Defense in depth"
-                "https://csrc.nist.gov/glossary/term/defense_in_depth")
+                "https://en.wikipedia.org/wiki/Defense_in_depth_(computing)")
                ("DRY"
                 "https://www.artima.com/articles/orthogonality-and-the-dry-principle")
                ("Equivalence partitioning"
@@ -256,7 +256,7 @@
                ("Idempotence"
                 "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2")
                ("Language-theoretic security"
-                "https://digitalcommons.dartmouth.edu/cs_tr/335/")
+                "https://en.wikipedia.org/wiki/Language-theoretic_security")
                ("Least common mechanism"
                 "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html")
                ("Loop variant"
@@ -270,7 +270,7 @@
                ("Propositions as types"
                 "https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf")
                ("Referential transparency"
-                "https://www.cs.cmu.edu/~crary/819-f09/Strachey67.pdf")
+                "https://en.wikipedia.org/wiki/Referential_transparency")
                ("Reproducible builds"
                 "https://reproducible-builds.org/docs/definition/")
                ("Separation of concerns"
@@ -280,7 +280,7 @@
                ("Test double"
                 "https://martinfowler.com/bliki/TestDouble.html")
                ("YAGNI"
-                "https://martinfowler.com/bliki/Yagni.html")
+                "https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it")
                ("Fitts's law"
                 "https://www.nngroup.com/articles/fitts-law/")
                ("Help users recognize, diagnose, and recover from errors"
