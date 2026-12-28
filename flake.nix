@@ -46,6 +46,26 @@
           ${nixpkgs.lib.getExe nixpkgs.legacyPackages.${system}.python3} -I -m unittest discover -v \
             -s ${self}/evals -p 'test_*.py' 2>&1 | tee $out
         '';
+        # proofs/README.md. The rules of src/ are translated to Lean data and proven total, free of conflicts, and equal
+        # to the decided answers.
+        proofs = let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.runCommand "ai-prompts-proofs"
+          { nativeBuildInputs = [ pkgs.lean4 pkgs.python3 ]; } ''
+          cp ${self}/proofs/{LongRun,Parallel,Landing}.lean .
+          python3 -I ${self}/proofs/extract.py ${self}/src >Rules.lean
+          cat ${self}/proofs/Policy.body.lean ${self}/proofs/Decided.lean >>Rules.lean
+          pids=
+          for name in LongRun Parallel Landing Rules; do
+            lean -o "$name.olean" "$name.lean" >"$name.out" 2>&1 & pids="$pids $!"
+          done
+          failed=0
+          for pid in $pids; do wait "$pid" || failed=1; done
+          cat ./*.out
+          [ "$failed" -eq 0 ]
+          export LEAN_PATH=$PWD
+          lean ${self}/proofs/Audit.lean
+          leanchecker LongRun Parallel Landing Rules
+          cat ./*.out >$out
+        '';
         # The unit tests of the main-compare runner, which runs claude with a fake child instead of a paid one.
         main-compare = nixpkgs.legacyPackages.${system}.runCommand "ai-prompts-main-compare" { } ''
           set -o pipefail
