@@ -9,14 +9,13 @@
   (section "Draft PRs in other owners' repositories"
     "Follow " (ref :instructions "main" "hard_rules") " for approval and draft PR creation (" (principle "Principle of least privilege") ").")
   (section "Commits"
-    "Keep one self-contained change per PR (" (principle "Small CLs") ") and split independently reviewable concerns (" (principle "Separation of concerns") "). Rewrite only your own commits via jj and record rationale invisible in the diff.")
+    "Keep one self-contained change per PR and split independently reviewable concerns (" (principle "Separation of concerns") "). Record rationale invisible in the diff.")
   (section "Title"
     "Match repository language and conventions, defaulting to " (principle "Conventional Commits") " (`<type>[scope]: <description>`) backed strictly by the diff.")
   (section "Body"
-    "Record only non-obvious context absent from title, diff, and CI: rationale, user-visible change, rejected alternatives, off-CI checks, and residual risks."
+    "Record only non-obvious context absent from title, diff, and CI, never file lists or diff walkthroughs (" (principle "Maxim of Quantity") "): rationale, user-visible change, rejected alternatives, off-CI checks, and residual risks."
     (ol
       (item "Open with who is affected and what changes (" (principle "Put the most important information first") ").")
-      (item "Cut everything visible in title, diff, or CI (" (principle "Maxim of Quantity") ", " (principle "DRY") "), including file lists and diff walkthroughs.")
       "Stay within the median length of `gh pr list --state merged -L 20 --json body` unless user or repo rules require more."
       "Pass body and diff to Cold read, flagging sentences already shown by the diff."))
   (section "Screenshots"

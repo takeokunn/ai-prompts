@@ -11,9 +11,9 @@
 
 Repeat probes across flaky bisection boundaries to check concurrency, shared caches, and temp collisions; inspect guards ahead of gated counters.")
   (section "Fixing the root cause"
-    "Trace backward via violated preconditions to the first wrong decision and fix it there (" (principle "Weakest precondition") ", " (principle "5 Whys") "), adding symptom guards only for legitimate states. Rerun the failing probe and boundary checks.")
+    "Trace backward via violated preconditions to the first wrong decision and fix it there (" (principle "5 Whys") "), adding symptom guards only for legitimate states. Rerun the failing probe and boundary checks.")
   (section "Attacking the premise"
-    "Attempt to refute shared premises against source and runtime evidence (" (principle "Falsifiability") "); after two failed fixes on one premise, probe that premise directly before a third.")
+    "Attempt to refute shared premises against source and runtime evidence; after two failed fixes on one premise, probe that premise directly before a third.")
   (section "Runtime traces"
     "Capture bounded traces or targeted instrumentation with inputs, config, causal ordering (" (principle "Happens-before") "), redaction, and cleanup of spawned processes.")
   (section "Tracing registration before concluding absence"

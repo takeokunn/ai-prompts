@@ -33,13 +33,22 @@ Match each term to its exact property:" (glossary "work locations"))
   (section "Unattended loops"
     "Fix an inductive no-regression invariant, checkable stop predicate, and strictly decreasing iteration bound before starting (" (principle "Hoare logic") ", " (principle "Loop variant") "). Apply one change and measurement per iteration, discarding only non-advancing loop candidates without weakening the predicate.")
   (section "Long runs"
-    "Operate from the " (ref :skill "specification" "Plan folder") " under L1-L9, logging any missing template file added before the next round:"
+    "Operate from the " (ref :skill "specification" "Plan folder") " under L1-L9:"
     (ol
       (item "Reread the folder each round, test the first open item, execute, retest, and log one line so any stop resumes cleanly (" (principle "Crash-only software") ").")
-      (item "Never edit judgment commands or `done.sh`; log defective gates in `pending.md` (" (principle "Goodhart's law") ").")
-      (item "Append dated entries rather than editing `preregistration.md` (" (principle "Preregistration") ").")
-      (item "Halt adoption on out-of-control metrics (" (principle "Control chart") ") and halt new items on regression failures (" (principle "Jidoka") ").")
-      (item "Compare stage outcomes against predictions (" (principle "PDSA cycle") "), keeping one change kind per stage (" (principle "Method of difference") ").")))
+      (item "After every finished item run `plan.py ready` and give each `START:` item, with its card, to its own worker and workspace at once (" (principle "Amdahl's law") "). Reset the `run` of a dead or silent worker to `-`.")
+      "Follow the card. When its check still fails after the stall cap, hand the card and the failure log to one stronger-model worker, then skip."
+      (item "Land through `land.py`, one turn per repository: check before the turn, and only rebase, recheck the item, and push within it (" (principle "Optimistic concurrency control") ").")
+      (item "Run heavy checks through `cpuslot` when present and split a serial suite rather than widening a job (" (principle "Little's law") "). When nothing can start and slots are free, spend them on more seeds, larger bounds, and mutants, in pieces of about a minute.")
+      (item "Never ask or wait for a human. Treat operations matching the brief's grant list as approved, adopt the recommendation for reversible choices, and otherwise mark the item `[-]` with its reason and evidence in `pending.md` and continue.")
+      (item "After two hook-accepted respellings of a blocked command fail, or when the hook detected secrets, skip the item. Never use an override or a route the hook does not see (" (principle "Complete mediation") ").")
+      (item "Keep criteria, thresholds, and `done.sh` fixed. " (rule "repair-needs-verifier" :action :change-gate :when ((:session :unattended) (:defect :self-demonstrated)) :verdict :forbid
+          :overrides ("repair-gate")
+        "Repair a judgment command only after a verifier other than the implementer shows it failing a correct artifact or passing a wrong one") ", and record both commands and the example in the decisions file (" (principle "Goodhart's law") ").")
+      "End the run when `done.sh` exits 0, or exits 3 because every unfinished item is skipped, and report each skip and judgment repair."
+      "Append dated entries rather than editing `preregistration.md`."
+      (item "Halt new items on regression failures (" (principle "Jidoka") ").")
+      (item "Compare stage outcomes against predictions (" (principle "PDSA cycle") ").")))
   (section "Pausing and resuming a session"
     "Persist objective, touched paths, decisions, check outputs, open work, and first resume step; on resume, reread decision/permission files and rederive key claims from live artifacts (" (principle "Crash-only software") ").")
   (section "CI failure triage"

@@ -1,21 +1,30 @@
 (skill "specification"
   :description "Discover the true goal and produce a specification, scenarios, and plan folder. Use for /define or a request to specify work before implementation."
   (section "Stay within the plan"
-    "Produce an implementation-ready specification and nothing else (" (principle "Principle of least privilege") ", " (principle "Command-Query Separation") "): write only the specification file, scenarios file, plan folder, " (ref :skill "specification" "Investigate") " Open Design project, and external scratch probes, leaving repo files, VCS, settings, services, and memory untouched (returning memory candidates)."
+    "Make every judgment here, on the strongest model, so that a run of cheap models only follows steps. Write only the specification, scenarios, plan folder, " (ref :skill "specification" "Investigate") " Open Design project, and external scratch probes; leave repo files, VCS, settings, services, and memory untouched and return memory candidates (" (principle "Principle of least privilege") ")."
     (ul
-      "Treat every request or later message to fix, change, or ship something as a requirement to record; execute work beyond the plan only when explicitly named. When intent is ambiguous, ask before starting with \"write it into the specification as a requirement\" recommended first."
+      "Record every later message as a requirement and show the message-to-requirement mapping in the specification; execute work beyond the plan only when explicitly named."
       (item "Obtain " (ref :instructions "main" "hard_rules") " approval before running any paid planning probe."))
     "Answer factual or diagnostic requests via `/ask`; direct already-specified work to `/execute`.")
+  (section "Order of work"
+    "Shorten the critical path (" (principle "Amdahl's law") "):"
+    (ol
+      "Run independent investigation, probes, and proofs at the same time. Give bulk reading and command reruns to cheaper agents; keep goals, design, and verdicts."
+      "Prototype each risky change in scratch and keep the working patch: it becomes the item's instructions."
+      "Freeze the draft, then dispatch scenarios, fact-check, premortem, and card trials together against that copy."
+      "Fix the findings once and re-verify only what changed."
+      (item "Set the depth of each check by the loss a miss would cause: proofs, mutants, and independent verifiers for safety, data, permissions, and shared state; the item's own check elsewhere. Run cheap checks on every change and expensive ones once, beside other work (" (principle "Jidoka") ").")
+      "Ask for the grants last, in one question."))
   (section "Find the true goal"
     (ol
       (item "Record the literal request verbatim; treat its proposed solution as a candidate means, not the goal (" (principle "XY problem") ").")
-      (item "Build a goal chain by asking why each level is wanted and recording each why/how link (" (principle "5 Whys") ", " (principle "Goal-oriented requirements engineering") "). Climb one to five links; stop at the highest goal this change can show a success signal for, and record the next goal as context outside scope.")
-      (item "State the top goal as progress a named beneficiary wants in their situation (" (principle "Jobs to be done") ").")
-      (item "List non-goals and must-be qualities: unstated expectations whose violation would cause rejection, such as existing behavior, cost, safety, or compatibility (" (principle "Kano model") ").")
+      (item "Build a goal chain by asking why each level is wanted (" (principle "Goal-oriented requirements engineering") "). Stop at the highest goal, within five links, that this change can show a success signal for; record the next as context.")
+      (item "State the top goal as the progress a named beneficiary wants (" (principle "Jobs to be done") ").")
+      (item "List non-goals and must-be qualities: unstated expectations (existing behavior, cost, safety, compatibility) whose violation would cause rejection (" (principle "Kano model") ").")
       (item "Attach a question and a success signal to each goal to show whether it was met (" (principle "Goal Question Metric") ").")
       (item "Compare the requested means with simpler or different means reaching the same goal (" (principle "Occam's razor") ").")
-      "If the inferred goal changes scope or means, ask the user with the recommended option first. If nobody can answer, keep the requested means in functional-requirement scope, tag the goal `inferred`, and record alternative means as a conditional decision."
-      "If it changes neither scope nor means, keep the requested means, tag the goal `inferred`, and record rejected means."
+      "If the inferred goal changes scope or means, ask the user with the recommended option first. If nobody can answer, keep the requested means and record the alternative as a conditional decision."
+      "If it changes neither scope nor means, keep the requested means, and record rejected means."
       "Resolve scope signals: `all` (explicit scope and exclusions), `just`/`simple` (downstream callers, migrations, APIs, tests), regressions (introducing commit and sibling sites), new capabilities (dependencies, cost, existing primitives), and desired behavior (owner, threshold, constraints)."))
   (section "Investigate"
     (ol
@@ -27,69 +36,75 @@
     (ol
       (item "Compare at least two viable shapes (including no-op or existing primitives) per code-design's " (ref :skill "code-design" "Comparing design shapes") ".")
       (item "Settle empirical branches (performance, unfamiliar APIs, UX feel) with two or three scratch prototypes; for UX feel, follow ui-design's " (ref :skill "ui-design" "Structural exploration") ", render across desktop and narrow viewports, and compare captures side by side.")
-      (item "When the testing skill's " (ref :skill "testing" "Choosing the method") " calls for model checking a design, write the TLA+ model in the scratch directory and run TLC (" (principle "Temporal logic of actions") ", " (principle "Model checking") ") before writing the specification. Include stateful UI mutation, undo, and focus flows in TLC, and check multi-rule or UI layout and token-contrast constraints with `z3` for counterexamples (" (principle "Satisfiability modulo theories") "). Save the model beside the spec, record TLC invariants, bounds, state counts, and counterexamples, and add a task committing model and check.")
+      (item "State the contract of any state machine, decision table, permission rule, or ordering constraint in Lean 4 and prove it for every input size, without `sorry` (" (principle "Hoare logic") "). Map each theorem to the test that ties it to the code, and give the reason for anything left informal. Wording, configuration values, and renames need no proof. In repositories under other owners, keep proofs in the plan folder.")
+      (item "When the testing skill's " (ref :skill "testing" "Choosing the method") " calls for model checking a design, write the TLA+ model in the scratch directory and run TLC (" (principle "Model checking") ") before proving or specifying it. Include stateful UI mutation, undo, and focus flows, and check multi-rule, layout, and token-contrast constraints with `z3` (" (principle "Satisfiability modulo theories") "). Save the model beside the spec, record invariants, bounds, state counts, and counterexamples, and add an item committing model and check.")
       (item "Treat requirements serving a recorded goal or must-be quality as requested; cut other unrequested additions lacking concrete user loss (" (principle "YAGNI") ") and generalize only at three cases.")
-      "Specify observable behavior, contracts, and constraints; leave internal names and algorithms to implementers."))
+      "Specify observable behavior, contracts, and constraints; settle files, names, and edits in the item cards."))
   (section "Resolve every unknown"
-    "Eliminate all open questions before writing (" (principle "Preregistration") "), ranking user questions by shape impact, reversal cost, and scope:"
+    "Eliminate all open questions before writing, ranking user questions by shape impact, reversal cost, and scope:"
     (ul
-      "Repo facts: verify at `file:line`."
-      (item "External claims: " (ref :skill "investigation" "Checking external claims") ".")
-      "Runtime behavior: scratch probe."
-      "Reversible design choices, including an inferred goal that changes neither scope nor means: adopt the recommended option and record tradeoffs."
+      "Repo facts: `file:line`. Runtime behavior: scratch probe."
+      "Reversible design choices: adopt the recommended option and record tradeoffs."
       (item "Irreversible designs, user-only facts, or " (ref :instructions "main" "hard_rules") "-gated actions: ask now with the recommended option first, executing approved probes immediately.")
       (item "User-declined choices or unrunnable probes: encode " (ref :skill "specification" "Conditional decisions") ".")))
   (section "Conditional decisions"
-    "Pre-commit all outcomes so implementers never pause to ask (" (principle "Preregistration") "): state the unsettled question and blocker, the deciding observation/command, the next action for every outcome, and a first task whose check exits 0 only once the observation is recorded.")
+    "Pre-commit all outcomes so implementers never pause to ask: state the unsettled question and blocker, the deciding observation/command, the next action for every outcome, and a first task whose check exits 0 only once the observation is recorded.")
   (section "Acceptance criteria and scenarios"
-    "Format every criterion as `Criterion:` and `Falsification:` with a concrete disproving observation (never `none` or `not applicable`; " (principle "Falsifiability") "), and run its check on the base revision first to confirm failure for the missing behavior (" (principle "Severe testing") ").
+    "Format every criterion as `Criterion:` and `Falsification:` with a concrete disproving observation (" (principle "Falsifiability") "), and run its check on the base revision first to confirm failure for the missing behavior (" (principle "Severe testing") "). Run it on the working prototype and on a named wrong artifact too: only the prototype may pass.
 
 Keep user-side acceptance scenarios out of the specification and hidden from implementers (" (principle "Holdout scenarios") "):"
     (ol
-      "Dispatch a fresh-context subagent given only the specification, repository, and format below (never write scenarios yourself)."
+      "Dispatch a fresh `verification` agent given only the specification, repository, and format below (never write scenarios yourself)."
       (item "It writes `<YYYYMMDD>-<slug>.scenarios.md` beside the spec starting with `CANARY-<16 random hex>`, split into a verification set (`V1`, `V2`, ...) and a test set (`T1`, `T2`, ...; " (principle "Reusable holdout") ") with title, steps, and pass/fail observation.")
       "Receive only IDs and titles, verify non-empty existence via `test -s` without reading the file, and cite the path and per-task test-set query cap (default three) in the specification."))
   (section "Write the specification"
     "Omit empty sections:"
     (ul
       "Summary (one-sentence request, problem, outcome, rationale) and Current state (verified capabilities/limits)."
-      "Goal: literal request, goal chain, beneficiary, must-be qualities, non-goals, each goal's success signal, and means compared with the requested one; tag each inferred goal `inferred`."
+      "Goal: literal request, goal chain, beneficiary, must-be qualities, non-goals, success signals, and means compared; tag each inferred goal `inferred`."
       (item "Each functional requirement traces to a goal or must-be quality; cut those tracing to neither. Functional requirements (`FR-001`, mandatory/optional with reason, `Criterion:`/`Falsification:`; for stateful/concurrent/recovery rules, specify states, invariants, allowed transitions, concrete " (principle "Refinement mapping") ", and for each invariant the simplest broken implementation it must reject) and measurable Non-functional requirements.")
-      "Technical specification (decisions, rationale, scope, rejected alternatives, contract changes), Constraints, and Decisions (user answers, reversible defaults, conditional decisions)."
+      "Technical specification (contract changes, rejected alternatives), Constraints, and Decisions (user answers, defaults, conditional decisions)."
       (item "Visual design contract (when Open Design exists): project ID, artifact paths, and `<plan>/design/` paths as the binding visual source (" (principle "Design by Contract") "), planned substitutions, and a visual-fidelity acceptance criterion whose falsification is any undocumented layout, style, component, state, or copy diff.")
-      (item "Test requirements (observable checks per requirement in the form " (ref :skill "testing" "Choosing the method") " selects) and " (ref :skill "specification" "Fact-check") " table.")
-      (item "Parallel task breakdown: phases, non-overlapping owned files, dependencies, check commands, references (`design/` for Open Design UIs), constraints, and the proof it needs: a test in the form the testing skill's " (ref :skill "testing" "Choosing the method") " selects, an artifact check, or a measurement. Size PR splits per pull-request's " (ref :skill "pull-request" "Size") ".")))
+      (item (ref :skill "specification" "Fact-check") " table.")
+      (item "Parallel task breakdown (" (ref :skill "specification" "Item cards") "): dependencies, check commands, references (`design/` for Open Design UIs), constraints, and the proof it needs: a test in the form the testing skill's " (ref :skill "testing" "Choosing the method") " selects, an artifact check, or a measurement. Size PR splits per pull-request's " (ref :skill "pull-request" "Size") ".")))
   (section "Fact-check"
     "Independently verify every factual claim (`file:line`, counts, commands, URLs, quotes, revisions, absence claims) in the specification and plan folder (" (principle "ICD 203 analytic standards") "):"
     (ol
-      "Tabulate `ID | claim | source | evidence tag | verdict`."
+      "Tabulate `ID | claim | source | verdict`."
       (item "Have a fresh verification agent re-check every source/command (using independent sources via " (principle "Lateral reading") " for external claims and reporting absence search commands), returning `verified`, " (label "verification verdicts" "refuted") " with correction, or `unverifiable`.")
       (item "Correct " (label "verification verdicts" "refuted") " claims, resolve `unverifiable` ones per " (ref :skill "specification" "Resolve every unknown") ", re-verify edits, and report total, verified, " (label "verification verdicts" "refuted") ", and unverifiable counts.")))
   (section "Check before returning"
     (ol
       "Confirm every functional requirement traces to a goal or must-be quality and every success signal is covered by an acceptance criterion."
-      "Confirm verified premises (or explicit task blockers), considered simpler alternatives, observable criteria, zero `open`/`unresolved`/`TBD` items, and complete conditional decisions."
+      "Confirm verified premises, zero `open`/`unresolved`/`TBD` items, and complete conditional decisions."
       (item "Run a fresh-context " (principle "Premortem") " refuting load-bearing premises against source (" (ref :skill "review" "Refutation") "), folding surviving objections into the specification.")
-      (item "Complete " (ref :skill "specification" "Fact-check") ", then run `prose-lint` and technical-writing's " (ref :skill "technical-writing" "Cold read") " on the specification, naming both in your reply.")))
+      (item "Confirm " (ref :skill "specification" "Fact-check") " is complete, then run `prose-lint` and technical-writing's " (ref :skill "technical-writing" "Cold read") " on the specification, naming both in your reply.")))
+  (section "Grants"
+    "Settle every approval before launch (" (principle "Preregistration") "):"
+    (ol
+      (item "List each operation the items need that " (ref :instructions "main" "hard_rules") " gates, as operation, target, condition, and exact command, in the grant list of `brief.md`. Leave out force pushes to shared branches, others' work, secrets, and spending above the cap.")
+      "Pass each command to the installed hooks as hook input without executing it, and respell it until they accept it."
+      "Ask the user to approve the whole list, and record the answer above it. Remove declined lines and mark their items skipped."))
+  (section "Item cards"
+    "Write `items/<ID>.md` for every item so that a cheap model finishes it without a judgment (" (principle "Poka-yoke") "):"
+    (ul
+      "Name the files, the precondition command with its expected output, numbered steps with the exact command or edit and what each prints, where a replacement worker resumes, the check, and an action for each likely failure."
+      "Attach the tested patch instead of describing an edit, plus the intended result in words for when the patch no longer applies."
+      "Give an item one outcome and at most one repository. Where judgment cannot be removed, write its decision procedure with an example, or mark the card `model: strong`."
+      "Run `plan.py lint`, then have the cheapest available model execute at least two cards in scratch; rewrite whatever it had to guess.")
+    "Cut items so their `paths` do not overlap. Use `needs` only when the check cannot run without the other result, and gather edits to a shared file into one integration item. Prefer the cut with the shorter longest chain and more items startable at once, record `plan.py stats`, and defer paths that a running plan of the same repository claims (" (principle "Amdahl's law") ").")
   (section "Specification file"
     "Write `${XDG_STATE_HOME:-$HOME/.local/state}/specs/<repo-without-dot-git>/<YYYYMMDD>-<slug>.md` outside all repositories as the plan of record, except that the plan folder supersedes it for the run it prepares (" (principle "DRY") "); report both specification and scenarios absolute paths.")
   (section "Plan folder"
     "For every git repository, prepare `<git-common-dir>/.reinloom/plan/<slug>/`; the run reads and updates the folder in place of the specification, satisfying L1-L9:"
     (ol
-      (item "L1: all run state lives in plan files (`progress.md` tracks position) and every round rereads them (" (principle "DRY") ", " (principle "Crash-only software") ").")
+      (item "L1: all run state lives in plan files and every round rereads them (" (principle "Crash-only software") ").")
       (item "L2: every item has an idempotent check command failing on base and exiting 0 when done (" (principle "Idempotence") ").")
-      (item "L3: only the operator edits check commands and `done.sh`, stated in README and brief (" (principle "Goodhart's law") ").")
-      (item "L4: before the run, `preregistration.md` fixes hypothesis, metric, numeric stop caps (daily cost cap and rounds-without-progress cap), and control-limit derivation (" (principle "Preregistration") ").")
+      (item "L3: README and brief state that criteria, thresholds, and `done.sh` are fixed and check commands follow execution-workflow's " (ref :skill "execution-workflow" "Long runs") " (" (principle "Goodhart's law") ").")
+      (item "L4: before the run, `preregistration.md` fixes hypothesis, metric, numeric stop caps (rounds without progress per item, and daily cost when the run bills money) that skip the item or resume by themselves, and control-limit derivation.")
       (item "L5: each round appends one line with model, prompt rev, base rev, and metrics to `log-YYYY-MM.md`; new control intervals start only on model changes (" (principle "Control chart") ").")
-      (item "L6: out-of-limit metrics halt adoption and queue special-cause investigation in `pending.md` (" (principle "Jidoka") ").")
+      (item "L6: out-of-limit metrics halt adoption until the run has investigated the special cause or reverted the last adopted change.")
       "L7: every merge and daily check reruns finished item checks and scenarios, returning immediately to any failed item."
-      (item "L8: scenarios split verification and capped test sets, logging query counts each round (" (principle "Reusable holdout") ").")
-      (item "L9: stages isolate one change class with a number of days of measurement before the next (or justify one stage; " (principle "Method of difference") ", " (principle "PDSA cycle") ")."))
-    "Setup: `cp -RL` `${XDG_DATA_HOME:-$HOME/.local/share}/reinloom-long-run/template/` to a fresh `<git-common-dir>/.reinloom/plan/<slug>/` (`git -C <repo> rev-parse --path-format=absolute --git-common-dir`) and `chmod -R u+w` (reporting if template is absent while still stating L1-L9). Populate `README.md` (purpose, workdir, completion, settled decisions, constraints, spec path, Open Design paths/substitutions), stage-prefixed `items.md`, operator-only `preflight.md`, `preregistration.md` (leaving `control-limits.md` for round 10), and `brief.md` (omitting scenarios path from implementer kickoffs). Run `done.sh <working directory>` and confirm it exits nonzero, then report the plan folder's absolute path."))
-
-
-
-
-
-
-
+      (item "L8: scenarios split verification and capped test sets, logging query counts each round.")
+      (item "L9: stages isolate one change class with a number of days of measurement before the next (or justify one stage; " (principle "Method of difference") ")."))
+    "Setup: `cp -RL` `${XDG_DATA_HOME:-$HOME/.local/share}/reinloom-long-run/template/` to a fresh `<git-common-dir>/.reinloom/plan/<slug>/` (`git -C <repo> rev-parse --path-format=absolute --git-common-dir`) and `chmod -R u+w` (report an absent template). Populate `README.md`, stage-prefixed `items.md` with its cards, operator-only `preflight.md`, `preregistration.md` (leaving `control-limits.md` for round 10), and `brief.md` (omitting scenarios path from implementer kickoffs). Run `done.sh <working directory>` and confirm it exits nonzero, then report the plan folder's absolute path."))

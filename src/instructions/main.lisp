@@ -5,7 +5,9 @@
     "Bash and the Codex shell run zsh; use `bash -c` only for Bash syntax. Inspect overriding CLI identity variables without printing values.
 
 ghq clones are bare at `<repo>.git/`; edit in `.worktrees/`. Concurrent sessions share the working copy, nix store, and gbrain: preserve others' edits and tmux sessions (" (principle "Least common mechanism") "). "
-    (rule "signal-others" :action :signal-process :when ((:work :others)) :verdict :forbid "Stop only processes you started.")
+    (rule "signal-own" :action :signal-process :when ((:work :own)) :verdict :allow "Stop")
+    " "
+    (rule "signal-others" :action :signal-process :when ((:work :others)) :verdict :forbid "only processes you started.")
     "
 
 Use git for reads, jj for VCS writes (" (principle "Command-Query Separation") "), and gh for GitHub. Pass `--ignore-working-copy` to read-only jj queries; fetch with explicit `--remote` and `--branch`. Without `.jj/` at the root, edit files and report skipped VCS writes.
@@ -16,43 +18,41 @@ Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` onc
     (rule "own-push-default" :action :push :when ((:owner :own) (:branch :default)) :verdict :allow
       "committing and pushing it to the default branch")
     ", "
+    (rule "own-ready" :action :mark-ready :when ((:owner :own)) :verdict :allow "mark ready")
+    " and "
     (rule "own-merge" :action :merge :when ((:owner :own)) :verdict :allow
       "merge a verified pull request")
     ", and "
     (rule "own-delete-workspace" :action :delete :when ((:owner :own) (:work :own)) :verdict :allow
       "delete a merged, unused workspace")
     " without asking. "
-    (rule "own-pull-request" :action :post :when ((:owner :own) (:item :pull-request)) :verdict :ask
-      "Open a pull request there only when the task says so.")
-    " "
-    (rule "own-push-bookmark" :action :push :when ((:owner :own) (:branch :shared :private)) :verdict :allow "Push non-default bookmarks freely.")
+    (rule "own-post" :action :post :when ((:owner :own)) :verdict :ask
+      "Post pull requests, issues, or comments there only when the task says so.")
     "
 
 In repositories under other owners, "
     (rule "other-post" :action :post :when ((:owner :other)) :verdict :ask
-      "get approval each time before posting a pull request, issue, or comment")
+      "get approval before posting a pull request, issue, or comment")
     " and "
     (rule "other-push-default" :action :push :when ((:owner :other) (:branch :default)) :verdict :ask
       "before pushing to the default branch")
-    "; name the repository, base, head, change, and verification. "
-    (rule "other-push-bookmark" :action :push :when ((:owner :other) (:branch :shared :private))
-          :verdict :allow
-      "Push non-default bookmarks freely.")
-    " Open each pull request there as a draft. "
+    "; name the repository, base, head, change, and verification. Open each pull request there as a draft. "
     (rule "other-pr-ready" :action :mark-ready :when ((:owner :other)) :verdict :forbid "Leave `gh pr ready` to the user.")
     " "
-    (rule "other-merge" :action :merge :when ((:owner :other)) :verdict :ask "Ask before merging there.")
-    " "
-    (rule "other-delete-own" :action :delete :when ((:owner :other) (:work :own)) :verdict :ask "Ask before deleting your work there.")
+    (rule "other-merge" :action :merge :when ((:owner :other)) :verdict :ask "Ask before merging")
+    " or "
+    (rule "other-delete-own" :action :delete :when ((:owner :other) (:work :own)) :verdict :ask "deleting your work there.")
     "
 
-Everywhere, ask before "
+Everywhere, "
+    (rule "push-bookmark" :action :push :when ((:branch :shared :private)) :verdict :allow "push non-default bookmarks freely")
+    ", but ask before "
     (rule "ask-release" :action :release :verdict :ask "a release")
     ", "
     (rule "ask-deploy" :action :deploy :verdict :ask "a deploy")
     ", "
     (rule "ask-force-push" :action :push :when ((:branch :default :shared) (:history :rewrite))
-          :verdict :ask :overrides ("own-push-default" "other-push-bookmark" "own-push-bookmark")
+          :verdict :ask :overrides ("own-push-default" "push-bookmark")
       "a force push to a shared branch")
     ", "
     (rule "ask-delete-others" :action :delete :when ((:work :others)) :verdict :ask
@@ -64,22 +64,44 @@ Everywhere, ask before "
     ". In `default`, jj edit/next/prev/new/abandon move it; anywhere, pathless restore, undo, redo, op restore, and revert do too. "
     (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
       "Other jj writes on your own changes need no approval.")
-    " Commit explicit paths to isolate concurrent edits. Approval covers only the named operation. "
+    " Commit explicit paths to isolate concurrent edits. Approval covers only the named operation; a user-approved grant in a run's brief covers matches, not "
+    (rule "grant-not-force-push" :action :push :when ((:session :unattended) (:branch :default :shared) (:history :rewrite))
+          :verdict :forbid :overrides ("ask-force-push" "other-push-default")
+      "shared force pushes")
+    " or "
+    (rule "grant-not-others" :action :delete :when ((:session :unattended) (:work :others)) :verdict :forbid
+          :overrides ("ask-delete-others")
+      "others' work")
+    ". Unattended runs skip other gated work unasked (" (ref :skill "execution-workflow" "Long runs") "). "
     (rule "others-jj-write" :action :jj-write :when ((:change :others)) :verdict :forbid :overrides ("ask-move-working-copy")
       "Do not rewrite others' changes.")
     "
 
 When a hook blocks a command, "
-    (rule "hook-block" :action :retry-blocked-command :verdict :forbid
+    (rule "hook-block" :action :retry-blocked-command :when ((:session :attended)) :verdict :forbid
       "stop and report it without retrying another spelling")
-    ". Use `ALLOW_DESTRUCTIVE_GIT=1` "
+    "; "
+    (rule "hook-respell" :action :retry-blocked-command :when ((:session :unattended) (:refusal :spelling)) :verdict :allow
+      "unattended runs may respell it twice")
+    " "
+    (rule "hook-secret" :action :retry-blocked-command :when ((:refusal :secret)) :verdict :forbid
+      "unless secrets were found")
+    ". "
+    (rule "override-approved" :action :use-override-prefix :when ((:approval :granted)) :verdict :allow "Use `ALLOW_DESTRUCTIVE_GIT=1`")
+    " "
+    (rule "override-unattended" :action :use-override-prefix :when ((:session :unattended)) :verdict :forbid
+          :overrides ("override-approved")
+      "only when attended")
+    ", "
     (rule "override-prefix" :action :use-override-prefix :when ((:approval :missing)) :verdict :forbid
-      "only for an approved operation")
-    ", as one standalone command.
+      "for an approved operation")
+    ", standalone.
 
 Fix code, not checks: bypass flags, loosened checks, broad auto-fixes, and edits to tested artifacts hide defects. "
+    (rule "repair-gate" :action :change-gate :when ((:defect :demonstrated :self-demonstrated)) :verdict :allow "Change a gate")
+    " "
     (rule "change-gate" :action :change-gate :when ((:defect :undemonstrated)) :verdict :forbid
-      "Change a gate only after demonstrating its defect.")
+      "only after demonstrating its defect.")
     "
 
 Omit company/client names, hostnames, and home paths from commits and pushes. Refer to secrets (keys, tokens, passwords, cookies, credential URLs/headers) only by variable or store name, redact output, and exclude `~/.ssh`, `~/.gnupg`, and key files from commands.
@@ -97,7 +119,7 @@ Edit only inside the verified project root or assigned workspace (" (principle "
 
 Remove before adding; generalize at three cases (" (principle "Rule of three") "). Isolate defects by bisection and backward precondition tracing (" (principle "Delta debugging") ", " (principle "5 Whys") "); stop to fix failing units (" (principle "Jidoka") "). Automate third-time edits, turn recurring mistakes into checks (" (principle "Poka-yoke") "), and surface failures (" (principle "Fail fast") ").
 
-Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words (" (principle "Words of estimative probability") "). Check real behavior, inputs, counts, and exit codes; report gaps. Restate multi-step goals, finish in-scope work, adopt reversible defaults, and ask for gated or irreversible choices (" (ref :skill "execution-workflow" "Work selection and evidence") ").")
+Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words (" (principle "Words of estimative probability") "). Check real behavior, inputs, counts, and exit codes; report gaps. Restate multi-step goals, finish in-scope work, adopt reversible defaults, and if attended ask for gated or irreversible choices (" (ref :skill "execution-workflow" "Work selection and evidence") ").")
   (section "delegation"
     "In direct sessions, write code yourself and run single lookups directly; delegate only large independent tasks or bulky reading returning summaries.
 

@@ -58,7 +58,7 @@
       (row "batch" "Pipeline entrypoint" "Independent fixture output vs base" "Fixture and expected output")
       (row "declarative" "Dry-run evaluator" "Produced bytes, isolated target" "Annotated plan diff")))
   (section "Restate the intent"
-    "Before dispatch, restate intended behavior from the PR description, commits, and review history (" (principle "Maxim of Quality") "); if description and commits disagree, classify claims as " (labels "prose-claim classes") " and evaluate both readings.")
+    "Before dispatch, restate intended behavior from the PR description, commits, and review history; if description and commits disagree, classify claims as " (labels "prose-claim classes") " and evaluate both readings.")
   (section "Review tracks"
     "Dispatch one `review` agent per applicable row in parallel (" (principle "Separation of concerns") "):"
     (table :columns ("Lens" "When" "Scope beyond the lens reference")
@@ -71,7 +71,7 @@
       (row "docs" "A documented interface changes" (cell ))
       (row "claims" "Always" (cell "Correctness lens, whole PR: classify description claims as " (labels "prose-claim classes") "; assess author concerns and change requests; mark reviewers' repeated objections from recent merged PRs met, violated, or unchecked with thread citations"))
       (row "ui" "A web, TUI, or GUI surface changes" "Rendered captures across widths, themes, and states; accessibility, keyboard focus, and Open Design fidelity when cited"))
-    "Follow review's " (ref :skill "review" "Reviewer brief") " with QA workspace path, head/merge-base SHAs, and intent restatement; pass PR description and review history only to `claims` (" (principle "LLM-as-a-judge biases") "). Dispatch `ui` after `Probe` captures `1440×900`, `390×844`, theme, and state images under `.qa/` (passing capture paths and live URL); at `review` depth skip `ui` and record uncaptured UI checks under Gaps. Exclude generated code, keep schemas, and skip explicitly deferred scope. Reviewers stay read-only: materialize and run their returned proof tests/scripts under `.qa/proofs/<track>/` (" (principle "Least common mechanism") "). Over 2000 non-generated changed lines, shard into schema, per-top-level package/service, and rest (running correctness and design per shard, others once, merging smallest shards to keep review agents `<= 10`; " (principle "Brooks's law") "). On stacked PRs, cite the lower ledger's finding ID rather than duplicating (`file:line`; " (principle "DRY") ").")
+    "Follow review's " (ref :skill "review" "Reviewer brief") " with QA workspace path, head/merge-base SHAs, and intent restatement; pass PR description and review history only to `claims` (" (principle "LLM-as-a-judge biases") "). Dispatch `ui` after `Probe` captures `1440×900`, `390×844`, theme, and state images under `.qa/` (passing capture paths and live URL); at `review` depth skip `ui` and record uncaptured UI checks under Gaps. Exclude generated code, keep schemas, and skip explicitly deferred scope. Reviewers stay read-only: materialize and run their returned proof tests/scripts under `.qa/proofs/<track>/`. Over 2000 non-generated changed lines, shard into schema, per-top-level package/service, and rest (running correctness and design per shard, others once, merging smallest shards to keep review agents `<= 10`; " (principle "Brooks's law") "). On stacked PRs, cite the lower ledger's finding ID rather than duplicating (`file:line`).")
   (section "Probe"
     "At `full` depth, run bring-up and probes in one shell to hold ordering and concurrency constant:"
     (ol
@@ -83,7 +83,7 @@
       "On failure, run a doctor check (processes alive, PR-head artifact, run port, valid auth); if broken, mark `precondition_unmet`, recover, and retry once."
       "Write copyable manual steps (re-seeding first; unresolved values go to gaps)."))
   (section "Base drift"
-    "Check concurrent base drift (" (principle "Optimistic concurrency control") "): list `<merge base>..<base tip>` commits touching PR files or callers (or `base changes do not touch this PR`). At `full`, test merged `qa-pr-<number>-merge` (`-r <head> -r <base tip>`) separately, reporting conflicts or `review`-depth skips as gaps.")
+    "Check concurrent base drift: list `<merge base>..<base tip>` commits touching PR files or callers (or `base changes do not touch this PR`). At `full`, test merged `qa-pr-<number>-merge` (`-r <head> -r <base tip>`) separately, reporting conflicts or `review`-depth skips as gaps.")
   (section "Review threads"
     "Triage unresolved threads as `fix`, `dismiss`, or `ask` per review's " (ref :skill "review" "Triage of review threads and bot findings") ", running deciding commands and citing output or `file:line`. A thread about security, privacy, auth, migration, schema, idempotency, or concurrency is never dismissed (" (principle "Fail-safe defaults") "): refute it as a finding, classifying reproducing ones `fix` and others `ask`.")
   (section "Prove, attribute, and refute"
@@ -94,14 +94,14 @@ Rerun failed/unmet probes on an isolated merge-base workspace identically (" (pr
 Dispatch fresh `verification` agents per track with critical/important proven findings (`.qa/proofs/verification/` scratch, workspace, SHAs, intent, findings, proof commands; no author reasoning) per review's " (ref :skill "review" "Refutation") ". Mark " (label "qa finding status" "refuted") " only when reruns execute cleanly without intent violation; keep failed reruns inconclusive at original severity. Merge per " (ref :skill "review" "Merging and counting findings") " and name the weakest consequential claim.")
   (section "Write the ledger and report"
     (ol
-      (item "If `headRefOid` moved since Prepare, report the new head and ask whether to rerun (" (principle "Optimistic concurrency control") ").")
+      "If `headRefOid` moved since Prepare, report the new head and ask whether to rerun."
       (item "Write `pr-<number>.json`, run `qa-findings counts <ledger>` until exit 0 for all report/reply totals and `qa-findings list <ledger>` for per-lens counts, and insert Review findings, Unproven, and " (label "qa finding status" "Refuted") " from `qa-findings render <ledger>`.")
       "Run `qa-mermaid-check <report>` after every report edit, fix NG blocks, and state passed block counts.")
     "Include " (ref :instructions "main" "output_contract") " fields in order: Header (PR, branch, SHAs, stack parent, paths), Depth/rerun diff, Intent/safety facts, Environment (`full` exits, addresses, artifact proof, fixtures, recovery, stop commands, targets), CI coverage, Base drift, and Review history. Follow with Review threads, Change map, Accepted-input requirements, Automated checks, Manual QA, Review findings/Unproven/" (label "qa finding status" "Refuted") "/Cleared, and Gaps (`pre_existing` and " (ref :skill "review" "Limits of same-model review") ")."
     (section "Change map"
       "Model runtime flows and persisted state machines explicitly (" (principle "Temporal logic of actions") ", " (principle "Make illegal states unrepresentable") ") per technical-writing's " (ref :skill "technical-writing" "Diagrams") ". Include component/storage flowcharts, `alt`/`opt`/`loop` sequence diagrams (caller, API, service, DB, external; before/after on shape changes), persisted-data ER/state diagrams (missing row as state) with write/sample tables, rollout coexistence, and input/layer tables.")
     (section "Accepted-input requirements"
-      "Include when acceptance rules change or requested (" (principle "Equivalence partitioning") ", " (principle "Satisfiability modulo theories") ", " (principle "RFC 9413") "): list allowed/rejected classes (including unstated optionality, position, bounds), `file:line`, recorded rationale (or `no reason found`), storage/matching site (or `unchecked`), and verification depth. \"Same as existing\" is not correctness; verify each item independently, list untested conditions and unexplained differences, and ask \"should this accept X?\" ranked by consequence."))
+      "Include when acceptance rules change or requested (" (principle "Satisfiability modulo theories") ", " (principle "RFC 9413") "): list allowed/rejected classes (including unstated optionality, position, bounds), `file:line`, recorded rationale (or `no reason found`), storage/matching site (or `unchecked`), and verification depth. \"Same as existing\" is not correctness; verify each item independently, list untested conditions and unexplained differences, and ask \"should this accept X?\" ranked by consequence."))
   (section "Status and reply"
     (ul
       "`success`: required checks passed, all classified groups covered, `full` depth."

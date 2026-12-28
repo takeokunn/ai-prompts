@@ -25,7 +25,7 @@
     "Pass a named scenarios path only to a verification agent (never to code-writing agents or in your reply; " (principle "Holdout scenarios") ") with the target set and query index against the cap (default three):"
     (ul
       "Verification set: fix failures using returned per-ID verdicts and observations."
-      (item "Test set: receives pass/total counts only; stop and request a fresh test set when the cap is spent (" (principle "Reusable holdout") ")."))
+      (item "Test set: receives pass/total counts only; when the cap is spent, have a fresh-context agent write one replacement set, and report the task unmet when that cap is spent too (" (principle "Reusable holdout") ")."))
     "Rerun both sets after the final fix; require 100% pass, or state `no holdout` when none exists.")
   (section "Finish"
     "Run `prose-lint` on written prose and technical-writing's " (ref :skill "technical-writing" "Cold read") " on changed reader prose, then land (" (principle "Maxim of Quality") "). Reply with changed paths, check results (including new files), review lenses, uncovered criteria, weakest consequential claim with its confirming test, scenario verdict (sets, pass/total, queries used, or `no holdout`), and prediction-vs-observation table."))

@@ -7,7 +7,7 @@
   (section "No-prose: enforceable claims into checks"
     "Name each rule's consumer and prevented failure (" (principle "Economy of mechanism") "). Enforce decidable properties in tests, formatters, linters, or boundary checks, executing outputs where static regexes cannot decide semantics (" (principle "Rice's theorem") "), with failing counterexamples and passing controls; for judgment rules, state required reviewer evidence.")
   (section "Eval: blind comparison"
-    "Preregister metric, direction, run count, decision rule, cases (including failure and control), and rubric (" (principle "Preregistration") "). Measure the noise floor via an identical-revision " (principle "A/A test") ", follow " (ref :skill "experimentation" "Running the groups") " holding runtime/model/tools fixed, blind and randomize arms (" (principle "LLM-as-a-judge biases") "), and report confounders.")
+    "Preregister cases (including failure and control), rubric, and run count per " (ref :skill "experimentation" "Registering the experiment") ". Follow " (ref :skill "experimentation" "Measuring the noise floor") " and " (ref :skill "experimentation" "Running the groups") " holding runtime/model/tools fixed, blind and randomize arms (" (principle "LLM-as-a-judge biases") "), and report confounders.")
   (section "Authoring a skill, command, or agent"
     (ol
       "Inspect request, artifact, callers, and runtime adapters; state observed problem and target action while preserving interfaces and auth boundaries."
@@ -19,6 +19,6 @@
       (item "Audit the full diff: cut duplicates (" (principle "DRY") "), praise, placeholders, and non-deciding lines; run budget and repo checks and report unverified behavior."))
     "Write prose-output prompts as prose (" (principle "Match your prompt style to the output you want") ") and test model-specific rules before cross-runtime use.")
   (section "Writing always-loaded rules"
-    "Retain only cross-task rules unenforceable by checks whose removal causes a concrete mistake; move conditional procedures to owning skills without duplication (" (principle "DRY") ").")
+    "Retain only cross-task rules unenforceable by checks whose removal causes a concrete mistake.")
   (section "When two rules appear to contradict"
     "Check scope-predicate disjointness and governing authority (" (principle "Satisfiability modulo theories") ", " (principle "Design by Contract") "); preserve non-overlapping rules, else obey higher authority, report the conflict, and edit only authorized owners."))
