@@ -73,7 +73,7 @@ Classify changed paths by repository definitions rather than extensions ([Equiva
 
 ## Restate the intent
 
-Before dispatch, restate intended behavior from the PR description, commits, and review history ([Maxim of Quality](https://plato.stanford.edu/entries/implicature/)); if description and commits disagree, classify claims as confirmed, over-claimed, under-claimed, wrong mechanism, or unresolved and evaluate both readings.
+Before dispatch, restate intended behavior from the PR description, commits, and review history; if description and commits disagree, classify claims as confirmed, over-claimed, under-claimed, wrong mechanism, or unresolved and evaluate both readings.
 
 ## Review tracks
 
@@ -91,7 +91,7 @@ Dispatch one `review` agent per applicable row in parallel ([Separation of conce
 | claims | Always | Correctness lens, whole PR: classify description claims as confirmed, over-claimed, under-claimed, wrong mechanism, or unresolved; assess author concerns and change requests; mark reviewers' repeated objections from recent merged PRs met, violated, or unchecked with thread citations |
 | ui | A web, TUI, or GUI surface changes | Rendered captures across widths, themes, and states; accessibility, keyboard focus, and Open Design fidelity when cited |
 
-Follow review's "Reviewer brief" with QA workspace path, head/merge-base SHAs, and intent restatement; pass PR description and review history only to `claims` ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)). Dispatch `ui` after `Probe` captures `1440×900`, `390×844`, theme, and state images under `.qa/` (passing capture paths and live URL); at `review` depth skip `ui` and record uncaptured UI checks under Gaps. Exclude generated code, keep schemas, and skip explicitly deferred scope. Reviewers stay read-only: materialize and run their returned proof tests/scripts under `.qa/proofs/<track>/` ([Least common mechanism](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Over 2000 non-generated changed lines, shard into schema, per-top-level package/service, and rest (running correctness and design per shard, others once, merging smallest shards to keep review agents `<= 10`; [Brooks's law](https://en.wikipedia.org/wiki/Brooks%27s_law)). On stacked PRs, cite the lower ledger's finding ID rather than duplicating (`file:line`; [DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)).
+Follow review's "Reviewer brief" with QA workspace path, head/merge-base SHAs, and intent restatement; pass PR description and review history only to `claims` ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)). Dispatch `ui` after `Probe` captures `1440×900`, `390×844`, theme, and state images under `.qa/` (passing capture paths and live URL); at `review` depth skip `ui` and record uncaptured UI checks under Gaps. Exclude generated code, keep schemas, and skip explicitly deferred scope. Reviewers stay read-only: materialize and run their returned proof tests/scripts under `.qa/proofs/<track>/`. Over 2000 non-generated changed lines, shard into schema, per-top-level package/service, and rest (running correctness and design per shard, others once, merging smallest shards to keep review agents `<= 10`; [Brooks's law](https://en.wikipedia.org/wiki/Brooks%27s_law)). On stacked PRs, cite the lower ledger's finding ID rather than duplicating (`file:line`).
 
 ## Probe
 
@@ -107,7 +107,7 @@ At `full` depth, run bring-up and probes in one shell to hold ordering and concu
 
 ## Base drift
 
-Check concurrent base drift ([Optimistic concurrency control](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf)): list `<merge base>..<base tip>` commits touching PR files or callers (or `base changes do not touch this PR`). At `full`, test merged `qa-pr-<number>-merge` (`-r <head> -r <base tip>`) separately, reporting conflicts or `review`-depth skips as gaps.
+Check concurrent base drift: list `<merge base>..<base tip>` commits touching PR files or callers (or `base changes do not touch this PR`). At `full`, test merged `qa-pr-<number>-merge` (`-r <head> -r <base tip>`) separately, reporting conflicts or `review`-depth skips as gaps.
 
 ## Review threads
 
@@ -123,7 +123,7 @@ Dispatch fresh `verification` agents per track with critical/important proven fi
 
 ## Write the ledger and report
 
-1. If `headRefOid` moved since Prepare, report the new head and ask whether to rerun ([Optimistic concurrency control](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf)).
+1. If `headRefOid` moved since Prepare, report the new head and ask whether to rerun.
 2. Write `pr-<number>.json`, run `qa-findings counts <ledger>` until exit 0 for all report/reply totals and `qa-findings list <ledger>` for per-lens counts, and insert Review findings, Unproven, and Refuted from `qa-findings render <ledger>`.
 3. Run `qa-mermaid-check <report>` after every report edit, fix NG blocks, and state passed block counts.
 
@@ -135,7 +135,7 @@ Model runtime flows and persisted state machines explicitly ([Temporal logic of 
 
 ### Accepted-input requirements
 
-Include when acceptance rules change or requested ([Equivalence partitioning](https://en.wikipedia.org/wiki/Equivalence_partitioning), [Satisfiability modulo theories](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories), [RFC 9413](https://www.rfc-editor.org/rfc/rfc9413)): list allowed/rejected classes (including unstated optionality, position, bounds), `file:line`, recorded rationale (or `no reason found`), storage/matching site (or `unchecked`), and verification depth. "Same as existing" is not correctness; verify each item independently, list untested conditions and unexplained differences, and ask "should this accept X?" ranked by consequence.
+Include when acceptance rules change or requested ([Satisfiability modulo theories](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories), [RFC 9413](https://www.rfc-editor.org/rfc/rfc9413)): list allowed/rejected classes (including unstated optionality, position, bounds), `file:line`, recorded rationale (or `no reason found`), storage/matching site (or `unchecked`), and verification depth. "Same as existing" is not correctness; verify each item independently, list untested conditions and unexplained differences, and ask "should this accept X?" ranked by consequence.
 
 ## Status and reply
 

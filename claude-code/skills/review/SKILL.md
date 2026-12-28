@@ -9,7 +9,7 @@ Restate intended behavior from request, commits, and history (examining conflict
 
 ## Lenses
 
-Load only touched lens references: [correctness](references/correctness.md), [security](references/security.md), [performance](references/performance.md), [tests](references/tests.md), [docs](references/docs.md), [infrastructure](references/infra.md), [design](references/design.md), and [ui](references/ui.md); isolate lenses and report applied and excluded scope ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)).
+Load only touched lens references: [correctness](references/correctness.md), [security](references/security.md), [performance](references/performance.md), [tests](references/tests.md), [docs](references/docs.md), [infrastructure](references/infra.md), [design](references/design.md), and [ui](references/ui.md); isolate lenses and report applied and excluded scope.
 
 ## Proof tiers
 
@@ -37,7 +37,7 @@ Mark each open item `fix`, evidenced `dismiss`, or `ask` (sent back to parent), 
 
 ## Comment review
 
-Follow "output_discipline" ([DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)), fixing code defects behind workaround notes while keeping necessary external-constraint notes.
+Follow "output_discipline", fixing code defects behind workaround notes while keeping necessary external-constraint notes.
 
 ## Code tells
 
@@ -49,4 +49,4 @@ Audit changed hunks against merge base for code tells ([Lehman's laws](https://u
 
 ## Limits of same-model review
 
-Fresh context cuts anchoring, but same-model refuters share blind spots and self-enhancement bias ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)); record that gap when applicable.
+Fresh context cuts anchoring, but same-model refuters share blind spots and self-enhancement bias; record that gap when applicable.

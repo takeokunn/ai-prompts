@@ -68,13 +68,20 @@ Fix an inductive no-regression invariant, checkable stop predicate, and strictly
 
 ## Long runs
 
-Operate from the "Plan folder" under L1-L9, logging any missing template file added before the next round:
+Operate from the "Plan folder" under L1-L9:
 
 1. Reread the folder each round, test the first open item, execute, retest, and log one line so any stop resumes cleanly ([Crash-only software](https://www.usenix.org/legacy/events/hotos03/tech/full_papers/candea/candea.pdf)).
-2. Never edit judgment commands or `done.sh`; log defective gates in `pending.md` ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
-3. Append dated entries rather than editing `preregistration.md` ([Preregistration](https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/)).
-4. Halt adoption on out-of-control metrics ([Control chart](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm)) and halt new items on regression failures ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)).
-5. Compare stage outcomes against predictions ([PDSA cycle](https://deming.org/explore/pdsa/)), keeping one change kind per stage ([Method of difference](https://www.gutenberg.org/cache/epub/27942/pg27942.txt)).
+2. After every finished item run `plan.py ready` and give each `START:` item, with its card, to its own worker and workspace at once ([Amdahl's law](https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf)). Reset the `run` of a dead or silent worker to `-`.
+3. Follow the card. When its check still fails after the stall cap, hand the card and the failure log to one stronger-model worker, then skip.
+4. Land through `land.py`, one turn per repository: check before the turn, and only rebase, recheck the item, and push within it ([Optimistic concurrency control](https://www.eecs.harvard.edu/~htk/publication/1981-tods-kung-robinson.pdf)).
+5. Run heavy checks through `cpuslot` when present and split a serial suite rather than widening a job ([Little's law](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf)). When nothing can start and slots are free, spend them on more seeds, larger bounds, and mutants, in pieces of about a minute.
+6. Never ask or wait for a human. Treat operations matching the brief's grant list as approved, adopt the recommendation for reversible choices, and otherwise mark the item `[-]` with its reason and evidence in `pending.md` and continue.
+7. After two hook-accepted respellings of a blocked command fail, or when the hook detected secrets, skip the item. Never use an override or a route the hook does not see ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)).
+8. Keep criteria, thresholds, and `done.sh` fixed. Repair a judgment command only after a verifier other than the implementer shows it failing a correct artifact or passing a wrong one, and record both commands and the example in the decisions file ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
+9. End the run when `done.sh` exits 0, or exits 3 because every unfinished item is skipped, and report each skip and judgment repair.
+10. Append dated entries rather than editing `preregistration.md`.
+11. Halt new items on regression failures ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)).
+12. Compare stage outcomes against predictions ([PDSA cycle](https://deming.org/explore/pdsa/)).
 
 ## Pausing and resuming a session
 

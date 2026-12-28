@@ -41,7 +41,7 @@ Assert operation-count growth across three or more input sizes ([Big O notation]
 
 ## Property strength
 
-Count a property, enumeration, exploration, or model check only after three proofs. First, write at least one named broken variant, the simplest implementation that violates only the rule under test (a dropped guard, an off-by-one bound, a skipped cleanup), and observe the property fail on each. Second, record hit counts across dependent input/state classes ([Equivalence partitioning](https://en.wikipedia.org/wiki/Equivalence_partitioning)): a state reached zero times is unchecked. Third, drive stateful subjects from preconditions on the model's current state across all legal response/fault interleavings, checking invariants at every state. Single-input domains, constant outputs, and a scripted phase sequence with per-phase expectations are example tests; report domain and depth bounds.
+Count a property, enumeration, exploration, or model check only after three proofs. First, write at least one named broken variant, the simplest implementation that violates only the rule under test (a dropped guard, an off-by-one bound, a skipped cleanup), and observe the property fail on each. Second, record hit counts across dependent input/state classes: a state reached zero times is unchecked. Third, drive stateful subjects from preconditions on the model's current state across all legal response/fault interleavings, checking invariants at every state. Single-input domains, constant outputs, and a scripted phase sequence with per-phase expectations are example tests; report domain and depth bounds.
 
 ## Fixtures and doubles
 

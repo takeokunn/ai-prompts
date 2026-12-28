@@ -32,7 +32,7 @@ description: "Procedure behind /execute: implement a task, verify it with scenar
 Pass a named scenarios path only to a verification agent (never to code-writing agents or in your reply; [Holdout scenarios](https://factory.strongdm.ai/)) with the target set and query index against the cap (default three):
 
 - Verification set: fix failures using returned per-ID verdicts and observations.
-- Test set: receives pass/total counts only; stop and request a fresh test set when the cap is spent ([Reusable holdout](https://arxiv.org/abs/1506.02629)).
+- Test set: receives pass/total counts only; when the cap is spent, have a fresh-context agent write one replacement set, and report the task unmet when that cap is spent too ([Reusable holdout](https://arxiv.org/abs/1506.02629)).
 
 Rerun both sets after the final fix; require 100% pass, or state `no holdout` when none exists.
 

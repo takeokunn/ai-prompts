@@ -17,7 +17,7 @@ Name each rule's consumer and prevented failure ([Economy of mechanism](https://
 
 ## Eval: blind comparison
 
-Preregister metric, direction, run count, decision rule, cases (including failure and control), and rubric ([Preregistration](https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/)). Measure the noise floor via an identical-revision [A/A test](https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf), follow "Running the groups" holding runtime/model/tools fixed, blind and randomize arms ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)), and report confounders.
+Preregister cases (including failure and control), rubric, and run count per "Registering the experiment". Follow "Measuring the noise floor" and "Running the groups" holding runtime/model/tools fixed, blind and randomize arms ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)), and report confounders.
 
 ## Authoring a skill, command, or agent
 
@@ -33,7 +33,7 @@ Write prose-output prompts as prose ([Match your prompt style to the output you 
 
 ## Writing always-loaded rules
 
-Retain only cross-task rules unenforceable by checks whose removal causes a concrete mistake; move conditional procedures to owning skills without duplication ([DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)).
+Retain only cross-task rules unenforceable by checks whose removal causes a concrete mistake.
 
 ## When two rules appear to contradict
 

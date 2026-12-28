@@ -21,7 +21,7 @@ Follow "hard_rules" for approval and draft PR creation ([Principle of least priv
 
 ## Commits
 
-Keep one self-contained change per PR ([Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)) and split independently reviewable concerns ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)). Rewrite only your own commits via jj and record rationale invisible in the diff.
+Keep one self-contained change per PR and split independently reviewable concerns ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)). Record rationale invisible in the diff.
 
 ## Title
 
@@ -29,12 +29,11 @@ Match repository language and conventions, defaulting to [Conventional Commits](
 
 ## Body
 
-Record only non-obvious context absent from title, diff, and CI: rationale, user-visible change, rejected alternatives, off-CI checks, and residual risks.
+Record only non-obvious context absent from title, diff, and CI, never file lists or diff walkthroughs ([Maxim of Quantity](https://plato.stanford.edu/entries/implicature/)): rationale, user-visible change, rejected alternatives, off-CI checks, and residual risks.
 
 1. Open with who is affected and what changes ([Put the most important information first](https://digital.gov/guides/plain-language/principles/organize)).
-2. Cut everything visible in title, diff, or CI ([Maxim of Quantity](https://plato.stanford.edu/entries/implicature/), [DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)), including file lists and diff walkthroughs.
-3. Stay within the median length of `gh pr list --state merged -L 20 --json body` unless user or repo rules require more.
-4. Pass body and diff to Cold read, flagging sentences already shown by the diff.
+2. Stay within the median length of `gh pr list --state merged -L 20 --json body` unless user or repo rules require more.
+3. Pass body and diff to Cold read, flagging sentences already shown by the diff.
 
 ## Screenshots
 

@@ -14,10 +14,9 @@ State beforehand who reads ([Write for your reader](https://digital.gov/guides/p
 ## Principles for English and Japanese
 
 - Assume zero session context: define abbreviations on first use, write full file paths, and name referents explicitly ([Curse of knowledge](https://developers.google.com/tech-writing/one/audience)).
-- Include every actionable fact and nothing else, avoiding both padding and premise-dropping fragments ([Maxim of Quantity](https://plato.stanford.edu/entries/implicature/)).
+- Include every actionable fact and nothing else: cut words and sentences whose removal loses nothing, without premise-dropping fragments ([Maxim of Quantity](https://plato.stanford.edu/entries/implicature/), [Omit needless words](https://www.gutenberg.org/cache/epub/37134/pg37134.txt)).
 - Separate verified facts from unchecked gaps without intensifiers ([Maxim of Quality](https://plato.stanford.edu/entries/implicature/)).
 - Order facts for the reader without ambiguity ([Maxim of Manner](https://plato.stanford.edu/entries/implicature/)).
-- Cut words and sentences whose removal loses nothing without clipping into fragments ([Omit needless words](https://www.gutenberg.org/cache/epub/37134/pg37134.txt)).
 - Replace evaluations with measurements, events, or mechanisms ([Use definite, specific, concrete language](https://www.gutenberg.org/cache/epub/37134/pg37134.txt)), verifying external claims via investigation's "Checking external claims".
 - Prefer plain words and active voice, breaking stylistic rules before writing awkward prose ([Orwell's rules](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)).
 
@@ -25,7 +24,7 @@ Verify runnable examples and label illustrative snippets.
 
 ## Writing English
 
-Use active voice, plain words ([Orwell's rules](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)), en dashes for ranges/compounds, and no em dashes (user preference where not covered above).
+Use en dashes for ranges/compounds and no em dashes (user preference).
 
 - Evaluation: "The retry logic is now significantly more robust." Corrected: "The retry loop stops after three failures and reports the last error."
 - Missing context: "As discussed, the T-11 fix is applied." Corrected: "`src/cache.lisp` now keys entries by commit hash, preventing stale reads after branch switches."
@@ -53,11 +52,11 @@ Keep a strict bijection between terms and concepts ([Principle of least astonish
 
 ## Articles and long form
 
-Fix audience, question, and conclusion upfront ([Put the most important information first](https://digital.gov/guides/plain-language/principles/organize)), structure around reader decisions, and keep series parts self-contained.
+Fix audience, question, and conclusion upfront, structure around reader decisions, and keep series parts self-contained.
 
 ## Diagrams
 
-Highlight edits via `rect rgba(255, 210, 90, 0.25)` (sequence) or `classDef changed` (flowchart) with one legend, `<br/>` breaks, and no `;` or `#` in messages. Note omissions in 1-3 sentences ([Maxim of Quality](https://plato.stanford.edu/entries/implicature/)), pass `qa-mermaid-check <report>`, and report checked block counts.
+Highlight edits via `rect rgba(255, 210, 90, 0.25)` (sequence) or `classDef changed` (flowchart) with one legend, `<br/>` breaks, and no `;` or `#` in messages. Note omissions in 1-3 sentences, pass `qa-mermaid-check <report>`, and report checked block counts.
 
 ## Checking docs against the code
 
@@ -65,7 +64,7 @@ Trace claims (including `unimplemented` ones; [Closed-world assumption](https://
 
 ## Cold read
 
-Test finished reader-facing prose once without author context ([Curse of knowledge](https://developers.google.com/tech-writing/one/audience)) against three conditions: (1) purpose and reader action match intent; (2) nothing requires asking the author; (3) no sentence is removable without loss.
+Test finished reader-facing prose once without author context against three conditions: (1) purpose and reader action match intent; (2) nothing requires asking the author; (3) no sentence is removable without loss.
 
 1. Pass artifacts (plus working copy for docs or diff for PRs) and audience context to a fresh read-only reviewer without conversation rationale (or run a separate reader pass and note the limitation).
 2. Have the reviewer state purpose/action and cite `file:line` questions and lossless cuts; pass requires matching purpose/action and both lists empty.

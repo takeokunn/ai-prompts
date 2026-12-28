@@ -23,11 +23,11 @@ Repeat probes across flaky bisection boundaries to check concurrency, shared cac
 
 ## Fixing the root cause
 
-Trace backward via violated preconditions to the first wrong decision and fix it there ([Weakest precondition](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD472.html), [5 Whys](https://www.lean.org/lexicon-terms/5-whys/)), adding symptom guards only for legitimate states. Rerun the failing probe and boundary checks.
+Trace backward via violated preconditions to the first wrong decision and fix it there ([5 Whys](https://www.lean.org/lexicon-terms/5-whys/)), adding symptom guards only for legitimate states. Rerun the failing probe and boundary checks.
 
 ## Attacking the premise
 
-Attempt to refute shared premises against source and runtime evidence ([Falsifiability](https://plato.stanford.edu/entries/popper/)); after two failed fixes on one premise, probe that premise directly before a third.
+Attempt to refute shared premises against source and runtime evidence; after two failed fixes on one premise, probe that premise directly before a third.
 
 ## Runtime traces
 

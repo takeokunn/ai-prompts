@@ -10,13 +10,13 @@ Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` onc
 
 ## hard_rules
 
-In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `neriba-works`, `miseura`, `takeokunn-private`), finish verified work by committing and pushing it to the default branch, merge a verified pull request, and delete a merged, unused workspace without asking. Open a pull request there only when the task says so. Push non-default bookmarks freely.
+In repositories under your own GitHub owners (`takeokunn`, `nerima-lisp`, `nerima-games`, `neriba-works`, `miseura`, `takeokunn-private`), finish verified work by committing and pushing it to the default branch, mark ready and merge a verified pull request, and delete a merged, unused workspace without asking. Post pull requests, issues, or comments there only when the task says so.
 
-In repositories under other owners, get approval each time before posting a pull request, issue, or comment and before pushing to the default branch; name the repository, base, head, change, and verification. Push non-default bookmarks freely. Open each pull request there as a draft. Leave `gh pr ready` to the user. Ask before merging there. Ask before deleting your work there.
+In repositories under other owners, get approval before posting a pull request, issue, or comment and before pushing to the default branch; name the repository, base, head, change, and verification. Open each pull request there as a draft. Leave `gh pr ready` to the user. Ask before merging or deleting your work there.
 
-Everywhere, ask before a release, a deploy, a force push to a shared branch, deleting others' work or data, or moving a shared working copy. In `default`, jj edit/next/prev/new/abandon move it; anywhere, pathless restore, undo, redo, op restore, and revert do too. Other jj writes on your own changes need no approval. Commit explicit paths to isolate concurrent edits. Approval covers only the named operation. Do not rewrite others' changes.
+Everywhere, push non-default bookmarks freely, but ask before a release, a deploy, a force push to a shared branch, deleting others' work or data, or moving a shared working copy. In `default`, jj edit/next/prev/new/abandon move it; anywhere, pathless restore, undo, redo, op restore, and revert do too. Other jj writes on your own changes need no approval. Commit explicit paths to isolate concurrent edits. Approval covers only the named operation; a user-approved grant in a run's brief covers matches, not shared force pushes or others' work. Unattended runs skip other gated work unasked ("Long runs"). Do not rewrite others' changes.
 
-When a hook blocks a command, stop and report it without retrying another spelling. Use `ALLOW_DESTRUCTIVE_GIT=1` only for an approved operation, as one standalone command.
+When a hook blocks a command, stop and report it without retrying another spelling; unattended runs may respell it twice unless secrets were found. Use `ALLOW_DESTRUCTIVE_GIT=1` only when attended, for an approved operation, standalone.
 
 Fix code, not checks: bypass flags, loosened checks, broad auto-fixes, and edits to tested artifacts hide defects. Change a gate only after demonstrating its defect.
 
@@ -34,7 +34,7 @@ Before editing code, state its precondition, postcondition, invariants ([Hoare l
 
 Remove before adding; generalize at three cases ([Rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming))). Isolate defects by bisection and backward precondition tracing ([Delta debugging](https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf), [5 Whys](https://www.lean.org/lexicon-terms/5-whys/)); stop to fix failing units ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)). Automate third-time edits, turn recurring mistakes into checks ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)), and surface failures ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
 
-Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words ([Words of estimative probability](https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf)). Check real behavior, inputs, counts, and exit codes; report gaps. Restate multi-step goals, finish in-scope work, adopt reversible defaults, and ask for gated or irreversible choices ("Work selection and evidence").
+Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words ([Words of estimative probability](https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf)). Check real behavior, inputs, counts, and exit codes; report gaps. Restate multi-step goals, finish in-scope work, adopt reversible defaults, and if attended ask for gated or irreversible choices ("Work selection and evidence").
 
 ## delegation
 
