@@ -2,7 +2,8 @@
   :description "Procedure behind /execute: implement a task, verify it with scenarios the implementer never reads, and land it. Use when /execute runs or the user asks to implement a specification."
   (section "Prepare"
     (ol
-      (item "Read any specification from " (ref :skill "specification" "Specification file") " as settled, following its tasks and leaving blocked items undone.")
+      (item "Read any specification from " (ref :skill "specification" "Specification file") " as settled, following its tasks and leaving blocked items undone. When a plan folder was prepared for it, run its items under execution-workflow's " (ref :skill "execution-workflow" "Long runs") ".")
+      (item "When a requirement or check cannot be met as written, change neither: report the statement, the step, and its output (" (principle "Fail fast") ").")
       (item "Read no other file in the specification's directory (never list or search it): `*.scenarios.md` and `CANARY-` files belong strictly to verification and the user (" (principle "Holdout scenarios") "); stop and report without quoting if opened.")
       "When an Open Design artifact is cited, inspect its saved `design/` bundle (HTML, CSS, tokens, assets) and screenshot first, falling back to open-design (`get_artifact` or `open-design export`); if unreachable, stop and report the blocker instead of building the UI from prose."
       "Run `jj status` when existing working-copy edits must be separated."

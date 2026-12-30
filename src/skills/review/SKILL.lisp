@@ -1,7 +1,7 @@
 (skill "review"
   :description "Use when reviewing a diff or PR, refuting findings, or triaging review threads and automated comments."
   (section "Reviewer brief"
-    "Restate intended behavior from request, commits, and history (examining conflicting interpretations). Dispatch independent reviewers with one lens (" (principle "Separation of concerns") "), false-positive rules, scratch probe directory, required proof tier, and exact base/diff, omitting author reasoning and sibling reports (" (principle "LLM-as-a-judge biases") ").")
+    "Restate intended behavior from request, commits, and history (examining conflicting interpretations). Dispatch independent reviewers with one lens (" (principle "Separation of concerns") "), false-positive rules, scratch probe directory, required proof tier, and exact base/diff, omitting author reasoning and sibling reports (" (principle "LLM-as-a-judge biases") "). Give each the requirements and the specification or item card that sets the intended behavior.")
   (section "Lenses"
     "Load only touched lens references: "
     (link (:reference "review/correctness") "correctness") ", "
