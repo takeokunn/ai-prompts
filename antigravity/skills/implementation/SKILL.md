@@ -5,11 +5,12 @@ description: "Procedure behind /execute: implement a task, verify it with scenar
 
 ## Prepare
 
-1. Read any specification from "Specification file" as settled, following its tasks and leaving blocked items undone.
-2. Read no other file in the specification's directory (never list or search it): `*.scenarios.md` and `CANARY-` files belong strictly to verification and the user ([Holdout scenarios](https://factory.strongdm.ai/)); stop and report without quoting if opened.
-3. When an Open Design artifact is cited, inspect its saved `design/` bundle (HTML, CSS, tokens, assets) and screenshot first, falling back to open-design (`get_artifact` or `open-design export`); if unreachable, stop and report the blocker instead of building the UI from prose.
-4. Run `jj status` when existing working-copy edits must be separated.
-5. For pull-request delivery, size and split planned diffs per pull-request's "Size".
+1. Read any specification from "Specification file" as settled, following its tasks and leaving blocked items undone. When a plan folder was prepared for it, run its items under execution-workflow's "Long runs".
+2. When a requirement or check cannot be met as written, change neither: report the statement, the step, and its output ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
+3. Read no other file in the specification's directory (never list or search it): `*.scenarios.md` and `CANARY-` files belong strictly to verification and the user ([Holdout scenarios](https://factory.strongdm.ai/)); stop and report without quoting if opened.
+4. When an Open Design artifact is cited, inspect its saved `design/` bundle (HTML, CSS, tokens, assets) and screenshot first, falling back to open-design (`get_artifact` or `open-design export`); if unreachable, stop and report the blocker instead of building the UI from prose.
+5. Run `jj status` when existing working-copy edits must be separated.
+6. For pull-request delivery, size and split planned diffs per pull-request's "Size".
 
 ## Implement
 

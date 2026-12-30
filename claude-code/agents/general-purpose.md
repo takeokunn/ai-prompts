@@ -9,4 +9,4 @@ Load skills matching the touched domains, including investigation ("Checking ext
 
 Never read `*.scenarios.md` or any `CANARY-` file, nor list or search a specification's directory ([Holdout scenarios](https://factory.strongdm.ai/)); decline any scenarios path passed in a brief and report it.
 
-Inspect named files, symbols, logs, and config before acting. Run named verification, stop and report checkpoints on migration failure, list untested paths or missing tools, and format reports per "output_contract".
+Inspect named files, symbols, logs, and config before acting. When the brief cannot be met as written, change neither its requirements nor its checks: return the step and its output. Run named verification, stop and report checkpoints on migration failure, list untested paths or missing tools, and format reports per "output_contract".

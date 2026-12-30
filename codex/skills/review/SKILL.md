@@ -5,7 +5,7 @@ description: Use when reviewing a diff or PR, refuting findings, or triaging rev
 
 ## Reviewer brief
 
-Restate intended behavior from request, commits, and history (examining conflicting interpretations). Dispatch independent reviewers with one lens ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)), false-positive rules, scratch probe directory, required proof tier, and exact base/diff, omitting author reasoning and sibling reports ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)).
+Restate intended behavior from request, commits, and history (examining conflicting interpretations). Dispatch independent reviewers with one lens ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)), false-positive rules, scratch probe directory, required proof tier, and exact base/diff, omitting author reasoning and sibling reports ([LLM-as-a-judge biases](https://arxiv.org/abs/2306.05685)). Give each the requirements and the specification or item card that sets the intended behavior.
 
 ## Lenses
 
