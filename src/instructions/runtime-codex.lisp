@@ -8,7 +8,7 @@
         (row "Agent tool / sub-agents / subagent_type"
              "`spawn_agent` + `wait_agent` (`send_message`, `followup_task`, `list_agents`, `interrupt_agent`); else run locally and report the gap.")
         (row "AskUserQuestion" "`request_user_input` when permitted, else a concise blocking question.")
-        (row "run_in_background" "Use nshell MCP `run` with redirected logs and check completion before finishing. If unavailable before dispatch, poll the `exec_command` session with `write_stdin`.")
+        (row "run_in_background" "Use nshell MCP `run` with `timeout` for work ending within 1200 seconds. For longer work, poll an `exec_command` session with `write_stdin` and check completion before finishing.")
         (row "Bash / Read" (cell "Use nshell MCP `run` or, if unavailable before dispatch, `exec_command`. Follow " (ref :instructions "main" "environment_facts") " for file reads/searches."))
         (row "Edit / Write" "`apply_patch` or aitools write.")
         (row "WebSearch / WebFetch" "`web.run` for current external facts.")
