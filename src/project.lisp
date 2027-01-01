@@ -129,7 +129,7 @@
                 "https://en.wikipedia.org/wiki/Non-inferiority_trial")
                ("Omit needless words"
                 "https://www.gutenberg.org/cache/epub/37134/pg37134.txt")
-               ("Poka-yoke" "https://www.lean.org/lexicon-terms/poka-yoke/")
+               ("Poka-yoke" "https://en.wikipedia.org/wiki/Poka-yoke")
                ("Words of estimative probability" "https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf")
                ("Occam's razor"
                 "https://plato.stanford.edu/entries/simplicity/")
