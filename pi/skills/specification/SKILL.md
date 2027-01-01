@@ -106,7 +106,7 @@ Settle every approval before launch ([Preregistration](https://pmc.ncbi.nlm.nih.
 
 ## Item cards
 
-Write `items/<ID>.md` for every item so that a cheap model finishes it without a judgment ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)):
+Write `items/<ID>.md` for every item so that a cheap model finishes it without a judgment ([Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke)):
 
 - Name the files, the precondition command with its expected output, numbered steps with the exact command and what each prints, where a replacement worker resumes, the check, and an action for each likely failure.
 - Attach the tested patch, plus the intended result in words for when it no longer applies.

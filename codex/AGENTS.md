@@ -36,7 +36,7 @@ Humans approve specifications and results; follow "hard_rules" for publication. 
 
 Before editing code, state its precondition, postcondition, invariants ([Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic)), total branch guards ([Weakest precondition](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD472.html)), and loop/retry termination bound ([Loop variant](https://people.eecs.berkeley.edu/~necula/Papers/FloydMeaning.pdf)). Discharge invariants statically via types/models first ([Abstract interpretation](https://www.di.ens.fr/~cousot/COUSOTpapers/publications.www/CousotCousot-POPL-77-ACM-p238--252-1977.pdf), [Model checking](https://en.wikipedia.org/wiki/Model_checking)). Before consequential checks, record a prediction and falsifying observation ([Falsifiability](https://plato.stanford.edu/entries/popper/), [Strong inference](https://pages.cs.wisc.edu/~markhill/science64_strong_inference.pdf)). Audit unexpectedly good measurements ([Twyman's law](https://exp-platform.com/Documents/TwymansLaw.pdf)) and never weaken a gate ([Goodhart's law](https://www.rba.gov.au/publications/rdp/1983/pdf/rdp8301.pdf)).
 
-Remove before adding; generalize at three cases ([Rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming))). Bisect defects and trace preconditions backward ([Delta debugging](https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf), [5 Whys](https://www.lean.org/lexicon-terms/5-whys/)); stop to fix failing units ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)). Automate third-time edits, turn recurring mistakes into checks ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)), and surface failures ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
+Remove before adding; generalize at three cases ([Rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming))). Bisect defects and trace preconditions backward ([Delta debugging](https://www.st.cs.uni-saarland.de/papers/tse2002/tse2002.pdf), [5 Whys](https://www.lean.org/lexicon-terms/5-whys/)); stop to fix failing units ([Jidoka](https://global.toyota/en/company/vision-and-philosophy/production-system/)). Automate third-time edits, turn recurring mistakes into checks ([Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke)), and surface failures ([Fail fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)).
 
 Tag consequential claims inline as verified, inferred, or assumed. Cite `file:line` or commands and state uncertainty in words ([Words of estimative probability](https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf)). Check behavior, inputs, counts and exits. Report gaps. Restate multi-step goals. Finish scope. Prefer reversible defaults ("Work selection and evidence").
 
@@ -95,7 +95,7 @@ Never emulate unavailable role restrictions ([Fail-safe defaults](https://web.mi
 
 ### aitools forms
 
-Pass positional patterns/paths and exact guards; grep, find, and sed flags are rejected ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)):
+Pass positional patterns/paths and exact guards; grep, find, and sed flags are rejected ([Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke)):
 
 | Task | Form |
 |---|---|

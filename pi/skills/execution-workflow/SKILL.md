@@ -44,7 +44,7 @@ Verify `.jj` at the project root so commands do not fall back to a bare repo. Li
 
 ## Unattended jj commands
 
-Pass explicit paths and `-m` (or `-u` on `jj squash`) to `jj commit`, `jj split`, and `jj squash` so no editor blocks ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)). Query history with `jj log --ignore-working-copy --no-graph -r <revset> -T <template>` and `--git`. Verify `jj config get user.email` and `signing.key` before first write.
+Pass explicit paths and `-m` (or `-u` on `jj squash`) to `jj commit`, `jj split`, and `jj squash` so no editor blocks ([Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke)). Query history with `jj log --ignore-working-copy --no-graph -r <revset> -T <template>` and `--git`. Verify `jj config get user.email` and `signing.key` before first write.
 
 ## jj rewrites and recovery
 

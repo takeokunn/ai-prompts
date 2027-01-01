@@ -11,7 +11,7 @@ State in one sentence what the user knows or has completed upon leaving to selec
 
 - Cut screens by coherent user jobs rather than backend endpoints, tables, or PR slices ([Separation of concerns](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html)), walking a 20-item batch to count screen replacements and memorized values ([Recognition rather than recall](https://www.nngroup.com/articles/ten-usability-heuristics/)).
 - Preserve list context via inline expansion or [List-detail layout](https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail) collapsing to one pane on narrow viewports; separate screens only for indivisible commits ([Atomic transaction](https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf)), cross-actor handoffs, rare setup, or sustained reading.
-- Absorb irreducible complexity into defaults and computed constraints ([Tesler's law](https://www.nomodes.com/larry-tesler-consulting/complexity-law)); hide role-forbidden actions ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)) and disable precondition-blocked ones with the unmet condition inline ([Poka-yoke](https://www.lean.org/lexicon-terms/poka-yoke/)).
+- Absorb irreducible complexity into defaults and computed constraints ([Tesler's law](https://www.nomodes.com/larry-tesler-consulting/complexity-law)); hide role-forbidden actions ([Principle of least privilege](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)) and disable precondition-blocked ones with the unmet condition inline ([Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke)).
 
 ## Display and interaction states
 
