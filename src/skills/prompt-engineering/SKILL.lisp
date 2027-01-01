@@ -13,10 +13,10 @@
       "Inspect request, artifact, callers, and runtime adapters; state observed problem and target action while preserving interfaces and auth boundaries."
       (item "Place each responsibility narrowly (" (principle "Separation of concerns") "): always-loaded rules for universal non-mechanical invariants, skills for conditional procedures, commands for explicit entrypoints, agents for isolated roles. Verify frontmatter and tool support.")
       (item "Write affirmative rules (" (principle "Tell Claude what to do instead of what not to do") ") grounded in declared `(principle ...)` entries or marked as user preferences. State decision-changing rationale, triggers, exact steps vs goal-bounded " (principle "Degrees of freedom") ", I/O and stop conditions, and untrusted-data boundaries (" (principle "OWASP LLM01 prompt injection") ").")
-      (item "Lead descriptions (<=200 bytes) with activation scope; keep SKILL.md <500 lines and link conditional references directly (" (principle "References one level deep") ").")
+      (item "Lead descriptions (<=200 bytes) with activation scope. Keep shared steps and boundary rules in the skill body; move branch-specific detail to a direct reference named at its trigger (" (principle "Progressive disclosure") ", " (principle "References one level deep") "). Keep SKILL.md <500 lines.")
       (item "Add brief boundary-covering bad/good example pairs for writing rules (" (principle "Use examples effectively") "), marked as examples.")
       "Verify portability across Claude Code, Codex, and pi adapters and inspect generated output."
-      (item "Audit the full diff: cut duplicates (" (principle "DRY") "), praise, placeholders, and non-deciding lines; run budget and repo checks and report unverified behavior."))
+      (item "Audit the full diff: cut duplicates (" (principle "DRY") "), praise, placeholders, non-deciding lines, and rules for hypothetical branches with no observed or specified need (" (principle "YAGNI") "). Run budget and repo checks and report unverified behavior."))
     "Write prose-output prompts as prose (" (principle "Match your prompt style to the output you want") ") and test model-specific rules before cross-runtime use.")
   (section "Writing always-loaded rules"
     "Retain only cross-task rules unenforceable by checks whose removal causes a concrete mistake.")

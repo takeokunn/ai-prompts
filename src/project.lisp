@@ -315,6 +315,8 @@
                 "https://www.w3.org/TR/WCAG22/#keyboard")
                ("WCAG 2.2 SC 2.4.7"
                 "https://www.w3.org/TR/WCAG22/#focus-visible")
+               ("WCAG 2.2 SC 2.4.11"
+                "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum")
                ("WCAG 2.2 SC 2.5.8"
                 "https://www.w3.org/TR/WCAG22/#target-size-minimum"))
   :unique-sentence-words 8
