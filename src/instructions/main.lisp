@@ -64,7 +64,7 @@ Everywhere, "
     ". In `default`, jj edit/next/prev/new/abandon move it; anywhere, pathless restore, undo, redo, op restore, and revert do too. "
     (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
       "Other jj writes on your own changes need no approval.")
-    " Commit explicit paths to isolate concurrent edits. Approval covers only the named operation; a user-approved grant in a run's brief covers matches, not "
+    " Commit explicit paths. Honor exact, live, unspent approvals, and a user-approved grant in a run's brief covers matches, not "
     (rule "grant-not-force-push" :action :push :when ((:session :unattended) (:branch :default :shared) (:history :rewrite))
           :verdict :forbid :overrides ("ask-force-push" "other-push-default")
       "shared force pushes")
@@ -119,7 +119,7 @@ Edit only inside the verified project root or assigned workspace (" (principle "
 
 Remove before adding; generalize at three cases (" (principle "Rule of three") "). Isolate defects by bisection and backward precondition tracing (" (principle "Delta debugging") ", " (principle "5 Whys") "); stop to fix failing units (" (principle "Jidoka") "). Automate third-time edits, turn recurring mistakes into checks (" (principle "Poka-yoke") "), and surface failures (" (principle "Fail fast") ").
 
-Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words (" (principle "Words of estimative probability") "). Check real behavior, inputs, counts, and exit codes; report gaps. Restate multi-step goals, finish in-scope work, adopt reversible defaults, and if attended ask for gated or irreversible choices (" (ref :skill "execution-workflow" "Work selection and evidence") ").")
+Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words (" (principle "Words of estimative probability") "). Check behavior, inputs, counts and exits. Report gaps. Restate multi-step goals. Finish scope. Prefer reversible defaults. Never solicit approval. Skip unapproved gated steps, continue and report omissions (" (ref :skill "execution-workflow" "Work selection and evidence") ").")
   (section "delegation"
     "In direct sessions, write code yourself and run single lookups directly; delegate only large independent tasks or bulky reading returning summaries.
 
