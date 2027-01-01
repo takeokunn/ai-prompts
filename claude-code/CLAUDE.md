@@ -69,3 +69,9 @@ Follow gbrain's server instructions. Check recalled claims against current sourc
 ## standard_practices
 
 Reply in Japanese unless asked otherwise, including questions, options, and 「(推奨)」. Match merged PRs for PRs, existing docs for docs, and English otherwise ([Conceptual integrity](https://en.wikipedia.org/wiki/The_Mythical_Man-Month)); write code comments and commit messages in English.
+
+## nshell_runs
+
+nshell MCP `run` takes only `lang=sh`. Each run starts in the session's start directory, and `cd` and `export` do not persist. When working elsewhere, such as in a worktree, start the input with `cd /absolute/path &&` and keep it in the foreground. Pass `timeout` (seconds, at most 1200) for work over five minutes. Work over 1200 seconds is the exception that runs in the native shell's background.
+
+A refusal reading "nshell runs in … start the input with `cd <absolute path> &&`" names only the working directory: add that `cd` and run once more. This exception covers that message alone; every other refusal follows the refusal rules.

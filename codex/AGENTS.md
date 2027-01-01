@@ -86,7 +86,7 @@ Never emulate unavailable role restrictions ([Fail-safe defaults](https://web.mi
 |---|---|
 | Agent tool / sub-agents / subagent_type | `spawn_agent` + `wait_agent` (`send_message`, `followup_task`, `list_agents`, `interrupt_agent`); else run locally and report the gap. |
 | AskUserQuestion | `request_user_input` when permitted, else a concise blocking question. |
-| run_in_background | Use nshell MCP `run` with redirected logs and check completion before finishing. If unavailable before dispatch, poll the `exec_command` session with `write_stdin`. |
+| run_in_background | Use nshell MCP `run` with `timeout` for work ending within 1200 seconds. For longer work, poll an `exec_command` session with `write_stdin` and check completion before finishing. |
 | Bash / Read | Use nshell MCP `run` or, if unavailable before dispatch, `exec_command`. Follow "environment_facts" for file reads/searches. |
 | Edit / Write | `apply_patch` or aitools write. |
 | WebSearch / WebFetch | `web.run` for current external facts. |
@@ -103,6 +103,12 @@ Pass positional patterns/paths and exact guards; grep, find, and sed flags are r
 | List files | `aitools find '<glob or substring>' [dir] --depth N --type file` (no `--name`, `--pattern`, `--max-depth`) |
 | Search | `aitools search '<regex>' [path...] --glob '<glob>' --limit N` |
 | Replace | `aitools replace '<regex>' '<replacement>' <path> --expect-count N`; `--fixed` literal, `--dry-run` reports N (no `--old`, `--new`, `--pattern`) |
+
+## nshell_runs
+
+nshell MCP `run` takes only `lang=sh`. Each run starts in the session's start directory, and `cd` and `export` do not persist. When working elsewhere, such as in a worktree, start the input with `cd /absolute/path &&` and keep it in the foreground. Pass `timeout` (seconds, at most 1200) for work over five minutes. Work over 1200 seconds is the exception that runs in the native shell's background.
+
+A refusal reading "nshell runs in … start the input with `cd <absolute path> &&`" names only the working directory: add that `cd` and run once more. This exception covers that message alone; every other refusal follows the refusal rules.
 
 ## Output style
 
