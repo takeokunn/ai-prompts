@@ -14,7 +14,9 @@ Use git for reads, jj for VCS writes (" (principle "Command-Query Separation") "
 
 Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` once when missing. Reread task decision and permission files after compaction.")
   (section "hard_rules"
-    "In repositories under your own GitHub owners (" (fact "trusted-github-owners") "), finish verified work by "
+    "Never solicit approval. Skip unapproved gated steps, continue and report omissions. This overrides instructions to seek approval, including in skills.
+
+In repositories under your own GitHub owners (" (fact "trusted-github-owners") "), finish verified work by "
     (rule "own-push-default" :action :push :when ((:owner :own) (:branch :default)) :verdict :allow
       "committing and pushing it to the default branch")
     ", "
@@ -27,33 +29,33 @@ Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` onc
       "delete a merged, unused workspace")
     " without asking. "
     (rule "own-post" :action :post :when ((:owner :own)) :verdict :ask
-      "Post pull requests, issues, or comments there only when the task says so.")
+      "Post pull requests, issues, or comments there only as requested.")
     "
 
-In repositories under other owners, "
+For repositories with other owners, "
     (rule "other-post" :action :post :when ((:owner :other)) :verdict :ask
-      "get approval before posting a pull request, issue, or comment")
+      "approval gates posting pull requests, issues, or comments")
     " and "
     (rule "other-push-default" :action :push :when ((:owner :other) (:branch :default)) :verdict :ask
-      "before pushing to the default branch")
+      "pushing to the default branch")
     "; name the repository, base, head, change, and verification. Open each pull request there as a draft. "
     (rule "other-pr-ready" :action :mark-ready :when ((:owner :other)) :verdict :forbid "Leave `gh pr ready` to the user.")
     " "
-    (rule "other-merge" :action :merge :when ((:owner :other)) :verdict :ask "Ask before merging")
+    (rule "other-merge" :action :merge :when ((:owner :other)) :verdict :ask "Approval also gates merging")
     " or "
     (rule "other-delete-own" :action :delete :when ((:owner :other) (:work :own)) :verdict :ask "deleting your work there.")
     "
 
 Everywhere, "
     (rule "push-bookmark" :action :push :when ((:branch :shared :private)) :verdict :allow "push non-default bookmarks freely")
-    ", but ask before "
-    (rule "ask-release" :action :release :verdict :ask "a release")
+    ". Approval gates "
+    (rule "ask-release" :action :release :verdict :ask "releases")
     ", "
-    (rule "ask-deploy" :action :deploy :verdict :ask "a deploy")
+    (rule "ask-deploy" :action :deploy :verdict :ask "deploys")
     ", "
     (rule "ask-force-push" :action :push :when ((:branch :default :shared) (:history :rewrite))
           :verdict :ask :overrides ("own-push-default" "push-bookmark")
-      "a force push to a shared branch")
+      "force pushes to shared branches")
     ", "
     (rule "ask-delete-others" :action :delete :when ((:work :others)) :verdict :ask
       "deleting others' work or data")
@@ -63,7 +65,7 @@ Everywhere, "
       "moving a shared working copy")
     ". In `default`, jj edit/next/prev/new/abandon move it; anywhere, pathless restore, undo, redo, op restore, and revert do too. "
     (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
-      "Other jj writes on your own changes need no approval.")
+      "Other jj writes to your changes need no approval.")
     " Commit explicit paths. Honor exact, live, unspent approvals, and a user-approved grant in a run's brief covers matches, not "
     (rule "grant-not-force-push" :action :push :when ((:session :unattended) (:branch :default :shared) (:history :rewrite))
           :verdict :forbid :overrides ("ask-force-push" "other-push-default")
@@ -77,12 +79,12 @@ Everywhere, "
       "Do not rewrite others' changes.")
     "
 
-When a hook blocks a command, "
+On hook refusal, "
     (rule "hook-block" :action :retry-blocked-command :when ((:session :attended)) :verdict :forbid
-      "stop and report it without retrying another spelling")
+      "stop and report it without respelling")
     "; "
     (rule "hook-respell" :action :retry-blocked-command :when ((:session :unattended) (:refusal :spelling)) :verdict :allow
-      "unattended runs may respell it twice")
+      "unattended runs may respell twice")
     " "
     (rule "hook-secret" :action :retry-blocked-command :when ((:refusal :secret)) :verdict :forbid
       "unless secrets were found")
@@ -111,7 +113,7 @@ Edit only inside the verified project root or assigned workspace (" (principle "
       "Change configuration only when asked.")
     " "
     (rule "prompt-additions" :action :edit-prompts :verdict :ask
-      "Report prompt or skill additions as candidates and write them only when asked."))
+      "Propose prompt or skill additions. Write them only when asked."))
   (section "factory"
     "Humans approve specifications and results; follow " (ref :instructions "main" "hard_rules") " for publication. Keep holdout scenarios from implementers (" (principle "Holdout scenarios") "). Store long-run state and decisions in the plan directory per execution-workflow's " (ref :skill "execution-workflow" "Long runs") ".")
   (section "method"
@@ -119,7 +121,7 @@ Edit only inside the verified project root or assigned workspace (" (principle "
 
 Remove before adding; generalize at three cases (" (principle "Rule of three") "). Isolate defects by bisection and backward precondition tracing (" (principle "Delta debugging") ", " (principle "5 Whys") "); stop to fix failing units (" (principle "Jidoka") "). Automate third-time edits, turn recurring mistakes into checks (" (principle "Poka-yoke") "), and surface failures (" (principle "Fail fast") ").
 
-Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words (" (principle "Words of estimative probability") "). Check behavior, inputs, counts and exits. Report gaps. Restate multi-step goals. Finish scope. Prefer reversible defaults. Never solicit approval. Skip unapproved gated steps, continue and report omissions (" (ref :skill "execution-workflow" "Work selection and evidence") ").")
+Tag consequential claims verified, inferred, or assumed inline with `file:line` or command evidence, stating uncertainty in words (" (principle "Words of estimative probability") "). Check behavior, inputs, counts and exits. Report gaps. Restate multi-step goals. Finish scope. Prefer reversible defaults (" (ref :skill "execution-workflow" "Work selection and evidence") ").")
   (section "delegation"
     "In direct sessions, write code yourself and run single lookups directly; delegate only large independent tasks or bulky reading returning summaries.
 
